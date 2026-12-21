@@ -1,0 +1,107 @@
+{"offset": 3709, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 2, "group": "practice", "case_id": "interfaces.direct", "name": "给外部函数传入 7", "variant": "default", "phase": "main"}
+{"offset": 3954, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "direct.result", "label": "加法函数返回值", "expected": 12, "actual": 12}
+{"offset": 4102, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 1, "detail": ""}
+{"offset": 4203, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 2, "group": "practice", "case_id": "interfaces.callback", "name": "乘三的回调", "variant": "default", "phase": "main"}
+{"offset": 4457, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "callback.result", "label": "外部函数在回调后返回的结果", "expected": 26, "actual": 26}
+{"offset": 4625, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "callback.count", "label": "回调次数", "expected": 1, "actual": 1}
+{"offset": 4763, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 2, "detail": ""}
+{"offset": 4864, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 2, "group": "practice", "case_id": "interfaces.resource-boundaries", "name": "资源的最后一个字节", "variant": "default", "phase": "main"}
+{"offset": 5631, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.ramdisk", "label": "内存盘的三个边界有序，偏移 8 可读", "expected": 1, "actual": 1}
+{"offset": 5807, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.byte", "label": "内存盘版本号的低字节", "expected": 2, "actual": 2}
+{"offset": 5962, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.end-byte", "label": "从 used_end 开始不能再读一个字节", "expected": 1, "actual": 1}
+{"offset": 6134, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.end-empty", "label": "在 used_end 处能取到长度为零的切片", "expected": 1, "actual": 1}
+{"offset": 6310, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.overflow", "label": "超出范围的偏移应被拒绝", "expected": 1, "actual": 1}
+{"offset": 6472, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.api", "label": "API 区的三个边界按顺序排列", "expected": 1, "actual": 1}
+{"offset": 6633, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.elf", "label": "用户 ELF 区的三个边界按顺序排列", "expected": 1, "actual": 1}
+{"offset": 6801, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "resource.external", "label": "外部函数地址在链接得到的 API 区内", "expected": 1, "actual": 1}
+{"offset": 6977, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 8, "detail": ""}
+{"offset": 7078, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 2, "group": "practice", "case_id": "heap.allocate-read", "name": "分配、写满并读回三个对象", "variant": "default", "phase": "main"}
+{"offset": 7396, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "heap.capacity", "label": "内核堆总字节数", "expected": 16777216, "actual": 16777216}
+{"offset": 7850, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "heap.objects", "label": "各对象在堆内、对齐、互不重叠，写入内容可全部读回", "expected": 1, "actual": 1}
+{"offset": 8046, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 2, "detail": ""}
+{"offset": 8147, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 2, "group": "practice", "case_id": "heap.invalid-preserve", "name": "错误的大小或对齐", "variant": "default", "phase": "main"}
+{"offset": 8731, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "heap.prepare", "label": "先分配并写满三个对象", "expected": 1, "actual": 1}
+{"offset": 8959, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "invalid.zero", "label": "不合法的分配请求返回空指针", "expected": 0, "actual": 0}
+{"offset": 9196, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "invalid.align8", "label": "不合法的分配请求返回空指针", "expected": 0, "actual": 0}
+{"offset": 9436, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "invalid.align24", "label": "不合法的分配请求返回空指针", "expected": 0, "actual": 0}
+{"offset": 9679, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "invalid.align8192", "label": "不合法的分配请求返回空指针", "expected": 0, "actual": 0}
+{"offset": 9940, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "invalid.overflow", "label": "不合法的分配请求返回空指针", "expected": 0, "actual": 0}
+{"offset": 10107, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "heap.preserved", "label": "错误请求和 free(NULL) 都没有改动原对象", "expected": 1, "actual": 1}
+{"offset": 10284, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 7, "detail": ""}
+{"offset": 10385, "schema_version": 2, "event": "begin", "attempt": 6, "lab": 2, "group": "practice", "case_id": "heap.exhaust-preserve", "name": "堆满后读回原有数据", "variant": "default", "phase": "main"}
+{"offset": 10960, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "heap.prepare", "label": "先分配并写满三个对象", "expected": 1, "actual": 1}
+{"offset": 11216, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "heap.exhausted", "label": "分配失败后用相同条件再试仍失败", "expected": 1, "actual": 1}
+{"offset": 11387, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "heap.preserved", "label": "堆满后各对象互不重叠、内容不变", "expected": 1, "actual": 1}
+{"offset": 11558, "schema_version": 2, "event": "end", "attempt": 6, "status": "PASS", "checks": 3, "detail": ""}
+{"offset": 11659, "schema_version": 2, "event": "begin", "attempt": 7, "lab": 2, "group": "practice", "case_id": "heap.release-reuse", "name": "释放一块再分配", "variant": "default", "phase": "main"}
+{"offset": 12357, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "heap.prepare", "label": "堆已满，在用的对象内容不变", "expected": 1, "actual": 1}
+{"offset": 12520, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "heap.single-reuse", "label": "释放一块后能再分配，其他对象内容不变", "expected": 1, "actual": 1}
+{"offset": 12997, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "heap.full-reuse", "label": "按原大小和数量分配，地址不重叠，内容可全部读回", "expected": 1, "actual": 1}
+{"offset": 13193, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "heap.capacity", "label": "全部释放后的堆总字节数", "expected": 16777216, "actual": 16777216}
+{"offset": 13365, "schema_version": 2, "event": "end", "attempt": 7, "status": "PASS", "checks": 4, "detail": ""}
+{"offset": 13466, "schema_version": 2, "event": "begin", "attempt": 8, "lab": 2, "group": "practice", "case_id": "heap.restore-sie", "name": "堆调用前后的中断开关", "variant": "default", "phase": "main"}
+{"offset": 14153, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "sie.masked", "label": "准备试验时已屏蔽中断源", "expected": 0, "actual": 0}
+{"offset": 14308, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "sie.zero", "label": "每次调用返回后 SIE 仍为 0", "expected": 1, "actual": 1}
+{"offset": 14462, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "sie.one", "label": "每次调用返回后 SIE 仍为 1", "expected": 1, "actual": 1}
+{"offset": 14615, "schema_version": 2, "event": "end", "attempt": 8, "status": "PASS", "checks": 3, "detail": ""}
+{"offset": 14804, "schema_version": 2, "event": "begin", "attempt": 9, "lab": 2, "group": "platform", "case_id": "platform.constants", "name": "两种语言中的平台常量", "variant": "c", "phase": "main"}
+{"offset": 14994, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "ram.start", "label": "RAM 起点", "expected": 2147483648, "actual": 2147483648}
+{"offset": 15143, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "ram.bytes", "label": "RAM 字节数", "expected": 268435456, "actual": 268435456}
+{"offset": 15293, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "ram.end", "label": "RAM 上界（不含）", "expected": 2415919104, "actual": 2415919104}
+{"offset": 15452, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "uart.base", "label": "串口寄存器起点", "expected": 268435456, "actual": 268435456}
+{"offset": 15610, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "uart.bytes", "label": "串口寄存器区字节数", "expected": 256, "actual": 256}
+{"offset": 15763, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "uart.clock", "label": "串口输入时钟频率（Hz）", "expected": 3686400, "actual": 3686400}
+{"offset": 15929, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "uart.irq", "label": "串口中断号", "expected": 10, "actual": 10}
+{"offset": 16066, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "rtc.base", "label": "RTC 寄存器起点", "expected": 1052672, "actual": 1052672}
+{"offset": 16217, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "rtc.bytes", "label": "RTC 寄存器区字节数", "expected": 4096, "actual": 4096}
+{"offset": 16369, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "timebase.hz", "label": "计时器频率（Hz）", "expected": 10000000, "actual": 10000000}
+{"offset": 16529, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "rtc.date", "label": "RTC 起始日期", "expected": "2000-01-01T00:00:00", "actual": "2000-01-01T00:00:00"}
+{"offset": 16705, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "rtc.clock", "label": "RTC 时钟来源", "expected": "vm", "actual": "vm"}
+{"offset": 16848, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "rtc.drift", "label": "RTC 漂移方式", "expected": "none", "actual": "none"}
+{"offset": 16995, "schema_version": 2, "event": "end", "attempt": 9, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 17097, "schema_version": 2, "event": "begin", "attempt": 10, "lab": 2, "group": "platform", "case_id": "platform.constants", "name": "两种语言中的平台常量", "variant": "rust", "phase": "main"}
+{"offset": 17291, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "ram.start", "label": "RAM 起点", "expected": 2147483648, "actual": 2147483648}
+{"offset": 17441, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "ram.bytes", "label": "RAM 字节数", "expected": 268435456, "actual": 268435456}
+{"offset": 17592, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "ram.end", "label": "RAM 上界（不含）", "expected": 2415919104, "actual": 2415919104}
+{"offset": 17752, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "uart.base", "label": "串口寄存器起点", "expected": 268435456, "actual": 268435456}
+{"offset": 17911, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "uart.bytes", "label": "串口寄存器区字节数", "expected": 256, "actual": 256}
+{"offset": 18065, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "uart.clock", "label": "串口输入时钟频率（Hz）", "expected": 3686400, "actual": 3686400}
+{"offset": 18232, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "uart.irq", "label": "串口中断号", "expected": 10, "actual": 10}
+{"offset": 18370, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "rtc.base", "label": "RTC 寄存器起点", "expected": 1052672, "actual": 1052672}
+{"offset": 18522, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "rtc.bytes", "label": "RTC 寄存器区字节数", "expected": 4096, "actual": 4096}
+{"offset": 18675, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "timebase.hz", "label": "计时器频率（Hz）", "expected": 10000000, "actual": 10000000}
+{"offset": 18836, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "rtc.date", "label": "RTC 起始日期", "expected": "2000-01-01T00:00:00", "actual": "2000-01-01T00:00:00"}
+{"offset": 19013, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "rtc.clock", "label": "RTC 时钟来源", "expected": "vm", "actual": "vm"}
+{"offset": 19157, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "rtc.drift", "label": "RTC 漂移方式", "expected": "none", "actual": "none"}
+{"offset": 19305, "schema_version": 2, "event": "end", "attempt": 10, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 19408, "schema_version": 2, "event": "begin", "attempt": 11, "lab": 2, "group": "platform", "case_id": "platform.boundaries", "name": "七个地址分别在哪儿", "variant": "default", "phase": "main"}
+{"offset": 19695, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "page.firmware", "label": "0x80000000 是固件保留页", "expected": 1, "actual": 1}
+{"offset": 19850, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "page.before_ram", "label": "0x7ffff000 在 RAM 起点之前", "expected": 0, "actual": 0}
+{"offset": 20009, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "page.ram_end", "label": "0x90000000 已在 RAM 之外", "expected": 0, "actual": 0}
+{"offset": 20162, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "page.last_reserved", "label": "0x86022000 是最后一张保留页", "expected": 1, "actual": 1}
+{"offset": 20328, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "page.first_free", "label": "0x86023000 是第一张空闲页", "expected": 2, "actual": 2}
+{"offset": 20488, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "page.last_free", "label": "0x8ffff000 是 RAM 的最后一整页", "expected": 2, "actual": 2}
+{"offset": 20652, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "page.unaligned", "label": "0x86023001 没有按页对齐", "expected": 3, "actual": 3}
+{"offset": 20808, "schema_version": 2, "event": "end", "attempt": 11, "status": "PASS", "checks": 7, "detail": ""}
+{"offset": 20910, "schema_version": 2, "event": "begin", "attempt": 12, "lab": 2, "group": "platform", "case_id": "platform.reservations", "name": "11 段保留区与空闲页数", "variant": "default", "phase": "main"}
+{"offset": 21207, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "image.start", "label": "内核映像起点", "expected": 2149580800, "actual": 2149580800}
+{"offset": 21367, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "image.end", "label": "内核映像保留终点", "expected": 2181038080, "actual": 2181038080}
+{"offset": 21531, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "stack.start", "label": "内核栈起点", "expected": 2181042176, "actual": 2181042176}
+{"offset": 21688, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "stack.end", "label": "内核栈终点", "expected": 2181107712, "actual": 2181107712}
+{"offset": 21843, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "heap.start", "label": "固定堆起点", "expected": 2181111808, "actual": 2181111808}
+{"offset": 21999, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "heap.end", "label": "16 MiB 内核堆的上界", "expected": 2197889024, "actual": 2197889024}
+{"offset": 22163, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "tables.start", "label": "启动页表起点", "expected": 2197893120, "actual": 2197893120}
+{"offset": 22324, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "tables.end", "label": "启动页表终点", "expected": 2197958656, "actual": 2197958656}
+{"offset": 22483, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "ramdisk.start", "label": "内存盘起点", "expected": 2197958656, "actual": 2197958656}
+{"offset": 22642, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "ramdisk.end", "label": "内存盘预留区上界", "expected": 2235707392, "actual": 2235707392}
+{"offset": 22808, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "api.start", "label": "课程 API 起点", "expected": 2235707392, "actual": 2235707392}
+{"offset": 22965, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "api.end", "label": "课程 API 预留区上界", "expected": 2239901696, "actual": 2239901696}
+{"offset": 23129, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "elf.start", "label": "课程 ELF 起点", "expected": 2239901696, "actual": 2239901696}
+{"offset": 23286, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "elf.end", "label": "课程 ELF 预留区上界", "expected": 2248290304, "actual": 2248290304}
+{"offset": 23450, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "regions.aligned", "label": "11 段保留区都按 4096 字节对齐", "expected": 1, "actual": 1}
+{"offset": 23617, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "regions.contiguous", "label": "保留区逐段相接，末端与普通页池起点相同", "expected": 1, "actual": 1}
+{"offset": 23805, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "regions.nonoverlap", "label": "保留区非空、互不重叠且位于 RAM 内", "expected": 1, "actual": 1}
+{"offset": 23983, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.total", "label": "RAM 总页数", "expected": 65536, "actual": 65536}
+{"offset": 24128, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.reserved", "label": "链接后的保留页数", "expected": 24611, "actual": 24611}
+{"offset": 24287, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.free", "label": "剩余的完整普通页数", "expected": 40925, "actual": 40925}
+{"offset": 24445, "schema_version": 2, "event": "end", "attempt": 12, "status": "PASS", "checks": 20, "detail": ""}
