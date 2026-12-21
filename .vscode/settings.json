@@ -1,0 +1,7 @@
+{
+    // 本工程是 no_std 交叉编译的 staticlib，目标 riscv64imac-unknown-none-elf
+    // 没有 `test` crate。rust-analyzer 默认用 `cargo check --all-targets`
+    // 会尝试编译 `lib test` 目标，导致 line 1 报 "can't find crate for `test`"。
+    // 关闭 allTargets，只检查默认 lib 目标即可消除该误报。
+    "rust-analyzer.check.allTargets": false
+}
