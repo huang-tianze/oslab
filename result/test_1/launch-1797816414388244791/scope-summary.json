@@ -1,0 +1,276 @@
+{
+  "results": [
+    {
+      "case_id": "uart.tx.single",
+      "name": "发送一个 A",
+      "lab": 1,
+      "group": "lab1-uart/uart",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 1,
+          "group": "lab1-uart/uart",
+          "case_id": "uart.tx.single",
+          "name": "发送一个 A",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797816414388244791",
+          "attempt": 1,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797816414388244791/uart.log:byte=3602"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/3",
+      "earned_points": "2/3",
+      "complete": true
+    },
+    {
+      "case_id": "uart.tx.ordered",
+      "name": "一行文字末尾的换行",
+      "lab": 1,
+      "group": "lab1-uart/uart",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 1,
+          "group": "lab1-uart/uart",
+          "case_id": "uart.tx.ordered",
+          "name": "一行文字末尾的换行",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797816414388244791",
+          "attempt": 2,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797816414388244791/uart.log:byte=4127"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/3",
+      "earned_points": "2/3",
+      "complete": true
+    },
+    {
+      "case_id": "uart.tx.long",
+      "name": "连续发送 128 行",
+      "lab": 1,
+      "group": "lab1-uart/uart",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 1,
+          "group": "lab1-uart/uart",
+          "case_id": "uart.tx.long",
+          "name": "连续发送 128 行",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797816414388244791",
+          "attempt": 3,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797816414388244791/uart.log:byte=4789"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/3",
+      "earned_points": "2/3",
+      "complete": true
+    },
+    {
+      "case_id": "uart.rx.empty",
+      "name": "连续八次没有输入",
+      "lab": 1,
+      "group": "lab1-uart/uart",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 1,
+          "group": "lab1-uart/uart",
+          "case_id": "uart.rx.empty",
+          "name": "连续八次没有输入",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797816414388244791",
+          "attempt": 4,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797816414388244791/uart.log:byte=36811"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1",
+      "earned_points": "1",
+      "complete": true
+    },
+    {
+      "case_id": "uart.rx.once",
+      "name": "一个 R 只能读一次",
+      "lab": 1,
+      "group": "lab1-uart/uart",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 1,
+          "group": "lab1-uart/uart",
+          "case_id": "uart.rx.once",
+          "name": "一个 R 只能读一次",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797816414388244791",
+          "attempt": 5,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797816414388244791/uart.log:byte=38440"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1",
+      "earned_points": "1",
+      "complete": true
+    },
+    {
+      "case_id": "uart.rx.ordered",
+      "name": "按顺序接收 U、A、R、T",
+      "lab": 1,
+      "group": "lab1-uart/uart",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 1,
+          "group": "lab1-uart/uart",
+          "case_id": "uart.rx.ordered",
+          "name": "按顺序接收 U、A、R、T",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797816414388244791",
+          "attempt": 6,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797816414388244791/uart.log:byte=39177"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1",
+      "earned_points": "1",
+      "complete": true
+    }
+  ],
+  "completion": {
+    "base": {
+      "selected": 6,
+      "counts": {
+        "PASS": 6,
+        "FAIL": 0,
+        "UNIMPLEMENTED": 0,
+        "PREREQUISITE": 0,
+        "CRASH": 0,
+        "TIMEOUT": 0,
+        "INVALID": 0,
+        "NOT_RUN": 0
+      },
+      "complete": true,
+      "passed": true,
+      "status": "PASS"
+    },
+    "optional": {
+      "selected": 0,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "UNIMPLEMENTED": 0,
+        "PREREQUISITE": 0,
+        "CRASH": 0,
+        "TIMEOUT": 0,
+        "INVALID": 0,
+        "NOT_RUN": 0
+      },
+      "complete": false,
+      "passed": false,
+      "status": "NOT_SELECTED"
+    },
+    "basis": "base",
+    "passed": true
+  },
+  "scope_complete": true,
+  "process_complete": false
+}

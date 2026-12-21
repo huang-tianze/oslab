@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "source": "course-uart",
+      "hex": "52"
+    },
+    {
+      "source": "course-uart",
+      "hex": "55"
+    },
+    {
+      "source": "course-uart",
+      "hex": "41"
+    },
+    {
+      "source": "course-uart",
+      "hex": "52"
+    },
+    {
+      "source": "course-uart",
+      "hex": "54"
+    }
+  ],
+  "errors": []
+}
