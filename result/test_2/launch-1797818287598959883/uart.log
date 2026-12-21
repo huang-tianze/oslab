@@ -1,0 +1,272 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : ---
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x000000008fe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imac
+Boot HART ISA Extensions    : sdtrig
+Boot HART PMP Count         : 0
+Boot HART PMP Granularity   : 0 bits
+Boot HART PMP Address Bits  : 0
+Boot HART MHPM Info         : 0 (0x00000000)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000000222
+Boot HART MEDELEG           : 0x000000000004b109
+[框架启动 01] 到达物理入口，准备临时栈。
+[框架启动 02] 临时栈已按 16 字节对齐，开始清空页表区。
+[框架启动 03] 页表区已清零，开始建立映射。
+[框架启动 04] 映射已建好，准备启用 Sv39。
+[框架启动 05] Sv39 已启用，下一步跳到高半区。
+[框架启动 06] 已在高半区执行，准备换用正式内核栈。
+[框架启动 07] 正式栈、gp 和 tp 已就绪，开始设置早期异常入口。
+[框架启动 08] 早期异常入口已就绪，S 态中断已关闭，开始清空 BSS。
+[框架启动 09] BSS 已清零，设备树地址已保存，开始初始化内核堆。
+[框架启动 10] 内核堆已就绪，准备调用 oslab_main。
+x=9 direct=14 callback=32 calls=1
+x=9 direct=14 callback=32 calls=1
+[实验二] 先检查函数调用和内核堆，再核对平台地址。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":1,"lab":2,"group":"practice","case_id":"interfaces.direct","name":"给外部函数传入 7","variant":"default","phase":"main"}
+[实验二] 给外部函数传入 7，预期返回 12。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"direct.result","label":"加法函数返回值","expected":12,"actual":12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":1,"status":"PASS","checks":1,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":2,"lab":2,"group":"practice","case_id":"interfaces.callback","name":"乘三的回调","variant":"default","phase":"main"}
+[实验二] 这次仍传入 7。预期回调一次，最后得到 26。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"callback.result","label":"外部函数在回调后返回的结果","expected":26,"actual":26}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"callback.count","label":"回调次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":2,"status":"PASS","checks":2,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":3,"lab":2,"group":"practice","case_id":"interfaces.resource-boundaries","name":"资源的最后一个字节","variant":"default","phase":"main"}
+[实验二] 从链接符号读出资源范围，试读末尾，再试一个会溢出的长度。
+[OSLAB JUDGE FACT] ramdisk_start=18446743798882119680
+[OSLAB JUDGE FACT] ramdisk_used_end=18446743798919315456
+[OSLAB JUDGE FACT] ramdisk_end=18446743798919868416
+[OSLAB JUDGE FACT] api_start=18446743798919868416
+[OSLAB JUDGE FACT] api_used_end=18446743798920454606
+[OSLAB JUDGE FACT] api_end=18446743798924062720
+[OSLAB JUDGE FACT] elf_start=18446743798924062720
+[OSLAB JUDGE FACT] elf_used_end=18446743798927089664
+[OSLAB JUDGE FACT] elf_end=18446743798932451328
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.ramdisk","label":"内存盘的三个边界有序，偏移 8 可读","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.byte","label":"内存盘版本号的低字节","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.end-byte","label":"从 used_end 开始不能再读一个字节","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.end-empty","label":"在 used_end 处能取到长度为零的切片","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.overflow","label":"超出范围的偏移应被拒绝","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.api","label":"API 区的三个边界按顺序排列","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.elf","label":"用户 ELF 区的三个边界按顺序排列","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"resource.external","label":"外部函数地址在链接得到的 API 区内","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":3,"status":"PASS","checks":8,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":4,"lab":2,"group":"practice","case_id":"heap.allocate-read","name":"分配、写满并读回三个对象","variant":"default","phase":"main"}
+[实验二] 分配 97、193 和 4097 字节，分别检查默认、64 字节和整页对齐，再逐字节读回。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"heap.capacity","label":"内核堆总字节数","expected":16777216,"actual":16777216}
+[OSLAB JUDGE FACT] allocation_size=97
+[OSLAB JUDGE FACT] allocation_address=18446743798865272864
+[OSLAB JUDGE FACT] allocation_size=193
+[OSLAB JUDGE FACT] allocation_address=18446743798865273024
+[OSLAB JUDGE FACT] allocation_size=4097
+[OSLAB JUDGE FACT] allocation_address=18446743798865276928
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"heap.objects","label":"各对象在堆内、对齐、互不重叠，写入内容可全部读回","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":4,"status":"PASS","checks":2,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":5,"lab":2,"group":"practice","case_id":"heap.invalid-preserve","name":"错误的大小或对齐","variant":"default","phase":"main"}
+[实验二] 保留三个对象，检查错误的大小和对齐值会不会破坏已有内容。
+[OSLAB JUDGE FACT] allocation_size=97
+[OSLAB JUDGE FACT] allocation_address=18446743798865272864
+[OSLAB JUDGE FACT] allocation_size=193
+[OSLAB JUDGE FACT] allocation_address=18446743798865273024
+[OSLAB JUDGE FACT] allocation_size=4097
+[OSLAB JUDGE FACT] allocation_address=18446743798865276928
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"heap.prepare","label":"先分配并写满三个对象","expected":1,"actual":1}
+[OSLAB JUDGE FACT] invalid_size=0
+[OSLAB JUDGE FACT] invalid_alignment=16
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"invalid.zero","label":"不合法的分配请求返回空指针","expected":0,"actual":0}
+[OSLAB JUDGE FACT] invalid_size=16
+[OSLAB JUDGE FACT] invalid_alignment=8
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"invalid.align8","label":"不合法的分配请求返回空指针","expected":0,"actual":0}
+[OSLAB JUDGE FACT] invalid_size=16
+[OSLAB JUDGE FACT] invalid_alignment=24
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"invalid.align24","label":"不合法的分配请求返回空指针","expected":0,"actual":0}
+[OSLAB JUDGE FACT] invalid_size=16
+[OSLAB JUDGE FACT] invalid_alignment=8192
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"invalid.align8192","label":"不合法的分配请求返回空指针","expected":0,"actual":0}
+[OSLAB JUDGE FACT] invalid_size=18446744073709551615
+[OSLAB JUDGE FACT] invalid_alignment=16
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"invalid.overflow","label":"不合法的分配请求返回空指针","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"heap.preserved","label":"错误请求和 free(NULL) 都没有改动原对象","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":5,"status":"PASS","checks":7,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":6,"lab":2,"group":"practice","case_id":"heap.exhaust-preserve","name":"堆满后读回原有数据","variant":"default","phase":"main"}
+[实验二] 先留几个小对象，把堆用完后再检查每个对象的内容。
+[OSLAB JUDGE FACT] allocation_size=97
+[OSLAB JUDGE FACT] allocation_address=18446743798865272864
+[OSLAB JUDGE FACT] allocation_size=193
+[OSLAB JUDGE FACT] allocation_address=18446743798865273024
+[OSLAB JUDGE FACT] allocation_size=4097
+[OSLAB JUDGE FACT] allocation_address=18446743798865276928
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"heap.prepare","label":"先分配并写满三个对象","expected":1,"actual":1}
+[实验二] 每次申请并写满 1 MiB，最多 16 块。
+[OSLAB JUDGE FACT] pressure_live_blocks=15
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"heap.exhausted","label":"分配失败后用相同条件再试仍失败","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"heap.preserved","label":"堆满后各对象互不重叠、内容不变","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":6,"status":"PASS","checks":3,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":7,"lab":2,"group":"practice","case_id":"heap.release-reuse","name":"释放一块再分配","variant":"default","phase":"main"}
+[实验二] 堆用完后先归还一块，试着重新申请。最后全部释放，再按原大小逐个申请。
+[OSLAB JUDGE FACT] allocation_size=97
+[OSLAB JUDGE FACT] allocation_address=18446743798865272864
+[OSLAB JUDGE FACT] allocation_size=193
+[OSLAB JUDGE FACT] allocation_address=18446743798865273024
+[OSLAB JUDGE FACT] allocation_size=4097
+[OSLAB JUDGE FACT] allocation_address=18446743798865276928
+[实验二] 每次申请并写满 1 MiB，最多 16 块。
+[OSLAB JUDGE FACT] pressure_live_blocks=15
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"heap.prepare","label":"堆已满，在用的对象内容不变","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"heap.single-reuse","label":"释放一块后能再分配，其他对象内容不变","expected":1,"actual":1}
+[OSLAB JUDGE FACT] allocation_size=97
+[OSLAB JUDGE FACT] allocation_address=18446743798865272864
+[OSLAB JUDGE FACT] allocation_size=193
+[OSLAB JUDGE FACT] allocation_address=18446743798865273024
+[OSLAB JUDGE FACT] allocation_size=4097
+[OSLAB JUDGE FACT] allocation_address=18446743798865276928
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"heap.full-reuse","label":"按原大小和数量分配，地址不重叠，内容可全部读回","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"heap.capacity","label":"全部释放后的堆总字节数","expected":16777216,"actual":16777216}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":7,"status":"PASS","checks":4,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":8,"lab":2,"group":"practice","case_id":"heap.restore-sie","name":"堆调用前后的中断开关","variant":"default","phase":"main"}
+[实验二] 先屏蔽各中断源。分别把 SIE 置 0 和 1，检查分配成败是否改变它。
+[OSLAB JUDGE FACT] sie_after_capacity=0
+[OSLAB JUDGE FACT] sie_after_allocate=0
+[OSLAB JUDGE FACT] sie_after_invalid=0
+[OSLAB JUDGE FACT] sie_after_free=0
+[OSLAB JUDGE FACT] sie_after_free_null=0
+[OSLAB JUDGE FACT] sie_after_capacity=2
+[OSLAB JUDGE FACT] sie_after_allocate=2
+[OSLAB JUDGE FACT] sie_after_invalid=2
+[OSLAB JUDGE FACT] sie_after_free=2
+[OSLAB JUDGE FACT] sie_after_free_null=2
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"sie.masked","label":"准备试验时已屏蔽中断源","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"sie.zero","label":"每次调用返回后 SIE 仍为 0","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"sie.one","label":"每次调用返回后 SIE 仍为 1","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":8,"status":"PASS","checks":3,"detail":""}
+[实验二] 对照 C 和 Rust 的平台定义，检查十个数值和三个字符串。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":9,"lab":2,"group":"platform","case_id":"platform.constants","name":"两种语言中的平台常量","variant":"c","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"ram.start","label":"RAM 起点","expected":2147483648,"actual":2147483648}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"ram.bytes","label":"RAM 字节数","expected":268435456,"actual":268435456}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"ram.end","label":"RAM 上界（不含）","expected":2415919104,"actual":2415919104}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"uart.base","label":"串口寄存器起点","expected":268435456,"actual":268435456}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"uart.bytes","label":"串口寄存器区字节数","expected":256,"actual":256}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"uart.clock","label":"串口输入时钟频率（Hz）","expected":3686400,"actual":3686400}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"uart.irq","label":"串口中断号","expected":10,"actual":10}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"rtc.base","label":"RTC 寄存器起点","expected":1052672,"actual":1052672}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"rtc.bytes","label":"RTC 寄存器区字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"timebase.hz","label":"计时器频率（Hz）","expected":10000000,"actual":10000000}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"rtc.date","label":"RTC 起始日期","expected":"2000-01-01T00:00:00","actual":"2000-01-01T00:00:00"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"rtc.clock","label":"RTC 时钟来源","expected":"vm","actual":"vm"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"rtc.drift","label":"RTC 漂移方式","expected":"none","actual":"none"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":9,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":10,"lab":2,"group":"platform","case_id":"platform.constants","name":"两种语言中的平台常量","variant":"rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"ram.start","label":"RAM 起点","expected":2147483648,"actual":2147483648}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"ram.bytes","label":"RAM 字节数","expected":268435456,"actual":268435456}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"ram.end","label":"RAM 上界（不含）","expected":2415919104,"actual":2415919104}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"uart.base","label":"串口寄存器起点","expected":268435456,"actual":268435456}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"uart.bytes","label":"串口寄存器区字节数","expected":256,"actual":256}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"uart.clock","label":"串口输入时钟频率（Hz）","expected":3686400,"actual":3686400}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"uart.irq","label":"串口中断号","expected":10,"actual":10}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"rtc.base","label":"RTC 寄存器起点","expected":1052672,"actual":1052672}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"rtc.bytes","label":"RTC 寄存器区字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"timebase.hz","label":"计时器频率（Hz）","expected":10000000,"actual":10000000}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"rtc.date","label":"RTC 起始日期","expected":"2000-01-01T00:00:00","actual":"2000-01-01T00:00:00"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"rtc.clock","label":"RTC 时钟来源","expected":"vm","actual":"vm"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"rtc.drift","label":"RTC 漂移方式","expected":"none","actual":"none"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":10,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":11,"lab":2,"group":"platform","case_id":"platform.boundaries","name":"七个地址分别在哪儿","variant":"default","phase":"main"}
+[实验二] 只按地址分类。0 在 RAM 外，1 已保留，2 可分配，3 未对齐。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"page.firmware","label":"0x80000000 是固件保留页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"page.before_ram","label":"0x7ffff000 在 RAM 起点之前","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"page.ram_end","label":"0x90000000 已在 RAM 之外","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"page.last_reserved","label":"0x86022000 是最后一张保留页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"page.first_free","label":"0x86023000 是第一张空闲页","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"page.last_free","label":"0x8ffff000 是 RAM 的最后一整页","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"page.unaligned","label":"0x86023001 没有按页对齐","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":11,"status":"PASS","checks":7,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":12,"lab":2,"group":"platform","case_id":"platform.reservations","name":"11 段保留区与空闲页数","variant":"default","phase":"main"}
+[实验二] 核对链接脚本预留的范围。资源只装了一小段，整段仍要保留。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"image.start","label":"内核映像起点","expected":2149580800,"actual":2149580800}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"image.end","label":"内核映像保留终点","expected":2181038080,"actual":2181038080}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"stack.start","label":"内核栈起点","expected":2181042176,"actual":2181042176}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"stack.end","label":"内核栈终点","expected":2181107712,"actual":2181107712}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"heap.start","label":"固定堆起点","expected":2181111808,"actual":2181111808}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"heap.end","label":"16 MiB 内核堆的上界","expected":2197889024,"actual":2197889024}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"tables.start","label":"启动页表起点","expected":2197893120,"actual":2197893120}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"tables.end","label":"启动页表终点","expected":2197958656,"actual":2197958656}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"ramdisk.start","label":"内存盘起点","expected":2197958656,"actual":2197958656}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"ramdisk.end","label":"内存盘预留区上界","expected":2235707392,"actual":2235707392}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"api.start","label":"课程 API 起点","expected":2235707392,"actual":2235707392}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"api.end","label":"课程 API 预留区上界","expected":2239901696,"actual":2239901696}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"elf.start","label":"课程 ELF 起点","expected":2239901696,"actual":2239901696}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"elf.end","label":"课程 ELF 预留区上界","expected":2248290304,"actual":2248290304}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"regions.aligned","label":"11 段保留区都按 4096 字节对齐","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"regions.contiguous","label":"保留区逐段相接，末端与普通页池起点相同","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"regions.nonoverlap","label":"保留区非空、互不重叠且位于 RAM 内","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"pages.total","label":"RAM 总页数","expected":65536,"actual":65536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"pages.reserved","label":"链接后的保留页数","expected":24611,"actual":24611}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"pages.free","label":"剩余的完整普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":12,"status":"PASS","checks":20,"detail":""}
+[实验二] 11 项自检结束，返回调用者。
+UART done

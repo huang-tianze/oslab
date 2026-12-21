@@ -50,7 +50,8 @@ fn try_input(x: u64) {
 /// 函数签名中的 `!` 表示它不会返回给启动代码。
 #[unsafe(no_mangle)]
 pub extern "C" fn oslab_main() -> ! {
-    try_input(7);
+    let _ = oslab_println!("x={} direct={} callback={} calls={}", 9, 14, 32, 1);
+    try_input(9);
     unsafe { lab_api::oslab_judge_lab_2_testcase() };
 
     let _ = console::write_line(format_args!("UART done"));
