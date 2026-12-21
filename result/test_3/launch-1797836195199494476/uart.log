@@ -1,0 +1,210 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : ---
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x000000008fe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imac
+Boot HART ISA Extensions    : sdtrig
+Boot HART PMP Count         : 0
+Boot HART PMP Granularity   : 0 bits
+Boot HART PMP Address Bits  : 0
+Boot HART MHPM Info         : 0 (0x00000000)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000000222
+Boot HART MEDELEG           : 0x000000000004b109
+[框架启动 01] 到达物理入口，准备临时栈。
+[框架启动 02] 临时栈已按 16 字节对齐，开始清空页表区。
+[框架启动 03] 页表区已清零，开始建立映射。
+[框架启动 04] 映射已建好，准备启用 Sv39。
+[框架启动 05] Sv39 已启用，下一步跳到高半区。
+[框架启动 06] 已在高半区执行，准备换用正式内核栈。
+[框架启动 07] 正式栈、gp 和 tp 已就绪，开始设置早期异常入口。
+[框架启动 08] 早期异常入口已就绪，S 态中断已关闭，开始清空 BSS。
+[框架启动 09] BSS 已清零，设备树地址已保存，开始初始化内核堆。
+[框架启动 10] 内核堆已就绪，准备调用 oslab_main。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":1,"lab":3,"group":"trap","case_id":"trap.registers","name":"ecall 前后的寄存器","variant":"default","phase":"main"}
+[OSLAB JUDGE FACT] 程序字节数=408
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"input","label":"程序长度在 1 到 4096 字节之间","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"space.create","label":"创建地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"map.code","label":"复制指令并改为可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"map.stack","label":"分配用户栈","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"map.result","label":"分配数据页并写入初值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"run.return","label":"调用 oslab_space_execute","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"run.reason","label":"程序终止原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"run.status","label":"退出状态或异常错误码","expected":37,"actual":37}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"result.read","label":"读回数据页的字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"space.destroy","label":"销毁地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"ra","label":"ecall 返回后的 ra","expected":4097,"actual":4097}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"sp","label":"ecall 返回后的 sp","expected":135152,"actual":135152}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"gp","label":"ecall 返回后的 gp","expected":4099,"actual":4099}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"tp","label":"ecall 返回后的 tp","expected":4100,"actual":4100}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"t0","label":"ecall 返回后的 t0","expected":4101,"actual":4101}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"t1","label":"ecall 返回后的 t1","expected":4102,"actual":4102}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"t2","label":"ecall 返回后的 t2","expected":4103,"actual":4103}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s0","label":"ecall 返回后的 s0","expected":4104,"actual":4104}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s1","label":"ecall 返回后的 s1","expected":4105,"actual":4105}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a0","label":"ecall 返回后的 a0","expected":18446744073709551578,"actual":18446744073709551578}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a1","label":"ecall 返回后的 a1","expected":4107,"actual":4107}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a2","label":"ecall 返回后的 a2","expected":4108,"actual":4108}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a3","label":"ecall 返回后的 a3","expected":4109,"actual":4109}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a4","label":"ecall 返回后的 a4","expected":4110,"actual":4110}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a5","label":"ecall 返回后的 a5","expected":4111,"actual":4111}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a6","label":"ecall 返回后的 a6","expected":4112,"actual":4112}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"a7","label":"ecall 返回后的 a7","expected":2147483647,"actual":2147483647}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s2","label":"ecall 返回后的 s2","expected":4114,"actual":4114}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s3","label":"ecall 返回后的 s3","expected":4115,"actual":4115}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s4","label":"ecall 返回后的 s4","expected":4116,"actual":4116}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s5","label":"ecall 返回后的 s5","expected":4117,"actual":4117}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s6","label":"ecall 返回后的 s6","expected":4118,"actual":4118}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s7","label":"ecall 返回后的 s7","expected":4119,"actual":4119}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s8","label":"ecall 返回后的 s8","expected":4120,"actual":4120}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s9","label":"ecall 返回后的 s9","expected":4121,"actual":4121}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s10","label":"ecall 返回后的 s10","expected":4122,"actual":4122}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"s11","label":"ecall 返回后的 s11","expected":4123,"actual":4123}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"t3","label":"ecall 返回后的 t3","expected":4124,"actual":4124}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"t4","label":"ecall 返回后的 t4","expected":4125,"actual":4125}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"t5","label":"ecall 返回后的 t5","expected":4126,"actual":4126}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"t6","label":"ecall 返回后的 t6","expected":196608,"actual":196608}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":1,"status":"PASS","checks":41,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":2,"lab":3,"group":"trap","case_id":"trap.sepc","name":"从 ecall 的下一条指令继续","variant":"default","phase":"main"}
+[OSLAB JUDGE FACT] 程序字节数=68
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"input","label":"程序长度在 1 到 4096 字节之间","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"space.create","label":"创建地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"map.code","label":"复制指令并改为可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"map.stack","label":"分配用户栈","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"map.result","label":"分配数据页并写入初值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"run.return","label":"调用 oslab_space_execute","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"run.reason","label":"程序终止原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"run.status","label":"退出状态或异常错误码","expected":37,"actual":37}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"result.read","label":"读回数据页的字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"space.destroy","label":"销毁地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"next.store","label":"用户程序保存的 a0","expected":-38,"actual":-38}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"next.marker","label":"返回后 t0 应从 290 增至 291","expected":291,"actual":291}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":2,"status":"PASS","checks":12,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":3,"lab":3,"group":"trap","case_id":"trap.scause","name":"用户程序读取地址 0","variant":"default","phase":"main"}
+[OSLAB JUDGE FACT] 程序字节数=56
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"input","label":"程序长度在 1 到 4096 字节之间","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"space.create","label":"创建地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"map.code","label":"复制指令并改为可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"map.stack","label":"分配用户栈","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"map.result","label":"分配数据页并写入初值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"run.return","label":"调用 oslab_space_execute","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"run.reason","label":"程序终止原因","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"run.status","label":"退出状态或异常错误码","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"result.read","label":"读回数据页的字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"space.destroy","label":"销毁地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"fault.before","label":"缺页前写入的标记","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"fault.after","label":"缺页后第二格保留初值","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":3,"status":"PASS","checks":12,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":4,"lab":3,"group":"trap","case_id":"trap.bad-syscall","name":"未知系统调用","variant":"default","phase":"main"}
+[OSLAB JUDGE FACT] 程序字节数=52
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"input","label":"程序长度在 1 到 4096 字节之间","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"space.create","label":"创建地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"map.code","label":"复制指令并改为可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"map.stack","label":"分配用户栈","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"map.result","label":"分配数据页并写入初值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"run.return","label":"调用 oslab_space_execute","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"run.reason","label":"程序终止原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"run.status","label":"退出状态或异常错误码","expected":7,"actual":7}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"result.read","label":"读回数据页的字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"space.destroy","label":"销毁地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"call.1","label":"第 1 次返回的值","expected":-38,"actual":-38}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":4,"status":"PASS","checks":11,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":5,"lab":3,"group":"trap","case_id":"trap.continuous","name":"连续三次系统调用","variant":"default","phase":"main"}
+[OSLAB JUDGE FACT] 程序字节数=120
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"input","label":"程序长度在 1 到 4096 字节之间","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"space.create","label":"创建地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"map.code","label":"复制指令并改为可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"map.stack","label":"分配用户栈","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"map.result","label":"分配数据页并写入初值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"run.return","label":"调用 oslab_space_execute","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"run.reason","label":"程序终止原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"run.status","label":"退出状态或异常错误码","expected":4660,"actual":4660}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"result.read","label":"读回数据页的字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"space.destroy","label":"销毁地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"call.1","label":"第 1 次返回的值","expected":-38,"actual":-38}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"after.1","label":"第 1 次返回写入的序号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"call.2","label":"第 2 次返回的值","expected":-38,"actual":-38}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"after.2","label":"第 2 次返回写入的序号","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"call.3","label":"第 3 次返回的值","expected":-38,"actual":-38}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"after.3","label":"第 3 次返回写入的序号","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":5,"status":"PASS","checks":16,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":6,"lab":3,"group":"trap","case_id":"trap.s-timer","name":"时钟中断后继续计算","variant":"default","phase":"main"}
+[OSLAB JUDGE FACT] 程序字节数=108
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"input","label":"程序长度在 1 到 4096 字节之间","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"space.create","label":"创建地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"map.code","label":"复制指令并改为可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"map.stack","label":"分配用户栈","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"map.result","label":"分配数据页并写入初值","expected":0,"actual":0}
+[实验三] 1 ms 后触发时钟中断，用户程序循环两千万次。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"run.return","label":"调用 oslab_space_execute","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"run.reason","label":"程序终止原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"run.status","label":"退出状态或异常错误码","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"result.read","label":"读回数据页的字节数","expected":4096,"actual":4096}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"space.destroy","label":"销毁地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"timer.arm","label":"设置时钟期限","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"timer.elapsed","label":"计算结束时期限已过","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"timer.pending","label":"中断处理后 sip.STIP 已清除","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"timer.enabled","label":"中断处理后 sie.STIE 仍使能","expected":32,"actual":32}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"loop.remaining","label":"剩余循环次数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"loop.completed","label":"已完成的循环次数","expected":20000000,"actual":20000000}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"loop.limit","label":"原来的循环上限","expected":20000000,"actual":20000000}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"loop.s0","label":"中断后的 s0","expected":74565,"actual":74565}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"loop.a1","label":"中断后的 a1","expected":144470,"actual":144470}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":6,"status":"PASS","checks":19,"detail":""}

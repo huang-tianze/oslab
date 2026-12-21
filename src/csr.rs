@@ -15,6 +15,22 @@ pub fn read<const CSR: u16>() -> usize {
 }
 
 #[inline(always)]
+pub fn read_and_clear_imm<const CSR: u16, const IMM: usize>() -> usize {
+    let mut old_value = 0usize;
+    unsafe {
+        asm!(
+            "csrrci {}, {}, {}",
+            out(reg) old_value,
+            const CSR,
+            const IMM,
+            options(nomem,nostack,preserves_flags)
+
+        )
+    }
+    old_value
+}
+
+#[inline(always)]
 pub fn write<const CSR: u16>(data: usize) {
     unsafe {
         asm!(
