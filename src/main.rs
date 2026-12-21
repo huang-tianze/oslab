@@ -34,7 +34,12 @@ pub extern "C" fn oslab_main() -> ! {
     user::install();
     irq::set_irq_handle(irq::S_TIMER, Some(irq::timer_handler));
 
-    unsafe { lab_api::oslab_judge_lab_3_testcase() }
+    unsafe {
+        lab_api::oslab_judge_lab_4_group_physical_pages_testcase();
+        lab_api::oslab_judge_lab_3_testcase();
+        lab_api::oslab_judge_lab_4_group_sv39_testcase();
+    }
+
     let _ = sbi::oslab_sbi_system_reset(0, 0);
     runtime::oslab_unimplemented()
 }
