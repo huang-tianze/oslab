@@ -8,14 +8,21 @@ pub use oslab_kernel_heap as heap;
 pub use oslab_runtime as runtime;
 pub use oslab_sbi as sbi;
 
+use crate::lab_api::oslab_judge_lab_1_testcase;
+
 #[path = "../lib/lab_api.rs"]
 pub mod lab_api;
 #[path = "../config/platform.rs"]
 pub mod platform;
 
+pub mod io;
+pub mod isa;
+pub mod mmio;
+
 // 目前还没有串口驱动。实验一之后，可以在等待前打印 _info 帮助排错。
 #[panic_handler]
-fn panic(_info: &core::panic::PanicInfo<'_>) -> ! {
+fn panic(info: &core::panic::PanicInfo<'_>) -> ! {
+    let _ = oslab_console::oslab_println!("{}", info);
     runtime::oslab_kernel_panic()
 }
 
@@ -23,6 +30,13 @@ fn panic(_info: &core::panic::PanicInfo<'_>) -> ! {
 /// 函数签名中的 `!` 表示它不会返回给启动代码。
 #[unsafe(no_mangle)]
 pub extern "C" fn oslab_main() -> ! {
-    // 实验一在等待前用串口打印 Hello,World!
+    unsafe {
+        oslab_judge_lab_1_testcase();
+    }
+
+    let _ = console::write_line(format_args!("UART done"));
+
+    console::flush();
+    let _ = sbi::oslab_sbi_system_reset(0, 0);
     runtime::oslab_unimplemented()
 }
