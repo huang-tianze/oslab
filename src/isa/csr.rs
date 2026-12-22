@@ -8,7 +8,7 @@
 //! - `asm volatile` + `"memory"`  → `asm!` 默认即 volatile；不写 `nomem`
 //!   等价于 memory clobber（允许编译器认为它读写内存）
 
-use super::reg::CsrReg;
+pub use super::reg::*;
 
 impl<const NUM: u16, const WRITABLE: bool> CsrReg<NUM, WRITABLE> {
     /// `csrr`：读取 CSR。
