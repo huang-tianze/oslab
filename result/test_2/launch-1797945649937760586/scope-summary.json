@@ -1,0 +1,488 @@
+{
+  "results": [
+    {
+      "case_id": "platform.constants",
+      "name": "两种语言中的平台常量",
+      "lab": 2,
+      "group": "lab2-foundations/platform",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/platform",
+          "case_id": "platform.constants",
+          "name": "两种语言中的平台常量",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "c",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 9,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=25136"
+        },
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/platform",
+          "case_id": "platform.constants",
+          "name": "两种语言中的平台常量",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "rust",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 10,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=27429"
+        }
+      ],
+      "selected_seen": 2,
+      "selected_required": 2,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "c/main",
+        "rust/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "platform.boundaries",
+      "name": "七个地址分别在哪儿",
+      "lab": 2,
+      "group": "lab2-foundations/platform",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/platform",
+          "case_id": "platform.boundaries",
+          "name": "七个地址分别在哪儿",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 11,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=29740"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "platform.reservations",
+      "name": "11 段保留区与空闲页数",
+      "lab": 2,
+      "group": "lab2-foundations/platform",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/platform",
+          "case_id": "platform.reservations",
+          "name": "11 段保留区与空闲页数",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 12,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=31242"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "interfaces.direct",
+      "name": "给外部函数传入 7",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "interfaces.direct",
+          "name": "给外部函数传入 7",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 1,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=14041"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "interfaces.callback",
+      "name": "乘三的回调",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "interfaces.callback",
+          "name": "乘三的回调",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 2,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=14535"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "interfaces.resource-boundaries",
+      "name": "资源的最后一个字节",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "interfaces.resource-boundaries",
+          "name": "资源的最后一个字节",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 3,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=15196"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "heap.allocate-read",
+      "name": "分配、写满并读回三个对象",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "heap.allocate-read",
+          "name": "分配、写满并读回三个对象",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 4,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=17410"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "heap.invalid-preserve",
+      "name": "错误的大小或对齐",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "heap.invalid-preserve",
+          "name": "错误的大小或对齐",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 5,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=18479"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "heap.exhaust-preserve",
+      "name": "堆满后读回原有数据",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "heap.exhaust-preserve",
+          "name": "堆满后读回原有数据",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 6,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=20717"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "heap.release-reuse",
+      "name": "释放一块再分配",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "heap.release-reuse",
+          "name": "释放一块再分配",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 7,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=21991"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    },
+    {
+      "case_id": "heap.restore-sie",
+      "name": "堆调用前后的中断开关",
+      "lab": 2,
+      "group": "lab2-foundations/practice",
+      "category": "practice",
+      "requirement": "provided",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 2,
+          "group": "lab2-foundations/practice",
+          "case_id": "heap.restore-sie",
+          "name": "堆调用前后的中断开关",
+          "category": "practice",
+          "requirement": "provided",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1797945649937760586",
+          "attempt": 8,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/oslab/oslab/kernel/rust-kernel/build/launch-1797945649937760586/uart.log:byte=23798"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "0",
+      "earned_points": "0",
+      "complete": true
+    }
+  ],
+  "completion": {
+    "base": {
+      "selected": 11,
+      "counts": {
+        "PASS": 11,
+        "FAIL": 0,
+        "UNIMPLEMENTED": 0,
+        "PREREQUISITE": 0,
+        "CRASH": 0,
+        "TIMEOUT": 0,
+        "INVALID": 0,
+        "NOT_RUN": 0
+      },
+      "complete": true,
+      "passed": true,
+      "status": "PASS"
+    },
+    "optional": {
+      "selected": 0,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "UNIMPLEMENTED": 0,
+        "PREREQUISITE": 0,
+        "CRASH": 0,
+        "TIMEOUT": 0,
+        "INVALID": 0,
+        "NOT_RUN": 0
+      },
+      "complete": false,
+      "passed": false,
+      "status": "NOT_SELECTED"
+    },
+    "basis": "base",
+    "passed": true
+  },
+  "scope_complete": true,
+  "process_complete": false
+}
