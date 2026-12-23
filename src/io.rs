@@ -1,13 +1,14 @@
 pub mod uart {
     #![allow(non_upper_case_globals)]
-    use crate::{isa::fence::fence, mmio, platform::UART0_BASE};
+
+    use crate::platform::UART0_BASE;
     const uart0: usize = UART0_BASE as usize;
 
     #[allow(clippy::identity_op)]
-    const thr: usize = uart0 + 0x00; // Transmitter Holding Register
+    const thr: *mut u8 = (uart0 + 0x00) as *mut u8; // Transmitter Holding Register
     #[allow(clippy::identity_op)]
-    const rbr: usize = uart0 + 0x00; // Receiver Buffer Register
-    const lsr: usize = uart0 + 0x05; // Line Status Register
+    const rbr: *const u8 = (uart0 + 0x00) as *const u8; // Receiver Buffer Register
+    const lsr: *const u8 = (uart0 + 0x05) as *const u8; // Line Status Register
 
     #[allow(unused)]
     const lcr: usize = uart0 + 0x03; // Line Control Register
@@ -20,16 +21,16 @@ pub mod uart {
 
     pub fn putchar(ch: u8) {
         loop {
-            if mmio::read8_nofence(lsr) & thre != 0 {
+            if unsafe { core::ptr::read_volatile(lsr) } & thre != 0 {
                 break;
             }
         }
-        mmio::write8(thr, ch);
+        unsafe { core::ptr::write_volatile(thr, ch) }
     }
 
     pub fn try_getchar(ch: &mut u8) -> bool {
-        if mmio::read8_nofence(lsr) & dr != 0 {
-            *ch = mmio::read8(rbr);
+        if unsafe { core::ptr::read_volatile(lsr) } & dr != 0 {
+            *ch = unsafe { core::ptr::read_volatile(rbr) };
             true
         } else {
             false
@@ -38,34 +39,11 @@ pub mod uart {
 
     pub fn flush() {
         loop {
-            if mmio::read8_nofence(lsr) & finished != 0 {
+            if unsafe { core::ptr::read_volatile(lsr) } & finished != 0 {
                 break;
             }
         }
-        fence();
     }
 }
 
 pub use uart::*;
-
-/// Lab.1
-#[unsafe(no_mangle)]
-pub extern "C" fn oslab_uart_put(byte: u8) {
-    putchar(byte);
-}
-
-/// Lab.1
-#[unsafe(no_mangle)]
-pub extern "C" fn oslab_uart_try_get() -> i32 {
-    let mut ch = 0;
-    match try_getchar(&mut ch) {
-        true => ch as i32,
-        false => -1,
-    }
-}
-
-/// Lab.1
-#[unsafe(no_mangle)]
-pub extern "C" fn oslab_uart_flush() {
-    flush();
-}
