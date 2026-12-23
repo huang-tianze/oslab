@@ -13,9 +13,8 @@ pub mod lab_api;
 pub mod platform;
 
 pub mod csr;
-pub mod io;
+pub mod uart;
 pub mod irq;
-pub mod mmio;
 pub mod pager;
 pub mod sv39;
 pub mod timer;
