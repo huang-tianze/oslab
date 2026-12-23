@@ -1,3 +1,5 @@
+use crate::abi;
+use crate::isa::csr::Sscratch;
 use crate::static_assert;
 
 pub fn disable() {
@@ -12,6 +14,7 @@ pub fn init() {
     disable();
     crate::csr::Sie::write(0);
     crate::csr::Stvec::write(trap_entry as *const () as u64);
+    Sscratch::write(0);
 }
 
 pub fn set_enable(source: u16, enable: bool) {
@@ -30,7 +33,7 @@ pub struct Frame {
     pub sepc: usize,
     pub scause: usize,
     pub stval: usize,
-    pub kernel_sp: usize,
+    pub sscratch_restore: usize,
 }
 
 static_assert! {
@@ -40,11 +43,55 @@ static_assert! {
     core::mem::offset_of!(Frame,sepc) == 264,
     core::mem::offset_of!(Frame,scause) == 272,
     core::mem::offset_of!(Frame,stval) == 280,
-    core::mem::offset_of!(Frame,kernel_sp) == 288
+    core::mem::offset_of!(Frame,sscratch_restore) == 288
 }
 
 core::arch::global_asm!(include_str!("trap.S"));
 
 unsafe extern "C" {
     fn trap_entry();
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn dispatch(frame: &mut Frame) {
+    let from_user = frame.sstatus & (1usize << 8) == 0;
+    let interrupt = frame.scause & (1usize << 63) != 0;
+    let code = frame.scause & !(1usize << 63);
+
+    if interrupt {
+        if code == 5 {
+            let _ = crate::sbi::oslab_sbi_time_set_timer(u64::MAX);
+            return;
+        }
+        panic!(
+            "unexpected interrupt: scause={:#x} sepc={:#x}",
+            frame.scause, frame.sepc
+        );
+    }
+
+    if from_user && code == 8 {
+        let syscall = frame.x[17];
+        if syscall == abi::SYS_EXIT {
+            let value = frame.x[10] as isize;
+            if value < 0 || value > i32::MAX as isize {
+                crate::scheduler::exit_current(-abi::EINVAL, 2);
+            } else {
+                crate::scheduler::exit_current(value as i64, 1);
+            }
+        } else {
+            frame.x[10] = (-abi::ENOSYS) as usize;
+            frame.sepc = frame.sepc.wrapping_add(4);
+        }
+        return;
+    }
+
+    // any exception
+    if from_user {
+        crate::scheduler::exit_current(-abi::EFAULT, 2);
+    }
+
+    panic!(
+        "unexpected trap: scause={:#x} sepc={:#x} stval={:#x}",
+        frame.scause, frame.sepc, frame.stval
+    );
 }

@@ -1,0 +1,492 @@
+{"offset": 3602, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 4, "group": "physical-pages", "case_id": "phys.unique", "name": "40925 张物理页各不相同", "variant": "C", "phase": "main"}
+{"offset": 3913, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 4084, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 4247, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 4410, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 4572, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 4742, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.unique", "label": "尚未归还的物理页没有重复分配", "expected": 1, "actual": 1}
+{"offset": 4913, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.aligned", "label": "每个物理地址都在普通页池内且按页对齐", "expected": 1, "actual": 1}
+{"offset": 5097, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 7, "detail": ""}
+{"offset": 5198, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 4, "group": "physical-pages", "case_id": "phys.exhaustion", "name": "分完 40925 页后再申请", "variant": "C", "phase": "main"}
+{"offset": 5511, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 5682, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 5845, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 6008, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 6170, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 6340, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "allocation.exhausted", "label": "分完所有页以后再申请的返回值", "expected": -12, "actual": -12}
+{"offset": 6518, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "allocation.output", "label": "失败后接收地址的变量应保留原值", "expected": 123, "actual": 123}
+{"offset": 6696, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 7, "detail": ""}
+{"offset": 6797, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 4, "group": "physical-pages", "case_id": "phys.reuse", "name": "只归还一张页再申请", "variant": "C", "phase": "main"}
+{"offset": 7104, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 7275, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 7438, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 7601, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 7763, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 7933, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "allocation.reused", "label": "只归还一页就只能取回这一页，再申请应得 -12", "expected": 1, "actual": 1}
+{"offset": 8123, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 6, "detail": ""}
+{"offset": 8224, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 4, "group": "physical-pages", "case_id": "phys.reservations", "name": "保留区和不能归还的地址", "variant": "C", "phase": "main"}
+{"offset": 8474, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "free.unaligned", "label": "归还没有按页对齐的地址", "expected": -22, "actual": -22}
+{"offset": 8637, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "free.reserved", "label": "归还普通页池前的一张保留页", "expected": -22, "actual": -22}
+{"offset": 8805, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "free.twice", "label": "第二次归还同一张页", "expected": -22, "actual": -22}
+{"offset": 9028, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 9199, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 9362, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 9525, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 9687, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 9857, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "allocation.reservations", "label": "分配的所有页都避开了保留区", "expected": 1, "actual": 1}
+{"offset": 10031, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 9, "detail": ""}
+{"offset": 10132, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 4, "group": "physical-pages", "case_id": "phys.unique", "name": "40925 张物理页各不相同", "variant": "Rust", "phase": "main"}
+{"offset": 10446, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 10617, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 10780, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 10943, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 11105, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 11275, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "allocation.unique", "label": "尚未归还的物理页没有重复分配", "expected": 1, "actual": 1}
+{"offset": 11446, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "allocation.aligned", "label": "每个物理地址都在普通页池内且按页对齐", "expected": 1, "actual": 1}
+{"offset": 11630, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 7, "detail": ""}
+{"offset": 11731, "schema_version": 2, "event": "begin", "attempt": 6, "lab": 4, "group": "physical-pages", "case_id": "phys.exhaustion", "name": "分完 40925 页后再申请", "variant": "Rust", "phase": "main"}
+{"offset": 12047, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 12218, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 12381, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 12544, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 12706, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 12876, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "allocation.exhausted", "label": "分完所有页以后再申请的返回值", "expected": -12, "actual": -12}
+{"offset": 13054, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "allocation.output", "label": "失败后接收地址的变量应保留原值", "expected": 123, "actual": 123}
+{"offset": 13232, "schema_version": 2, "event": "end", "attempt": 6, "status": "PASS", "checks": 7, "detail": ""}
+{"offset": 13333, "schema_version": 2, "event": "begin", "attempt": 7, "lab": 4, "group": "physical-pages", "case_id": "phys.reuse", "name": "只归还一张页再申请", "variant": "Rust", "phase": "main"}
+{"offset": 13643, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 13814, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 13977, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 14140, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 14302, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 14472, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "allocation.reused", "label": "只归还一页就只能取回这一页，再申请应得 -12", "expected": 1, "actual": 1}
+{"offset": 14662, "schema_version": 2, "event": "end", "attempt": 7, "status": "PASS", "checks": 6, "detail": ""}
+{"offset": 14763, "schema_version": 2, "event": "begin", "attempt": 8, "lab": 4, "group": "physical-pages", "case_id": "phys.reservations", "name": "保留区和不能归还的地址", "variant": "Rust", "phase": "main"}
+{"offset": 15016, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "free.unaligned", "label": "归还没有按页对齐的地址", "expected": -22, "actual": -22}
+{"offset": 15179, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "free.reserved", "label": "归还普通页池前的一张保留页", "expected": -22, "actual": -22}
+{"offset": 15347, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "free.twice", "label": "第二次归还同一张页", "expected": -22, "actual": -22}
+{"offset": 15570, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "inventory.count", "label": "第一次取到的不同物理页数", "expected": 40925, "actual": 40925}
+{"offset": 15741, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "cleanup.count", "label": "第一次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 15904, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "restore.count", "label": "清理后再次取到的页数", "expected": 40925, "actual": 40925}
+{"offset": 16067, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "restore.free", "label": "第二次成功归还的页数", "expected": 40925, "actual": 40925}
+{"offset": 16229, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "restore.complete", "label": "第二次分完所有页，再全部归还", "expected": 1, "actual": 1}
+{"offset": 16399, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "allocation.reservations", "label": "分配的所有页都避开了保留区", "expected": 1, "actual": 1}
+{"offset": 16573, "schema_version": 2, "event": "end", "attempt": 8, "status": "PASS", "checks": 9, "detail": ""}
+{"offset": 16674, "schema_version": 2, "event": "begin", "attempt": 9, "lab": 3, "group": "trap", "case_id": "trap.registers", "name": "ecall 前后的寄存器", "variant": "default", "phase": "main"}
+{"offset": 16895, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input", "label": "程序长度在 1 到 4096 字节之间", "expected": 1, "actual": 1}
+{"offset": 17051, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "space.create", "label": "创建地址空间", "expected": 0, "actual": 0}
+{"offset": 17193, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "map.code", "label": "复制指令并改为可读、可执行", "expected": 0, "actual": 0}
+{"offset": 17352, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "map.stack", "label": "分配用户栈", "expected": 0, "actual": 0}
+{"offset": 17488, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "map.result", "label": "分配数据页并写入初值", "expected": 0, "actual": 0}
+{"offset": 17640, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "run.return", "label": "调用 oslab_space_execute", "expected": 0, "actual": 0}
+{"offset": 17788, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "run.reason", "label": "程序终止原因", "expected": 1, "actual": 1}
+{"offset": 17928, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "run.status", "label": "退出状态或异常错误码", "expected": 37, "actual": 37}
+{"offset": 18082, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "result.read", "label": "读回数据页的字节数", "expected": 4096, "actual": 4096}
+{"offset": 18238, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "space.destroy", "label": "销毁地址空间", "expected": 0, "actual": 0}
+{"offset": 18381, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "ra", "label": "ecall 返回后的 ra", "expected": 4097, "actual": 4097}
+{"offset": 18522, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "sp", "label": "ecall 返回后的 sp", "expected": 135152, "actual": 135152}
+{"offset": 18667, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "gp", "label": "ecall 返回后的 gp", "expected": 4099, "actual": 4099}
+{"offset": 18808, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "tp", "label": "ecall 返回后的 tp", "expected": 4100, "actual": 4100}
+{"offset": 18949, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "t0", "label": "ecall 返回后的 t0", "expected": 4101, "actual": 4101}
+{"offset": 19090, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "t1", "label": "ecall 返回后的 t1", "expected": 4102, "actual": 4102}
+{"offset": 19231, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "t2", "label": "ecall 返回后的 t2", "expected": 4103, "actual": 4103}
+{"offset": 19372, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s0", "label": "ecall 返回后的 s0", "expected": 4104, "actual": 4104}
+{"offset": 19513, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s1", "label": "ecall 返回后的 s1", "expected": 4105, "actual": 4105}
+{"offset": 19654, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a0", "label": "ecall 返回后的 a0", "expected": 18446744073709551578, "actual": 18446744073709551578}
+{"offset": 19827, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a1", "label": "ecall 返回后的 a1", "expected": 4107, "actual": 4107}
+{"offset": 19968, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a2", "label": "ecall 返回后的 a2", "expected": 4108, "actual": 4108}
+{"offset": 20109, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a3", "label": "ecall 返回后的 a3", "expected": 4109, "actual": 4109}
+{"offset": 20250, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a4", "label": "ecall 返回后的 a4", "expected": 4110, "actual": 4110}
+{"offset": 20391, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a5", "label": "ecall 返回后的 a5", "expected": 4111, "actual": 4111}
+{"offset": 20532, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a6", "label": "ecall 返回后的 a6", "expected": 4112, "actual": 4112}
+{"offset": 20673, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "a7", "label": "ecall 返回后的 a7", "expected": 2147483647, "actual": 2147483647}
+{"offset": 20826, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s2", "label": "ecall 返回后的 s2", "expected": 4114, "actual": 4114}
+{"offset": 20967, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s3", "label": "ecall 返回后的 s3", "expected": 4115, "actual": 4115}
+{"offset": 21108, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s4", "label": "ecall 返回后的 s4", "expected": 4116, "actual": 4116}
+{"offset": 21249, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s5", "label": "ecall 返回后的 s5", "expected": 4117, "actual": 4117}
+{"offset": 21390, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s6", "label": "ecall 返回后的 s6", "expected": 4118, "actual": 4118}
+{"offset": 21531, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s7", "label": "ecall 返回后的 s7", "expected": 4119, "actual": 4119}
+{"offset": 21672, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s8", "label": "ecall 返回后的 s8", "expected": 4120, "actual": 4120}
+{"offset": 21813, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s9", "label": "ecall 返回后的 s9", "expected": 4121, "actual": 4121}
+{"offset": 21954, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s10", "label": "ecall 返回后的 s10", "expected": 4122, "actual": 4122}
+{"offset": 22097, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "s11", "label": "ecall 返回后的 s11", "expected": 4123, "actual": 4123}
+{"offset": 22240, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "t3", "label": "ecall 返回后的 t3", "expected": 4124, "actual": 4124}
+{"offset": 22381, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "t4", "label": "ecall 返回后的 t4", "expected": 4125, "actual": 4125}
+{"offset": 22522, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "t5", "label": "ecall 返回后的 t5", "expected": 4126, "actual": 4126}
+{"offset": 22663, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "t6", "label": "ecall 返回后的 t6", "expected": 196608, "actual": 196608}
+{"offset": 22808, "schema_version": 2, "event": "end", "attempt": 9, "status": "PASS", "checks": 41, "detail": ""}
+{"offset": 22910, "schema_version": 2, "event": "begin", "attempt": 10, "lab": 3, "group": "trap", "case_id": "trap.sepc", "name": "从 ecall 的下一条指令继续", "variant": "default", "phase": "main"}
+{"offset": 23136, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input", "label": "程序长度在 1 到 4096 字节之间", "expected": 1, "actual": 1}
+{"offset": 23293, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "space.create", "label": "创建地址空间", "expected": 0, "actual": 0}
+{"offset": 23436, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "map.code", "label": "复制指令并改为可读、可执行", "expected": 0, "actual": 0}
+{"offset": 23596, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "map.stack", "label": "分配用户栈", "expected": 0, "actual": 0}
+{"offset": 23733, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "map.result", "label": "分配数据页并写入初值", "expected": 0, "actual": 0}
+{"offset": 23886, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "run.return", "label": "调用 oslab_space_execute", "expected": 0, "actual": 0}
+{"offset": 24035, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "run.reason", "label": "程序终止原因", "expected": 1, "actual": 1}
+{"offset": 24176, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "run.status", "label": "退出状态或异常错误码", "expected": 37, "actual": 37}
+{"offset": 24331, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "result.read", "label": "读回数据页的字节数", "expected": 4096, "actual": 4096}
+{"offset": 24488, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "space.destroy", "label": "销毁地址空间", "expected": 0, "actual": 0}
+{"offset": 24632, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "next.store", "label": "用户程序保存的 a0", "expected": -38, "actual": -38}
+{"offset": 24783, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "next.marker", "label": "返回后 t0 应从 290 增至 291", "expected": 291, "actual": 291}
+{"offset": 24945, "schema_version": 2, "event": "end", "attempt": 10, "status": "PASS", "checks": 12, "detail": ""}
+{"offset": 25048, "schema_version": 2, "event": "begin", "attempt": 11, "lab": 3, "group": "trap", "case_id": "trap.scause", "name": "用户程序读取地址 0", "variant": "default", "phase": "main"}
+{"offset": 25268, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "input", "label": "程序长度在 1 到 4096 字节之间", "expected": 1, "actual": 1}
+{"offset": 25425, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "space.create", "label": "创建地址空间", "expected": 0, "actual": 0}
+{"offset": 25568, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "map.code", "label": "复制指令并改为可读、可执行", "expected": 0, "actual": 0}
+{"offset": 25728, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "map.stack", "label": "分配用户栈", "expected": 0, "actual": 0}
+{"offset": 25865, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "map.result", "label": "分配数据页并写入初值", "expected": 0, "actual": 0}
+{"offset": 26018, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "run.return", "label": "调用 oslab_space_execute", "expected": 0, "actual": 0}
+{"offset": 26167, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "run.reason", "label": "程序终止原因", "expected": 2, "actual": 2}
+{"offset": 26308, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "run.status", "label": "退出状态或异常错误码", "expected": -14, "actual": -14}
+{"offset": 26465, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "result.read", "label": "读回数据页的字节数", "expected": 4096, "actual": 4096}
+{"offset": 26622, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "space.destroy", "label": "销毁地址空间", "expected": 0, "actual": 0}
+{"offset": 26766, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "fault.before", "label": "缺页前写入的标记", "expected": 1, "actual": 1}
+{"offset": 26915, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "fault.after", "label": "缺页后第二格保留初值", "expected": -1, "actual": -1}
+{"offset": 27071, "schema_version": 2, "event": "end", "attempt": 11, "status": "PASS", "checks": 12, "detail": ""}
+{"offset": 27174, "schema_version": 2, "event": "begin", "attempt": 12, "lab": 3, "group": "trap", "case_id": "trap.bad-syscall", "name": "未知系统调用", "variant": "default", "phase": "main"}
+{"offset": 27391, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "input", "label": "程序长度在 1 到 4096 字节之间", "expected": 1, "actual": 1}
+{"offset": 27548, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "space.create", "label": "创建地址空间", "expected": 0, "actual": 0}
+{"offset": 27691, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "map.code", "label": "复制指令并改为可读、可执行", "expected": 0, "actual": 0}
+{"offset": 27851, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "map.stack", "label": "分配用户栈", "expected": 0, "actual": 0}
+{"offset": 27988, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "map.result", "label": "分配数据页并写入初值", "expected": 0, "actual": 0}
+{"offset": 28141, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "run.return", "label": "调用 oslab_space_execute", "expected": 0, "actual": 0}
+{"offset": 28290, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "run.reason", "label": "程序终止原因", "expected": 1, "actual": 1}
+{"offset": 28431, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "run.status", "label": "退出状态或异常错误码", "expected": 7, "actual": 7}
+{"offset": 28584, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "result.read", "label": "读回数据页的字节数", "expected": 4096, "actual": 4096}
+{"offset": 28741, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "space.destroy", "label": "销毁地址空间", "expected": 0, "actual": 0}
+{"offset": 28885, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "call.1", "label": "第 1 次返回的值", "expected": -38, "actual": -38}
+{"offset": 29029, "schema_version": 2, "event": "end", "attempt": 12, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 29132, "schema_version": 2, "event": "begin", "attempt": 13, "lab": 3, "group": "trap", "case_id": "trap.continuous", "name": "连续三次系统调用", "variant": "default", "phase": "main"}
+{"offset": 29355, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "input", "label": "程序长度在 1 到 4096 字节之间", "expected": 1, "actual": 1}
+{"offset": 29512, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "space.create", "label": "创建地址空间", "expected": 0, "actual": 0}
+{"offset": 29655, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "map.code", "label": "复制指令并改为可读、可执行", "expected": 0, "actual": 0}
+{"offset": 29815, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "map.stack", "label": "分配用户栈", "expected": 0, "actual": 0}
+{"offset": 29952, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "map.result", "label": "分配数据页并写入初值", "expected": 0, "actual": 0}
+{"offset": 30105, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "run.return", "label": "调用 oslab_space_execute", "expected": 0, "actual": 0}
+{"offset": 30254, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "run.reason", "label": "程序终止原因", "expected": 1, "actual": 1}
+{"offset": 30395, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "run.status", "label": "退出状态或异常错误码", "expected": 4660, "actual": 4660}
+{"offset": 30554, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "result.read", "label": "读回数据页的字节数", "expected": 4096, "actual": 4096}
+{"offset": 30711, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "space.destroy", "label": "销毁地址空间", "expected": 0, "actual": 0}
+{"offset": 30855, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "call.1", "label": "第 1 次返回的值", "expected": -38, "actual": -38}
+{"offset": 30999, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "after.1", "label": "第 1 次返回写入的序号", "expected": 1, "actual": 1}
+{"offset": 31149, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "call.2", "label": "第 2 次返回的值", "expected": -38, "actual": -38}
+{"offset": 31293, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "after.2", "label": "第 2 次返回写入的序号", "expected": 2, "actual": 2}
+{"offset": 31443, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "call.3", "label": "第 3 次返回的值", "expected": -38, "actual": -38}
+{"offset": 31587, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "after.3", "label": "第 3 次返回写入的序号", "expected": 3, "actual": 3}
+{"offset": 31737, "schema_version": 2, "event": "end", "attempt": 13, "status": "PASS", "checks": 16, "detail": ""}
+{"offset": 31840, "schema_version": 2, "event": "begin", "attempt": 14, "lab": 3, "group": "trap", "case_id": "trap.s-timer", "name": "时钟中断后继续计算", "variant": "default", "phase": "main"}
+{"offset": 32063, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "input", "label": "程序长度在 1 到 4096 字节之间", "expected": 1, "actual": 1}
+{"offset": 32220, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "space.create", "label": "创建地址空间", "expected": 0, "actual": 0}
+{"offset": 32363, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "map.code", "label": "复制指令并改为可读、可执行", "expected": 0, "actual": 0}
+{"offset": 32523, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "map.stack", "label": "分配用户栈", "expected": 0, "actual": 0}
+{"offset": 32660, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "map.result", "label": "分配数据页并写入初值", "expected": 0, "actual": 0}
+{"offset": 32888, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "run.return", "label": "调用 oslab_space_execute", "expected": 0, "actual": 0}
+{"offset": 33037, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "run.reason", "label": "程序终止原因", "expected": 1, "actual": 1}
+{"offset": 33178, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "run.status", "label": "退出状态或异常错误码", "expected": 0, "actual": 0}
+{"offset": 33331, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "result.read", "label": "读回数据页的字节数", "expected": 4096, "actual": 4096}
+{"offset": 33488, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "space.destroy", "label": "销毁地址空间", "expected": 0, "actual": 0}
+{"offset": 33632, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "timer.arm", "label": "设置时钟期限", "expected": 0, "actual": 0}
+{"offset": 33772, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "timer.elapsed", "label": "计算结束时期限已过", "expected": 1, "actual": 1}
+{"offset": 33925, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "timer.pending", "label": "中断处理后 sip.STIP 已清除", "expected": 0, "actual": 0}
+{"offset": 34085, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "timer.enabled", "label": "中断处理后 sie.STIE 仍使能", "expected": 32, "actual": 32}
+{"offset": 34247, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "loop.remaining", "label": "剩余循环次数", "expected": 0, "actual": 0}
+{"offset": 34392, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "loop.completed", "label": "已完成的循环次数", "expected": 20000000, "actual": 20000000}
+{"offset": 34557, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "loop.limit", "label": "原来的循环上限", "expected": 20000000, "actual": 20000000}
+{"offset": 34715, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "loop.s0", "label": "中断后的 s0", "expected": 74565, "actual": 74565}
+{"offset": 34858, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "loop.a1", "label": "中断后的 a1", "expected": 144470, "actual": 144470}
+{"offset": 35003, "schema_version": 2, "event": "end", "attempt": 14, "status": "PASS", "checks": 19, "detail": ""}
+{"offset": 35106, "schema_version": 2, "event": "begin", "attempt": 15, "lab": 4, "group": "sv39", "case_id": "vm.permissions", "name": "用户只读页能做什么", "variant": "default", "phase": "main"}
+{"offset": 35292, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fixture.create", "label": "创建临时空间，准备共享内核映射", "expected": 0, "actual": 0}
+{"offset": 35464, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fixture.destroy", "label": "销毁临时空间", "expected": 0, "actual": 0}
+{"offset": 35610, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "capacity.positive", "label": "开始前至少能分配一张普通页", "expected": 1, "actual": 1}
+{"offset": 35779, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fixture.prepare", "label": "为 A 准备代码、栈和结果页", "expected": 0, "actual": 0}
+{"offset": 36036, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.seed", "label": "先映射一张用户可写页，放入 65", "expected": 0, "actual": 0}
+{"offset": 36198, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 36356, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 36513, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 36681, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 36843, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.status", "label": "用户退出值或异常状态", "expected": 66, "actual": 66}
+{"offset": 37000, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 37161, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.entered", "label": "访问前用户程序写下的标记", "expected": 7, "actual": 7}
+{"offset": 37323, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 37502, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "write.value", "label": "用户程序留下的数据", "expected": 66, "actual": 66}
+{"offset": 37655, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.remap", "label": "写入 66 后，把同一页改成只读", "expected": 0, "actual": 0}
+{"offset": 37816, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.lookup", "label": "查询只读页里的 0x20007", "expected": 0, "actual": 0}
+{"offset": 37967, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.offset", "label": "物理地址的页内偏移", "expected": 7, "actual": 7}
+{"offset": 38116, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.address", "label": "查询 0x20007 得到的完整物理地址", "expected": 2248511495, "actual": 2248511495}
+{"offset": 38299, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.flags", "label": "用户只读权限（R 和 U）", "expected": 9, "actual": 9}
+{"offset": 38451, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.size", "label": "每页字节数", "expected": 4096, "actual": 4096}
+{"offset": 38592, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 38749, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 38905, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 39072, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 39233, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.status", "label": "用户退出值或异常状态", "expected": 66, "actual": 66}
+{"offset": 39389, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 39549, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 39710, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 39888, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "read.value", "label": "用户程序留下的数据", "expected": 66, "actual": 66}
+{"offset": 40040, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 40198, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 40355, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 40523, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 40685, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 40844, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 41005, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.entered", "label": "访问前用户程序写下的标记", "expected": 5, "actual": 5}
+{"offset": 41167, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 41346, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "store.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 41497, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.copy", "label": "写入失败后重新读一个字节", "expected": 1, "actual": 1}
+{"offset": 41653, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "ro.unchanged", "label": "写入失败后原来的 66 仍在", "expected": 66, "actual": 66}
+{"offset": 41814, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "nx.writable", "label": "临时改为可写，准备一段指令", "expected": 0, "actual": 0}
+{"offset": 41977, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "nx.copy", "label": "写入的指令字节数", "expected": 28, "actual": 28}
+{"offset": 42123, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "nx.readonly", "label": "改回只读，禁止取指", "expected": 0, "actual": 0}
+{"offset": 42274, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 42434, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 42593, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 42763, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 42927, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 43088, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 43251, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.entered", "label": "访问前用户程序写下的标记", "expected": 6, "actual": 6}
+{"offset": 43415, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 43596, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "execute.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 43823, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "cleanup.deactivate", "label": "切回启动页表", "expected": 0, "actual": 0}
+{"offset": 43972, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "cleanup.a", "label": "销毁尚未回收的空间 A", "expected": 0, "actual": 0}
+{"offset": 44123, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "cleanup.b", "label": "销毁尚未回收的空间 B", "expected": 0, "actual": 0}
+{"offset": 44274, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "cleanup.capacity", "label": "清理后能再次申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 44450, "schema_version": 2, "event": "end", "attempt": 15, "status": "PASS", "checks": 56, "detail": ""}
+{"offset": 44553, "schema_version": 2, "event": "begin", "attempt": 16, "lab": 4, "group": "sv39", "case_id": "vm.isolation", "name": "同一虚拟地址里的 A 和 B", "variant": "default", "phase": "main"}
+{"offset": 44742, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fixture.create", "label": "创建临时空间，准备共享内核映射", "expected": 0, "actual": 0}
+{"offset": 44914, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fixture.destroy", "label": "销毁临时空间", "expected": 0, "actual": 0}
+{"offset": 45060, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "capacity.positive", "label": "开始前至少能分配一张普通页", "expected": 1, "actual": 1}
+{"offset": 45229, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fixture.prepare", "label": "为 A 准备代码、栈和结果页", "expected": 0, "actual": 0}
+{"offset": 45491, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.prepare", "label": "为 B 准备独立的代码、栈和结果页", "expected": 0, "actual": 0}
+{"offset": 45658, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.seed", "label": "在 A 的 0x20000 写入 65", "expected": 0, "actual": 0}
+{"offset": 45804, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.seed", "label": "在 B 的 0x20000 写入 66", "expected": 0, "actual": 0}
+{"offset": 45950, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.map", "label": "只在 A 映射 0x30000", "expected": 0, "actual": 0}
+{"offset": 46094, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.lookup", "label": "查询 A 的 0x20000", "expected": 0, "actual": 0}
+{"offset": 46235, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.lookup", "label": "查询 B 的 0x20000", "expected": 0, "actual": 0}
+{"offset": 46376, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "backing.distinct", "label": "两个空间用的是不同的物理页", "expected": 1, "actual": 1}
+{"offset": 46544, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 46703, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 46861, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 47030, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 47193, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.status", "label": "用户退出值或异常状态", "expected": 65, "actual": 65}
+{"offset": 47351, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 47513, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 47676, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 47856, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "a.read.value", "label": "用户程序留下的数据", "expected": 65, "actual": 65}
+{"offset": 48010, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 48169, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 48327, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 48496, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 48659, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.status", "label": "用户退出值或异常状态", "expected": 66, "actual": 66}
+{"offset": 48817, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 48979, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 49142, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 49322, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "b.read.value", "label": "用户程序留下的数据", "expected": 66, "actual": 66}
+{"offset": 49476, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 49633, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 49789, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 49956, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 50117, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 50275, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 50435, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.entered", "label": "访问前用户程序写下的标记", "expected": 2, "actual": 2}
+{"offset": 50596, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 50774, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "peer.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 50924, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 51083, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 51241, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 51410, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 51573, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 51733, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 51895, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.entered", "label": "访问前用户程序写下的标记", "expected": 4, "actual": 4}
+{"offset": 52058, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 52238, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "kernel.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 52464, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "cleanup.deactivate", "label": "切回启动页表", "expected": 0, "actual": 0}
+{"offset": 52613, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "cleanup.a", "label": "销毁尚未回收的空间 A", "expected": 0, "actual": 0}
+{"offset": 52764, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "cleanup.b", "label": "销毁尚未回收的空间 B", "expected": 0, "actual": 0}
+{"offset": 52915, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "cleanup.capacity", "label": "清理后能再次申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 53091, "schema_version": 2, "event": "end", "attempt": 16, "status": "PASS", "checks": 51, "detail": ""}
+{"offset": 53194, "schema_version": 2, "event": "begin", "attempt": 17, "lab": 4, "group": "sv39", "case_id": "vm.revoke", "name": "不换根，撤销后再映射", "variant": "default", "phase": "main"}
+{"offset": 53378, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "fixture.create", "label": "创建临时空间，准备共享内核映射", "expected": 0, "actual": 0}
+{"offset": 53550, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "fixture.destroy", "label": "销毁临时空间", "expected": 0, "actual": 0}
+{"offset": 53696, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "capacity.positive", "label": "开始前至少能分配一张普通页", "expected": 1, "actual": 1}
+{"offset": 53865, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "fixture.prepare", "label": "为 A 准备代码、栈和结果页", "expected": 0, "actual": 0}
+{"offset": 54127, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "old.seed", "label": "映射一张可写页，放入 65", "expected": 0, "actual": 0}
+{"offset": 54281, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "mapped.free.refused", "label": "试图释放仍在映射的页", "expected": -22, "actual": -22}
+{"offset": 54447, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 54604, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 54760, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 54927, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 55088, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.status", "label": "用户退出值或异常状态", "expected": 65, "actual": 65}
+{"offset": 55244, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 55404, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 55565, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 55743, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "warm.value", "label": "用户程序留下的数据", "expected": 65, "actual": 65}
+{"offset": 55895, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "old.unmap", "label": "不换根，撤销映射并取回物理页", "expected": 0, "actual": 0}
+{"offset": 56059, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "old.address", "label": "撤销映射后交还的页首物理地址", "expected": 2248646656, "actual": 2248646656}
+{"offset": 56243, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "old.absent", "label": "撤销后再查原地址", "expected": -2, "actual": -2}
+{"offset": 56392, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 56552, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 56711, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 56881, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 57045, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 57206, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 57369, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 57533, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 57714, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "revoked.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 57867, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "old.free", "label": "归还 unmap 交回的物理页", "expected": 0, "actual": 0}
+{"offset": 58019, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "new.seed", "label": "在原地址映射新页，放入 66", "expected": 0, "actual": 0}
+{"offset": 58176, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 58337, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 58497, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 58668, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 58833, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.status", "label": "用户退出值或异常状态", "expected": 66, "actual": 66}
+{"offset": 58993, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 59157, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 59322, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 59504, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "remapped.value", "label": "用户程序留下的数据", "expected": 66, "actual": 66}
+{"offset": 59734, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "cleanup.deactivate", "label": "切回启动页表", "expected": 0, "actual": 0}
+{"offset": 59883, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "cleanup.a", "label": "销毁尚未回收的空间 A", "expected": 0, "actual": 0}
+{"offset": 60034, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "cleanup.b", "label": "销毁尚未回收的空间 B", "expected": 0, "actual": 0}
+{"offset": 60185, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "cleanup.capacity", "label": "清理后能再次申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 60361, "schema_version": 2, "event": "end", "attempt": 17, "status": "PASS", "checks": 42, "detail": ""}
+{"offset": 60464, "schema_version": 2, "event": "begin", "attempt": 18, "lab": 4, "group": "sv39", "case_id": "vm.destroy", "name": "销毁空间后再建一个", "variant": "default", "phase": "main"}
+{"offset": 60646, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "fixture.create", "label": "创建临时空间，准备共享内核映射", "expected": 0, "actual": 0}
+{"offset": 60818, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "fixture.destroy", "label": "销毁临时空间", "expected": 0, "actual": 0}
+{"offset": 60964, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "capacity.positive", "label": "开始前至少能分配一张普通页", "expected": 1, "actual": 1}
+{"offset": 61133, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "fixture.prepare", "label": "为 A 准备代码、栈和结果页", "expected": 0, "actual": 0}
+{"offset": 61401, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.seed", "label": "在 A 中映射数据页", "expected": 0, "actual": 0}
+{"offset": 61546, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 61707, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 61867, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 62038, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 62203, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.status", "label": "用户退出值或异常状态", "expected": 65, "actual": 65}
+{"offset": 62363, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 62527, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 62692, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 62874, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.read.value", "label": "用户程序留下的数据", "expected": 65, "actual": 65}
+{"offset": 63030, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.deactivate", "label": "销毁 A 前切回启动页表", "expected": 0, "actual": 0}
+{"offset": 63187, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old.destroy", "label": "释放 A 持有的页和私有页表", "expected": 0, "actual": 0}
+{"offset": 63347, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "destroy.capacity", "label": "销毁 A 后能再次分配的页数", "expected": 40925, "actual": 40925}
+{"offset": 63520, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "b.prepare", "label": "新建空间 B", "expected": 0, "actual": 0}
+{"offset": 63656, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "b.absent", "label": "在 B 里查 A 原来的地址", "expected": -2, "actual": -2}
+{"offset": 63809, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 63970, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 64130, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 64301, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 64466, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 64628, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 64792, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 64957, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 65139, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "new.read.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 65367, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "cleanup.deactivate", "label": "切回启动页表", "expected": 0, "actual": 0}
+{"offset": 65516, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "cleanup.a", "label": "销毁尚未回收的空间 A", "expected": 0, "actual": 0}
+{"offset": 65667, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "cleanup.b", "label": "销毁尚未回收的空间 B", "expected": 0, "actual": 0}
+{"offset": 65818, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "cleanup.capacity", "label": "清理后能再次申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 65994, "schema_version": 2, "event": "end", "attempt": 18, "status": "PASS", "checks": 32, "detail": ""}
+{"offset": 66097, "schema_version": 2, "event": "begin", "attempt": 19, "lab": 4, "group": "sv39", "case_id": "vm.rollback", "name": "中途用完物理页", "variant": "default", "phase": "main"}
+{"offset": 66274, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "fixture.create", "label": "创建临时空间，准备共享内核映射", "expected": 0, "actual": 0}
+{"offset": 66446, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "fixture.destroy", "label": "销毁临时空间", "expected": 0, "actual": 0}
+{"offset": 66592, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "capacity.positive", "label": "开始前至少能分配一张普通页", "expected": 1, "actual": 1}
+{"offset": 66761, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "fixture.prepare", "label": "为 A 准备代码、栈和结果页", "expected": 0, "actual": 0}
+{"offset": 66990, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.seed", "label": "保留 A 内已有的映射", "expected": 0, "actual": 0}
+{"offset": 67138, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.old.lookup", "label": "开始两轮分配前记下原来的映射", "expected": 0, "actual": 0}
+{"offset": 67307, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pressure.errno", "label": "一直申请到没有普通页为止", "expected": -12, "actual": -12}
+{"offset": 67474, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pressure.count", "label": "至少能预先取到一页", "expected": 1, "actual": 1}
+{"offset": 67628, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pressure.free", "label": "从取到的页里归还一页", "expected": 0, "actual": 0}
+{"offset": 67784, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "before.one", "label": "确认还能取到一页", "expected": 0, "actual": 0}
+{"offset": 67931, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "before.terminal", "label": "确认没有第二页可取", "expected": -12, "actual": -12}
+{"offset": 68090, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "before.restore", "label": "把唯一的空闲页还回去", "expected": 0, "actual": 0}
+{"offset": 68247, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "transaction.errno", "label": "只剩一页时申请映射两页", "expected": -12, "actual": -12}
+{"offset": 68414, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.absent", "label": "失败后查询第一张新页", "expected": -2, "actual": -2}
+{"offset": 68571, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.absent", "label": "失败后查询第二张新页", "expected": -2, "actual": -2}
+{"offset": 68729, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "after.one", "label": "失败后还能取到一页", "expected": 0, "actual": 0}
+{"offset": 68878, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "after.terminal", "label": "失败后再取第二页", "expected": -12, "actual": -12}
+{"offset": 69033, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "after.restore", "label": "归还这一页", "expected": 0, "actual": 0}
+{"offset": 69174, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pressure.cleanup", "label": "第一轮结束时归还的页数", "expected": 40916, "actual": 40916}
+{"offset": 69423, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.before.absent.1", "label": "申请前查第 1 个新地址", "expected": -2, "actual": -2}
+{"offset": 69587, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.before.absent.2", "label": "申请前查第 2 个新地址", "expected": -2, "actual": -2}
+{"offset": 69751, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.before.absent.3", "label": "申请前查第 3 个新地址", "expected": -2, "actual": -2}
+{"offset": 69915, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.before.absent.4", "label": "申请前查第 4 个新地址", "expected": -2, "actual": -2}
+{"offset": 70079, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.pressure.errno", "label": "第二轮取走所有空闲页", "expected": -12, "actual": -12}
+{"offset": 70244, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.pressure.count", "label": "至少能取到三页", "expected": 1, "actual": 1}
+{"offset": 70396, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.pressure.free", "label": "留给第二次映射的页数", "expected": 3, "actual": 3}
+{"offset": 70556, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.before.capacity", "label": "申请前确认只剩三页", "expected": 3, "actual": 3}
+{"offset": 70715, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.transaction.errno", "label": "只剩三页时映射四页", "expected": -12, "actual": -12}
+{"offset": 70880, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.after.capacity", "label": "失败后至少还能取到三页（允许回收空页表）", "expected": 1, "actual": 1}
+{"offset": 71071, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.after.absent.1", "label": "失败后查第 1 个新地址", "expected": -2, "actual": -2}
+{"offset": 71234, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.after.absent.2", "label": "失败后查第 2 个新地址", "expected": -2, "actual": -2}
+{"offset": 71397, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.after.absent.3", "label": "失败后查第 3 个新地址", "expected": -2, "actual": -2}
+{"offset": 71560, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.after.absent.4", "label": "失败后查第 4 个新地址", "expected": -2, "actual": -2}
+{"offset": 71723, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.old.after.lookup", "label": "失败后重新查询旧映射", "expected": 0, "actual": 0}
+{"offset": 71886, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.old.physical", "label": "旧映射的物理地址", "expected": 2248777728, "actual": 2248777728}
+{"offset": 72057, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.old.permissions", "label": "旧映射的权限", "expected": 11, "actual": 11}
+{"offset": 72209, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.old.page-bytes", "label": "旧映射的页长", "expected": 4096, "actual": 4096}
+{"offset": 72364, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "new.pressure.cleanup", "label": "第二轮结束时归还的页数", "expected": 40914, "actual": 40914}
+{"offset": 72615, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 72776, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 72936, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 73107, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 1, "actual": 1}
+{"offset": 73272, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.status", "label": "用户退出值或异常状态", "expected": 65, "actual": 65}
+{"offset": 73432, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 73596, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.entered", "label": "访问前用户程序写下的标记", "expected": 1, "actual": 1}
+{"offset": 73761, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 1, "actual": 1}
+{"offset": 73943, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old.read.value", "label": "用户程序留下的数据", "expected": 65, "actual": 65}
+{"offset": 74099, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 74262, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 74424, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 74597, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 74764, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 74928, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 75094, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.entered", "label": "访问前用户程序写下的标记", "expected": 2, "actual": 2}
+{"offset": 75261, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 75445, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "first.read.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 75601, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.seed", "label": "清零用户结果区的字节数", "expected": 24, "actual": 24}
+{"offset": 75765, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.activate", "label": "激活要运行的地址空间", "expected": 0, "actual": 0}
+{"offset": 75928, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.execute", "label": "从用户态返回后 execute 的返回值", "expected": 0, "actual": 0}
+{"offset": 76102, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.reason", "label": "结束原因（1 退出，2 异常）", "expected": 2, "actual": 2}
+{"offset": 76270, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.status", "label": "用户退出值或异常状态", "expected": -14, "actual": -14}
+{"offset": 76435, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.copy", "label": "从用户结果区读回的字节数", "expected": 24, "actual": 24}
+{"offset": 76602, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.entered", "label": "访问前用户程序写下的标记", "expected": 3, "actual": 3}
+{"offset": 76770, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.complete", "label": "是否越过了目标指令（1 完成，0 异常）", "expected": 0, "actual": 0}
+{"offset": 76955, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "second.read.value", "label": "用户程序留下的数据", "expected": 0, "actual": 0}
+{"offset": 77186, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "cleanup.deactivate", "label": "切回启动页表", "expected": 0, "actual": 0}
+{"offset": 77335, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "cleanup.a", "label": "销毁尚未回收的空间 A", "expected": 0, "actual": 0}
+{"offset": 77486, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "cleanup.b", "label": "销毁尚未回收的空间 B", "expected": 0, "actual": 0}
+{"offset": 77637, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "cleanup.capacity", "label": "清理后能再次申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 77813, "schema_version": 2, "event": "end", "attempt": 19, "status": "PASS", "checks": 69, "detail": ""}
+{"offset": 77916, "schema_version": 2, "event": "begin", "attempt": 20, "lab": 4, "group": "sv39", "case_id": "vm.bad-pointer", "name": "跨页复制和错误地址", "variant": "default", "phase": "main"}
+{"offset": 78102, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "fixture.create", "label": "创建临时空间，准备共享内核映射", "expected": 0, "actual": 0}
+{"offset": 78274, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "fixture.destroy", "label": "销毁临时空间", "expected": 0, "actual": 0}
+{"offset": 78420, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "capacity.positive", "label": "开始前至少能分配一张普通页", "expected": 1, "actual": 1}
+{"offset": 78589, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "fixture.prepare", "label": "创建用来试跨页复制的空地址空间", "expected": 0, "actual": 0}
+{"offset": 78841, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.allocated", "label": "为跨页复制申请的物理页数", "expected": 3, "actual": 3}
+{"offset": 79004, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.nonadjacent", "label": "选出的两张物理页不相邻", "expected": 1, "actual": 1}
+{"offset": 79166, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.first", "label": "映射前一张页", "expected": 0, "actual": 0}
+{"offset": 79307, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.second", "label": "映射后一张页", "expected": 0, "actual": 0}
+{"offset": 79449, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.spare", "label": "归还没用上的中间页", "expected": 0, "actual": 0}
+{"offset": 79599, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.out", "label": "跨页写入 ABCD 的字节数", "expected": 4, "actual": 4}
+{"offset": 79750, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.in", "label": "从两张不相邻的物理页读回的字节数", "expected": 4, "actual": 4}
+{"offset": 79918, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "copy.bytes", "label": "跨页读回的四字节（小端序 ABCD）", "expected": 1145258561, "actual": 1145258561}
+{"offset": 80103, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "missing.seed", "label": "只给跨页读准备第一页", "expected": 0, "actual": 0}
+{"offset": 80258, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "missing.errno", "label": "第二页缺失时调用 copy_in", "expected": -14, "actual": -14}
+{"offset": 80420, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "missing.unchanged", "label": "读取失败后目的区仍是四个 0xcc", "expected": 3435973836, "actual": 3435973836}
+{"offset": 80609, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "missing.tail", "label": "在第一页末尾写入 XY 的字节数", "expected": 2, "actual": 2}
+{"offset": 80774, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "missing.write", "label": "第二页缺失时调用 copy_out", "expected": -14, "actual": -14}
+{"offset": 80937, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "missing.readback", "label": "写入失败后能从第一页末尾读回的字节数", "expected": 2, "actual": 2}
+{"offset": 81120, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "missing.write.unchanged", "label": "写入失败后第一页末尾的两个字节", "expected": 22872, "actual": 22872}
+{"offset": 81309, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "readonly.seed", "label": "在第一页开头写入 ABCD", "expected": 4, "actual": 4}
+{"offset": 81464, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "readonly.remap", "label": "把第一页改成只读", "expected": 0, "actual": 0}
+{"offset": 81615, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "readonly.errno", "label": "用 copy_out 写只读页", "expected": -14, "actual": -14}
+{"offset": 81771, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "readonly.copy", "label": "写入失败后读回的字节数", "expected": 4, "actual": 4}
+{"offset": 81930, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "readonly.unchanged", "label": "只读页仍是 ABCD", "expected": 1145258561, "actual": 1145258561}
+{"offset": 82099, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "overflow.errno", "label": "用户地址加长度溢出", "expected": -75, "actual": -75}
+{"offset": 82257, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "overflow.unchanged", "label": "地址溢出后目的区仍是四个 0xcc", "expected": 3435973836, "actual": 3435973836}
+{"offset": 82447, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "peer.create", "label": "另建一个没有这张用户页的空间 B", "expected": 0, "actual": 0}
+{"offset": 82615, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "peer.errno", "label": "在 B 中读只在 A 映射的地址", "expected": -14, "actual": -14}
+{"offset": 82778, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "peer.unchanged", "label": "从 B 读取失败，目的区仍是四个 0xcc", "expected": 3435973836, "actual": 3435973836}
+{"offset": 83044, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "cleanup.deactivate", "label": "切回启动页表", "expected": 0, "actual": 0}
+{"offset": 83193, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "cleanup.a", "label": "销毁尚未回收的空间 A", "expected": 0, "actual": 0}
+{"offset": 83344, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "cleanup.b", "label": "销毁尚未回收的空间 B", "expected": 0, "actual": 0}
+{"offset": 83495, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "cleanup.capacity", "label": "清理后能再次申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 83671, "schema_version": 2, "event": "end", "attempt": 20, "status": "PASS", "checks": 33, "detail": ""}

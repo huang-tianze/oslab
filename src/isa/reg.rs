@@ -1,11 +1,5 @@
 #![allow(non_upper_case_globals)]
 
-//! 思路来源 cpp namespace, type_trait, concept, template
-
-/// 通用 CSR 寄存器描述符。
-///
-/// - `NUM`：12 位 CSR 地址（对应 C++ 模板参数 `R`）。
-/// - `WRITABLE`：对应 C++ 的 `Traits<R>::writable`，决定是否生成写操作。
 pub struct CsrReg<const NUM: u16, const WRITABLE: bool = true>;
 
 macro_rules! GenCsrRegs {
