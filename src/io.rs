@@ -47,3 +47,51 @@ pub mod uart {
 }
 
 pub use uart::*;
+
+pub fn write(root: usize, buf: usize, len: usize) -> i64 {
+    const USER_START: usize = 0x1_0000;
+    const USER_END: usize = 0x003f_ffff_0000;
+
+    if len > i64::MAX as usize {
+        return -crate::abi::EOVERFLOW;
+    }
+    if len == 0 {
+        return 0;
+    }
+    let Some(end) = buf.checked_add(len) else {
+        return -crate::abi::EOVERFLOW;
+    };
+    if buf < USER_START || end > USER_END {
+        return -crate::abi::EFAULT;
+    }
+
+    let mut cursor = buf & !(crate::page::PAGE_SIZE - 1);
+    while cursor < end {
+        let Ok(found) = crate::page::lookup_page(root, cursor) else {
+            return -crate::abi::EFAULT;
+        };
+        if found.flags & crate::page::PTE_U == 0 || found.flags & crate::page::PTE_R == 0 {
+            return -crate::abi::EFAULT;
+        }
+        cursor += crate::page::PAGE_SIZE;
+    }
+
+    let mut done = 0usize;
+    while done < len {
+        let cur = buf + done;
+        let page_va = cur & !(crate::page::PAGE_SIZE - 1);
+        let page_offset = cur & (crate::page::PAGE_SIZE - 1);
+        let Ok(found) = crate::page::lookup_page(root, page_va) else {
+            return -crate::abi::EFAULT;
+        };
+        let page_pa = found.physical & !(crate::page::PAGE_SIZE - 1);
+        let kernel_page = crate::page::phys_to_virt(page_pa) as *const u8;
+        let chunk = core::cmp::min(crate::page::PAGE_SIZE - page_offset, len - done);
+        for index in 0..chunk {
+            let byte = unsafe { core::ptr::read_volatile(kernel_page.add(page_offset + index)) };
+            putchar(byte);
+        }
+        done += chunk;
+    }
+    len as i64
+}

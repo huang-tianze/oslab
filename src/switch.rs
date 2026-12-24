@@ -28,6 +28,7 @@ impl Context {
         user_entry: usize,
         user_sp: usize,
         user_gp: usize,
+        argc: usize,
     ) {
         *self = Self {
             ra: user_bootstrap as *const () as usize,
@@ -38,6 +39,7 @@ impl Context {
         self.s[1] = user_sp;
         self.s[2] = user_gp;
         self.s[3] = kernel_stack_top;
+        self.s[4] = argc;
     }
 }
 

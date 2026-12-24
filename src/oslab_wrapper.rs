@@ -1,5 +1,33 @@
 #![allow(non_snake_case)]
 
+pub(crate) fn create_space_root() -> Result<usize, i32> {
+    let root = match crate::page::create_user_root() {
+        Ok(root) => root,
+        Err(err) => {
+            return Err(match err {
+                crate::page::Error::OutOfMemory => -(crate::abi::ENOMEM as i32),
+                _ => -(crate::abi::EINVAL as i32),
+            });
+        }
+    };
+    let rtc = (crate::platform::RTC_BASE as usize) & !(crate::page::PAGE_SIZE - 1);
+    let uart = (crate::platform::UART0_BASE as usize) & !(crate::page::PAGE_SIZE - 1);
+    let result = crate::page::map_page(root, rtc, rtc, crate::page::PTE_KERNEL_RW)
+        .and_then(|()| crate::page::map_page(root, uart, uart, crate::page::PTE_KERNEL_RW));
+    if let Err(err) = result {
+        crate::page::destroy_user_root(root);
+        return Err(match err {
+            crate::page::Error::OutOfMemory => -(crate::abi::ENOMEM as i32),
+            _ => -(crate::abi::EINVAL as i32),
+        });
+    }
+    if !crate::process::register(root) {
+        crate::page::destroy_user_root(root);
+        return Err(-(crate::abi::ENOMEM as i32));
+    }
+    Ok(root)
+}
+
 mod Lab1 {
     #[unsafe(no_mangle)]
     pub extern "C" fn oslab_uart_put(byte: u8) {
@@ -25,8 +53,7 @@ mod Lab4 {
     use crate::{
         abi::*,
         lab_api::{OSLAB_MEM_EXEC, OSLAB_MEM_READ, OSLAB_MEM_USER, OSLAB_MEM_WRITE},
-        page::{self, create_user_root},
-        process, scheduler,
+        page, process, scheduler,
     };
 
     const USER_START: u64 = 0x1_0000;
@@ -66,34 +93,10 @@ mod Lab4 {
             return -(EINVAL as i32);
         }
 
-        let root = match create_user_root() {
+        let root = match super::create_space_root() {
             Ok(root) => root,
-            Err(err) => {
-                return match err {
-                    crate::page::Error::OutOfMemory => -(ENOMEM as i32),
-                    _ => -(EINVAL as i32),
-                };
-            }
+            Err(code) => return code,
         };
-
-        let rtc = (crate::platform::RTC_BASE as usize) & !(crate::page::PAGE_SIZE - 1);
-        let uart = (crate::platform::UART0_BASE as usize) & !(crate::page::PAGE_SIZE - 1);
-
-        let result = crate::page::map_page(root, rtc, rtc, crate::page::PTE_KERNEL_RW)
-            .and_then(|()| crate::page::map_page(root, uart, uart, crate::page::PTE_KERNEL_RW));
-        if let Err(err) = result {
-            crate::page::destroy_user_root(root);
-            return match err {
-                crate::page::Error::OutOfMemory => -(ENOMEM as i32),
-                _ => -(EINVAL as i32),
-            };
-        }
-
-        if !process::register(root) {
-            crate::page::destroy_user_root(root);
-            return -(ENOMEM as i32);
-        }
-
         unsafe { space.write(root as *mut core::ffi::c_void) };
         0
     }
@@ -550,14 +553,21 @@ mod Lab4 {
             return -(EBUSY as i32);
         }
 
-        let slot = match scheduler::spawn_user_task(root, entry as usize, sp as usize, 0) {
-            Ok(slot) => slot,
+        let id = match scheduler::add_task(root, entry as usize, sp as usize, 0, 0, false) {
+            Ok(id) => id,
             Err(code) => {
                 EXECUTING.store(false, Ordering::SeqCst);
                 return code;
             }
         };
-        let exit = scheduler::wait_and_reap(slot);
+        if let Err(code) = scheduler::wait_for_exit(id) {
+            EXECUTING.store(false, Ordering::SeqCst);
+            return code;
+        }
+        let Some(exit) = scheduler::reap_task(id) else {
+            EXECUTING.store(false, Ordering::SeqCst);
+            return -(crate::abi::ENOENT as i32);
+        };
         let result = crate::lab_api::OslabUserResult {
             status: exit.status,
             reason: exit.reason as u64,
@@ -565,5 +575,120 @@ mod Lab4 {
         unsafe { out.write(result) };
         EXECUTING.store(false, Ordering::SeqCst);
         0
+    }
+}
+
+mod Lab5 {
+    use crate::{abi::*, elf, page, process, scheduler};
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_create(elf_ptr: *const u8, bytes: u64, task: *mut u64) -> i32 {
+        if task.is_null() || task as usize & 7 != 0 {
+            return -(EINVAL as i32);
+        }
+        unsafe { task.write(0) };
+        if elf_ptr.is_null() || bytes > i64::MAX as u64 {
+            return -(EINVAL as i32);
+        }
+        let image = unsafe { core::slice::from_raw_parts(elf_ptr, bytes as usize) };
+        if let Err(err) = elf::valid_elf(image, bytes as usize) {
+            return match err {
+                elf::Error::InvalidElf => -(ENOEXEC as i32),
+                elf::Error::OutOfMemory => -(ENOMEM as i32),
+            };
+        }
+        let root = match super::create_space_root() {
+            Ok(root) => root,
+            Err(code) => return code,
+        };
+        let loaded = match elf::load_elf(root, image, bytes as usize) {
+            Ok(loaded) => loaded,
+            Err(err) => {
+                page::flush_tlb();
+                page::destroy_user_root(root);
+                process::remove(root);
+                return match err {
+                    elf::Error::InvalidElf => -(ENOEXEC as i32),
+                    elf::Error::OutOfMemory => -(ENOMEM as i32),
+                };
+            }
+        };
+        let id = match scheduler::add_task(root, loaded.entry, loaded.sp, 0, loaded.argc, true) {
+            Ok(id) => id,
+            Err(code) => {
+                page::flush_tlb();
+                page::destroy_user_root(root);
+                process::remove(root);
+                return code;
+            }
+        };
+        unsafe { task.write(id) };
+        0
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_create_args(
+        _elf: *const u8,
+        _bytes: u64,
+        _argc: u64,
+        _argv: *const crate::lab_api::OslabArgument,
+        _out_task: *mut u64,
+    ) -> i32 {
+        -(ENOSYS as i32)
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_address_space(
+        task: u64,
+        out_space: *mut *mut core::ffi::c_void,
+    ) -> i32 {
+        if out_space.is_null() || out_space as usize & 7 != 0 {
+            return -(EINVAL as i32);
+        }
+        match scheduler::task_root(task) {
+            Some(root) => {
+                unsafe { out_space.write(root as *mut core::ffi::c_void) };
+                0
+            }
+            None => -(ENOENT as i32),
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_run_once() -> i32 {
+        -(ENOSYS as i32)
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_run() -> i32 {
+        scheduler::run_all()
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_join(task: u64, status: *mut i32, reason: *mut u32) -> i32 {
+        if status.is_null() || reason.is_null() {
+            return -(EINVAL as i32);
+        }
+        if let Err(code) = scheduler::wait_for_exit(task) {
+            return code;
+        }
+        let Some(exit) = scheduler::reap_task(task) else {
+            return -(ENOENT as i32);
+        };
+        let out_status = if exit.reason == 1 {
+            (exit.status & 0xff) as i32
+        } else {
+            exit.status as i32
+        };
+        unsafe {
+            status.write(out_status);
+            reason.write(exit.reason);
+        }
+        0
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_set_stdin_owner(_task: u64) -> i32 {
+        -(ENOSYS as i32)
     }
 }

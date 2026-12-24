@@ -13,6 +13,7 @@ pub mod lab_api;
 #[path = "../config/platform.rs"]
 pub mod platform;
 
+pub mod elf;
 pub mod io;
 pub mod irq;
 pub mod isa;
@@ -54,9 +55,7 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init();
 
     unsafe {
-        lab_api::oslab_judge_lab_4_group_physical_pages_testcase();
-        lab_api::oslab_judge_lab_3_testcase();
-        lab_api::oslab_judge_lab_4_group_sv39_testcase();
+        lab_api::oslab_judge_lab_5_testcase();
     }
 
     console::flush();

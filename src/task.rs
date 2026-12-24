@@ -34,9 +34,11 @@ pub enum TaskState {
 
 #[derive(Clone, Copy)]
 pub struct Task {
+    pub id: u64,
     pub root: usize,
     pub context: Context,
     pub state: TaskState,
     pub exit_status: i64,
     pub exit_reason: u32,
+    pub owns_process: bool,
 }

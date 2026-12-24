@@ -1,0 +1,698 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : ---
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x000000008fe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imac
+Boot HART ISA Extensions    : sdtrig
+Boot HART PMP Count         : 0
+Boot HART PMP Granularity   : 0 bits
+Boot HART PMP Address Bits  : 0
+Boot HART MHPM Info         : 0 (0x00000000)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000000222
+Boot HART MEDELEG           : 0x000000000004b109
+[框架启动 01] 到达物理入口，准备临时栈。
+[框架启动 02] 临时栈已按 16 字节对齐，开始清空页表区。
+[框架启动 03] 页表区已清零，开始建立映射。
+[框架启动 04] 映射已建好，准备启用 Sv39。
+[框架启动 05] Sv39 已启用，下一步跳到高半区。
+[框架启动 06] 已在高半区执行，准备换用正式内核栈。
+[框架启动 07] 正式栈、gp 和 tp 已就绪，开始设置早期异常入口。
+[框架启动 08] 早期异常入口已就绪，S 态中断已关闭，开始清空 BSS。
+[框架启动 09] BSS 已清零，设备树地址已保存，开始初始化内核堆。
+[框架启动 10] 内核堆已就绪，准备调用 oslab_main。
+[实验五] 先检查能装入的程序和应当拒绝的文件。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":1,"lab":5,"group":"loader","case_id":"elf.load-c","name":"C 程序与段权限","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"load.return","label":"创建任务的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"load.task_id","label":"创建成功后任务号非零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"input.unchanged","label":"输入文件保持原样","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"space.borrow","label":"借用任务地址空间的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"image.contents","label":"段内容正确，BSS 和页尾均清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"image.permissions","label":"各段权限、16 张栈页和下方保护页符合约定","expected":1,"actual":1}
+[ELF] 开始运行用户程序。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":1,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":1,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"run.return","label":"run 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"space.destroy.borrowed","label":"在 join 前销毁借来的空间应返回 -EPERM","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"join.return","label":"join 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"exit.status","label":"用户程序的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"exit.reason","label":"程序正常退出（reason）","expected":1,"actual":1}
+[ELF] 向代码段写入应使任务异常结束（reason）
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"protection.text-write","label":"向代码段写入应使任务异常结束（reason）","expected":2,"actual":2}
+[ELF] 向只读数据段写入应使任务异常结束（reason）
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"protection.rodata-write","label":"向只读数据段写入应使任务异常结束（reason）","expected":2,"actual":2}
+[ELF] 执行可写数据段中的指令应使任务异常结束（reason）
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"protection.data-exec","label":"执行可写数据段中的指令应使任务异常结束（reason）","expected":2,"actual":2}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"pages.final_query","label":"查询剩余页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"pages.restored","label":"回收后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":1,"status":"PASS","checks":17,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":2,"lab":5,"group":"loader","case_id":"elf.load-rust","name":"Rust 程序与用户栈","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"load.return","label":"创建任务的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"load.task_id","label":"创建成功后任务号非零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"input.unchanged","label":"输入文件保持原样","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"space.borrow","label":"借用任务地址空间的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"image.contents","label":"段内容正确，BSS 和页尾均清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"image.permissions","label":"各段权限、16 张栈页和下方保护页符合约定","expected":1,"actual":1}
+[ELF] 开始运行用户程序。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":2,"index":1,"expected_hex":"6f736c61622072757374207573657220656c660a"}
+oslab rust user elf
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":2,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"run.return","label":"run 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"space.destroy.borrowed","label":"在 join 前销毁借来的空间应返回 -EPERM","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"join.return","label":"join 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"exit.status","label":"用户退出值（14 栈位置，15 argc，16 argv，17 栈上三个数）","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"exit.reason","label":"程序正常退出（reason）","expected":1,"actual":1}
+[ELF] 读取栈下方的保护页应使任务异常结束（reason）
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"protection.guard","label":"读取栈下方的保护页应使任务异常结束（reason）","expected":2,"actual":2}
+[ELF] 执行用户栈上的指令应使任务异常结束（reason）
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"protection.stack-exec","label":"执行用户栈上的指令应使任务异常结束（reason）","expected":2,"actual":2}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"pages.final_query","label":"查询剩余页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"pages.restored","label":"回收后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":2,"status":"PASS","checks":16,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":3,"lab":5,"group":"loader","case_id":"elf.sectionless","name":"没有节表的程序","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"load.return","label":"创建任务的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"load.task_id","label":"创建成功后任务号非零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"input.unchanged","label":"输入文件保持原样","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"space.borrow","label":"借用任务地址空间的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"image.contents","label":"段内容正确，BSS 和页尾均清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"image.permissions","label":"各段权限、16 张栈页和下方保护页符合约定","expected":1,"actual":1}
+[ELF] 开始运行用户程序。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":3,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":3,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"run.return","label":"run 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"space.destroy.borrowed","label":"在 join 前销毁借来的空间应返回 -EPERM","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"join.return","label":"join 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"exit.status","label":"用户程序的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"exit.reason","label":"程序正常退出（reason）","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"pages.final_query","label":"查询剩余页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"pages.restored","label":"回收后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":3,"status":"PASS","checks":14,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":4,"lab":5,"group":"loader","case_id":"elf.section-poisoned","name":"节表偏移超出文件","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"load.return","label":"创建任务的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"load.task_id","label":"创建成功后任务号非零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"input.unchanged","label":"输入文件保持原样","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"space.borrow","label":"借用任务地址空间的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"image.contents","label":"段内容正确，BSS 和页尾均清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"image.permissions","label":"各段权限、16 张栈页和下方保护页符合约定","expected":1,"actual":1}
+[ELF] 开始运行用户程序。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":4,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":4,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"run.return","label":"run 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"space.destroy.borrowed","label":"在 join 前销毁借来的空间应返回 -EPERM","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"join.return","label":"join 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"exit.status","label":"用户程序的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"exit.reason","label":"程序正常退出（reason）","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"pages.final_query","label":"查询剩余页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"pages.restored","label":"回收后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":4,"status":"PASS","checks":14,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":5,"lab":5,"group":"loader","case_id":"elf.reject.truncated-header","name":"ELF 文件头不足 64 字节","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":5,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":5,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":5,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":6,"lab":5,"group":"loader","case_id":"elf.reject.truncated-phdr","name":"程序头表缺项","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":6,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":6,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":6,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":7,"lab":5,"group":"loader","case_id":"elf.reject.truncated-segment","name":"文件缺少段末数据","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":7,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":7,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":7,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":8,"lab":5,"group":"loader","case_id":"elf.reject.range-overflow","name":"计算段末地址时溢出","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":8,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":8,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":8,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":9,"lab":5,"group":"loader","case_id":"elf.reject.overlapping-loads","name":"段和其他段或设备页重叠","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"reserved.rtc","label":"数据段从实时时钟页开始，创建任务的返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"reserved.uart","label":"数据段越过页尾进入串口页，创建任务的返回值","expected":-8,"actual":-8}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":9,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":9,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":9,"status":"PASS","checks":15,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":10,"lab":5,"group":"loader","case_id":"elf.reject.entry-nonexec","name":"入口必须指向可执行的文件字节","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"entry.odd","label":"入口 0x10001 未按 2 字节对齐","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"entry.zero","label":"入口在 RX 段内，但这段的文件长度为 0","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"entry.padding","label":"入口在 RX 页内，却已越过段尾","expected":-8,"actual":-8}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":10,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":10,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":10,"status":"PASS","checks":16,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":11,"lab":5,"group":"loader","case_id":"elf.reject.wrong-machine","name":"机器类型不是 RISC-V","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":11,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":11,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":11,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":12,"lab":5,"group":"loader","case_id":"elf.reject.unsupported-interp","name":"程序要求解释器","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":12,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":12,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":12,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":13,"lab":5,"group":"loader","case_id":"elf.reject.unsupported-dynamic","name":"程序要求动态链接","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":13,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":13,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":13,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":14,"lab":5,"group":"loader","case_id":"elf.reject.unsupported-tls","name":"程序使用线程局部存储","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":14,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":14,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":14,"status":"PASS","checks":13,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":15,"lab":5,"group":"loader","case_id":"elf.reject.unsupported-unknown","name":"未知的程序头类型","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"load.return","label":"装载器返回值","expected":-8,"actual":-8}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"input.unchanged","label":"拒绝装入后原文件保持不变","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"pages.unchanged","label":"拒绝这份 ELF 后的可用页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+[ELF] 用合法程序重试。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":15,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":15,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.join","label":"有效任务完成回收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.status","label":"有效任务的退出值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.reason","label":"有效任务的结束原因","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"pages.final_query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":15,"status":"PASS","checks":13,"detail":""}
+[实验五] 再检查内存不足时的处理和代码页的重复使用。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":16,"lab":5,"group":"recovery","case_id":"elf.oom-rollback","name":"分别留出 1、0、15 张空闲页再装入 ELF","variant":"C","phase":"main"}
+[普通页] 正在清点空闲页。
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"pressure.prepare","label":"预先申请普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"pressure.free","label":"留给装载器的空闲页数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"load.oom","label":"空闲页不足时创建任务","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"input.changed_offset","label":"失败后 ELF 中第一个被改写的字节偏移，无改动为 -1","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"rollback.available","label":"失败后重新取到的页数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"rollback.exhausted","label":"把空闲页全部取走时的返回值","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"rollback.release","label":"归还刚才取出的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"pressure.release","label":"归还预先申请的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":16,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":16,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=0
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"retry.terminal","label":"重试时正常退出并回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":16,"status":"PASS","checks":15,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":17,"lab":5,"group":"recovery","case_id":"elf.oom-rollback","name":"分别留出 1、0、15 张空闲页再装入 ELF","variant":"C","phase":"zero-free"}
+[普通页] 正在清点空闲页。
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"pressure.prepare","label":"预先申请普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"pressure.free","label":"留给装载器的空闲页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"load.oom","label":"空闲页不足时创建任务","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"input.changed_offset","label":"失败后 ELF 中第一个被改写的字节偏移，无改动为 -1","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"rollback.available","label":"失败后重新取到的页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"rollback.exhausted","label":"把空闲页全部取走时的返回值","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"rollback.release","label":"归还刚才取出的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"pressure.release","label":"归还预先申请的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":17,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":17,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=0
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"retry.terminal","label":"重试时正常退出并回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":17,"status":"PASS","checks":15,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":18,"lab":5,"group":"recovery","case_id":"elf.oom-rollback","name":"分别留出 1、0、15 张空闲页再装入 ELF","variant":"C","phase":"fifteen-free"}
+[普通页] 正在清点空闲页。
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"pressure.prepare","label":"预先申请普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"pressure.free","label":"留给装载器的空闲页数","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"load.oom","label":"空闲页不足时创建任务","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"input.changed_offset","label":"失败后 ELF 中第一个被改写的字节偏移，无改动为 -1","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"rollback.available","label":"失败后重新取到的页数","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"rollback.exhausted","label":"把空闲页全部取走时的返回值","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"rollback.release","label":"归还刚才取出的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"pressure.release","label":"归还预先申请的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":18,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":18,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=0
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"retry.terminal","label":"重试时正常退出并回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":18,"status":"PASS","checks":15,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":19,"lab":5,"group":"recovery","case_id":"elf.oom-rollback","name":"分别留出 1、0、15 张空闲页再装入 ELF","variant":"Rust","phase":"main"}
+[普通页] 正在清点空闲页。
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"pressure.prepare","label":"预先申请普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"pressure.free","label":"留给装载器的空闲页数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"load.oom","label":"空闲页不足时创建任务","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"input.changed_offset","label":"失败后 ELF 中第一个被改写的字节偏移，无改动为 -1","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"rollback.available","label":"失败后重新取到的页数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"rollback.exhausted","label":"把空闲页全部取走时的返回值","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"rollback.release","label":"归还刚才取出的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"pressure.release","label":"归还预先申请的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":19,"index":1,"expected_hex":"6f736c61622072757374207573657220656c660a"}
+oslab rust user elf
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":19,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=0
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"retry.terminal","label":"重试时正常退出并回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":19,"status":"PASS","checks":15,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":20,"lab":5,"group":"recovery","case_id":"elf.oom-rollback","name":"分别留出 1、0、15 张空闲页再装入 ELF","variant":"Rust","phase":"zero-free"}
+[普通页] 正在清点空闲页。
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"pressure.prepare","label":"预先申请普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"pressure.free","label":"留给装载器的空闲页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"load.oom","label":"空闲页不足时创建任务","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"input.changed_offset","label":"失败后 ELF 中第一个被改写的字节偏移，无改动为 -1","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"rollback.available","label":"失败后重新取到的页数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"rollback.exhausted","label":"把空闲页全部取走时的返回值","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"rollback.release","label":"归还刚才取出的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"pressure.release","label":"归还预先申请的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":20,"index":1,"expected_hex":"6f736c61622072757374207573657220656c660a"}
+oslab rust user elf
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":20,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=0
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"retry.terminal","label":"重试时正常退出并回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":20,"status":"PASS","checks":15,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":21,"lab":5,"group":"recovery","case_id":"elf.oom-rollback","name":"分别留出 1、0、15 张空闲页再装入 ELF","variant":"Rust","phase":"fifteen-free"}
+[普通页] 正在清点空闲页。
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"pressure.prepare","label":"预先申请普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"pressure.free","label":"留给装载器的空闲页数","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"load.oom","label":"空闲页不足时创建任务","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"load.task_id","label":"创建失败后的任务号输出，调用前为 123","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"input.changed_offset","label":"失败后 ELF 中第一个被改写的字节偏移，无改动为 -1","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"rollback.available","label":"失败后重新取到的页数","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"rollback.exhausted","label":"把空闲页全部取走时的返回值","expected":-12,"actual":-12}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"rollback.release","label":"归还刚才取出的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"pressure.release","label":"归还预先申请的页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"retry.load","label":"重新用原文件创建任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":21,"index":1,"expected_hex":"6f736c61622072757374207573657220656c660a"}
+oslab rust user elf
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":21,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"retry.run","label":"重新运行","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=0
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"retry.terminal","label":"重试时正常退出并回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":21,"status":"PASS","checks":15,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":22,"lab":5,"group":"recovery","case_id":"elf.load-repeat","name":"同一个程序连续运行三次","variant":"default","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":22,"index":1,"expected_hex":"656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a"}
+elf-c: write reached
+elf-c: write reached
+elf-c: write reached
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":22,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"repeat.loads","label":"三次创建都成功","expected":1,"actual":1}
+[OSLAB JUDGE FACT] task_id.1=27
+[OSLAB JUDGE FACT] task_id.2=28
+[OSLAB JUDGE FACT] task_id.3=29
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"repeat.distinct","label":"三次创建得到的不同正任务号个数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"repeat.runs","label":"三次运行都成功","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"repeat.joins","label":"三次都正常退出并回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"pages.query","label":"回收后清点普通页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"pages.restored","label":"最后能申请的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":22,"status":"PASS","checks":7,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":23,"lab":5,"group":"recovery","case_id":"elf.physical-reuse","name":"回收 A 的代码页","variant":"C","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"a.load","label":"装入程序 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"a.space","label":"借用 A 的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"a.lookup","label":"查询 A 的入口物理地址","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"a.run","label":"运行 A","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=33
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"a.terminal","label":"A 以 33 退出并完成回收","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"reuse.acquire","label":"从普通页池里找回 A 的代码页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"reuse.same_pa","label":"再次分配到的代码页物理地址","expected":2251771904,"actual":2251771904}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"reuse.cleanup","label":"归还重新拿到的代码页","expected":0,"actual":0}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"pages.query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"pages.restored","label":"清理后的空闲页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":23,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":24,"lab":5,"group":"recovery","case_id":"elf.physical-reuse","name":"回收 A 的代码页","variant":"Rust","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"a.load","label":"装入程序 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"a.space","label":"借用 A 的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"a.lookup","label":"查询 A 的入口物理地址","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"a.run","label":"运行 A","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=33
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"a.terminal","label":"A 以 33 退出并完成回收","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"reuse.acquire","label":"从普通页池里找回 A 的代码页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"reuse.same_pa","label":"再次分配到的代码页物理地址","expected":2251808768,"actual":2251808768}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"reuse.cleanup","label":"归还重新拿到的代码页","expected":0,"actual":0}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"pages.query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"pages.restored","label":"清理后的空闲页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":24,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":25,"lab":5,"group":"recovery","case_id":"elf.new-code-visible","name":"同一页上的新指令","variant":"C","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"a.load","label":"装入程序 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"a.space","label":"借用 A 的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"a.lookup","label":"查询 A 的入口物理地址","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"a.run","label":"运行 A","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=33
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"a.terminal","label":"A 以 33 退出并完成回收","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"reuse.acquire","label":"从普通页池里找回 A 的代码页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"reuse.same_pa","label":"再次分配到的代码页物理地址","expected":2251845632,"actual":2251845632}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.load","label":"装入程序 B","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.space","label":"借用 B 的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.unmap","label":"撤销 B 的入口映射","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.release","label":"归还 B 原来的代码页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.map_write","label":"把 A 用过的页映射给 B，暂时允许写入","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.copy","label":"复制 B 指令的字节数","expected":14,"actual":14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.revoke_write","label":"复制后撤销可写映射","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.map_rx","label":"把代码页改为用户可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.lookup","label":"查询 B 的入口映射","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.same_pa","label":"B 的入口物理地址（应与 A 相同）","expected":2251845632,"actual":2251845632}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.rx","label":"B 的最终权限（R、X、U）","expected":13,"actual":13}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.run","label":"从同一张页运行 B","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=66
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"b.terminal","label":"B 以 66 退出并完成回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"pages.query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"pages.restored","label":"清理后的空闲页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":25,"status":"PASS","checks":22,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":26,"lab":5,"group":"recovery","case_id":"elf.new-code-visible","name":"同一页上的新指令","variant":"Rust","phase":"main"}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"a.load","label":"装入程序 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"a.space","label":"借用 A 的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"a.lookup","label":"查询 A 的入口物理地址","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"a.run","label":"运行 A","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=33
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"a.terminal","label":"A 以 33 退出并完成回收","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"reuse.acquire","label":"从普通页池里找回 A 的代码页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"reuse.same_pa","label":"再次分配到的代码页物理地址","expected":2251988992,"actual":2251988992}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.load","label":"装入程序 B","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.space","label":"借用 B 的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.unmap","label":"撤销 B 的入口映射","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.release","label":"归还 B 原来的代码页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.map_write","label":"把 A 用过的页映射给 B，暂时允许写入","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.copy","label":"复制 B 指令的字节数","expected":14,"actual":14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.revoke_write","label":"复制后撤销可写映射","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.map_rx","label":"把代码页改为用户可读、可执行","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.lookup","label":"查询 B 的入口映射","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.same_pa","label":"B 的入口物理地址（应与 A 相同）","expected":2251988992,"actual":2251988992}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.rx","label":"B 的最终权限（R、X、U）","expected":13,"actual":13}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.run","label":"从同一张页运行 B","expected":0,"actual":0}
+[OSLAB JUDGE FACT] task_join=0
+[OSLAB JUDGE FACT] task_status=66
+[OSLAB JUDGE FACT] task_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"b.terminal","label":"B 以 66 退出并完成回收","expected":1,"actual":1}
+[普通页] 正在清点空闲页。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"pages.query","label":"清理后重新清点空闲页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"pages.restored","label":"清理后的空闲页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":26,"status":"PASS","checks":22,"detail":""}

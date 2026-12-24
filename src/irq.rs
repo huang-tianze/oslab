@@ -78,6 +78,15 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
             } else {
                 crate::scheduler::exit_current(value as i64, 1);
             }
+        } else if syscall == abi::SYS_WRITE {
+            let fd = frame.x[10];
+            let result = if fd != 1 && fd != 2 {
+                -abi::EBADF
+            } else {
+                crate::io::write(crate::page::current_root(), frame.x[11], frame.x[12])
+            };
+            frame.x[10] = result as usize;
+            frame.sepc = frame.sepc.wrapping_add(4);
         } else {
             frame.x[10] = (-abi::ENOSYS) as usize;
             frame.sepc = frame.sepc.wrapping_add(4);

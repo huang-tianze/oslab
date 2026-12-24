@@ -1,0 +1,466 @@
+{"offset": 3669, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 5, "group": "loader", "case_id": "elf.load-c", "name": "C 程序与段权限", "variant": "default", "phase": "main"}
+{"offset": 3882, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "load.return", "label": "创建任务的返回值", "expected": 0, "actual": 0}
+{"offset": 4029, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "load.task_id", "label": "创建成功后任务号非零", "expected": 1, "actual": 1}
+{"offset": 4183, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "input.unchanged", "label": "输入文件保持原样", "expected": 1, "actual": 1}
+{"offset": 4334, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "space.borrow", "label": "借用任务地址空间的返回值", "expected": 0, "actual": 0}
+{"offset": 4494, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "image.contents", "label": "段内容正确，BSS 和页尾均清零", "expected": 1, "actual": 1}
+{"offset": 4660, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "image.permissions", "label": "各段权限、16 张栈页和下方保护页符合约定", "expected": 1, "actual": 1}
+{"offset": 4880, "schema_version": 2, "event": "output_begin", "attempt": 1, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 5020, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 5020, "schema_version": 2, "event": "output_end", "attempt": 1, "index": 1}
+{"offset": 5119, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "run.return", "label": "run 的返回值", "expected": 0, "actual": 0}
+{"offset": 5257, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "space.destroy.borrowed", "label": "在 join 前销毁借来的空间应返回 -EPERM", "expected": -1, "actual": -1}
+{"offset": 5442, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "join.return", "label": "join 的返回值", "expected": 0, "actual": 0}
+{"offset": 5582, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "exit.status", "label": "用户程序的退出值", "expected": 0, "actual": 0}
+{"offset": 5729, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "exit.reason", "label": "程序正常退出（reason）", "expected": 1, "actual": 1}
+{"offset": 5943, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "protection.text-write", "label": "向代码段写入应使任务异常结束（reason）", "expected": 2, "actual": 2}
+{"offset": 6197, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "protection.rodata-write", "label": "向只读数据段写入应使任务异常结束（reason）", "expected": 2, "actual": 2}
+{"offset": 6468, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "protection.data-exec", "label": "执行可写数据段中的指令应使任务异常结束（reason）", "expected": 2, "actual": 2}
+{"offset": 6706, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "pages.final_query", "label": "查询剩余页数", "expected": 0, "actual": 0}
+{"offset": 6853, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 7011, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 17, "detail": ""}
+{"offset": 7113, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 5, "group": "loader", "case_id": "elf.load-rust", "name": "Rust 程序与用户栈", "variant": "default", "phase": "main"}
+{"offset": 7332, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "load.return", "label": "创建任务的返回值", "expected": 0, "actual": 0}
+{"offset": 7479, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "load.task_id", "label": "创建成功后任务号非零", "expected": 1, "actual": 1}
+{"offset": 7633, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "input.unchanged", "label": "输入文件保持原样", "expected": 1, "actual": 1}
+{"offset": 7784, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "space.borrow", "label": "借用任务地址空间的返回值", "expected": 0, "actual": 0}
+{"offset": 7944, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "image.contents", "label": "段内容正确，BSS 和页尾均清零", "expected": 1, "actual": 1}
+{"offset": 8110, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "image.permissions", "label": "各段权限、16 张栈页和下方保护页符合约定", "expected": 1, "actual": 1}
+{"offset": 8330, "schema_version": 2, "event": "output_begin", "attempt": 2, "index": 1, "expected_hex": "6f736c61622072757374207573657220656c660a"}
+{"offset": 8468, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "output.bytes.1", "label": "串口输出", "expected": "6f736c61622072757374207573657220656c660a", "actual": "6f736c61622072757374207573657220656c660a", "source": "output-window-oracle"}
+{"offset": 8468, "schema_version": 2, "event": "output_end", "attempt": 2, "index": 1}
+{"offset": 8566, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "run.return", "label": "run 的返回值", "expected": 0, "actual": 0}
+{"offset": 8704, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "space.destroy.borrowed", "label": "在 join 前销毁借来的空间应返回 -EPERM", "expected": -1, "actual": -1}
+{"offset": 8889, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "join.return", "label": "join 的返回值", "expected": 0, "actual": 0}
+{"offset": 9029, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "exit.status", "label": "用户退出值（14 栈位置，15 argc，16 argv，17 栈上三个数）", "expected": 0, "actual": 0}
+{"offset": 9226, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "exit.reason", "label": "程序正常退出（reason）", "expected": 1, "actual": 1}
+{"offset": 9449, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "protection.guard", "label": "读取栈下方的保护页应使任务异常结束（reason）", "expected": 2, "actual": 2}
+{"offset": 9710, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "protection.stack-exec", "label": "执行用户栈上的指令应使任务异常结束（reason）", "expected": 2, "actual": 2}
+{"offset": 9943, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "pages.final_query", "label": "查询剩余页数", "expected": 0, "actual": 0}
+{"offset": 10090, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 10248, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 16, "detail": ""}
+{"offset": 10350, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 5, "group": "loader", "case_id": "elf.sectionless", "name": "没有节表的程序", "variant": "default", "phase": "main"}
+{"offset": 10569, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "load.return", "label": "创建任务的返回值", "expected": 0, "actual": 0}
+{"offset": 10716, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "load.task_id", "label": "创建成功后任务号非零", "expected": 1, "actual": 1}
+{"offset": 10870, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "input.unchanged", "label": "输入文件保持原样", "expected": 1, "actual": 1}
+{"offset": 11021, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "space.borrow", "label": "借用任务地址空间的返回值", "expected": 0, "actual": 0}
+{"offset": 11181, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "image.contents", "label": "段内容正确，BSS 和页尾均清零", "expected": 1, "actual": 1}
+{"offset": 11347, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "image.permissions", "label": "各段权限、16 张栈页和下方保护页符合约定", "expected": 1, "actual": 1}
+{"offset": 11567, "schema_version": 2, "event": "output_begin", "attempt": 3, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 11707, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 11707, "schema_version": 2, "event": "output_end", "attempt": 3, "index": 1}
+{"offset": 11806, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "run.return", "label": "run 的返回值", "expected": 0, "actual": 0}
+{"offset": 11944, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "space.destroy.borrowed", "label": "在 join 前销毁借来的空间应返回 -EPERM", "expected": -1, "actual": -1}
+{"offset": 12129, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "join.return", "label": "join 的返回值", "expected": 0, "actual": 0}
+{"offset": 12269, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "exit.status", "label": "用户程序的退出值", "expected": 0, "actual": 0}
+{"offset": 12416, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "exit.reason", "label": "程序正常退出（reason）", "expected": 1, "actual": 1}
+{"offset": 12606, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pages.final_query", "label": "查询剩余页数", "expected": 0, "actual": 0}
+{"offset": 12753, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 12911, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 14, "detail": ""}
+{"offset": 13013, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 5, "group": "loader", "case_id": "elf.section-poisoned", "name": "节表偏移超出文件", "variant": "default", "phase": "main"}
+{"offset": 13240, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "load.return", "label": "创建任务的返回值", "expected": 0, "actual": 0}
+{"offset": 13387, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "load.task_id", "label": "创建成功后任务号非零", "expected": 1, "actual": 1}
+{"offset": 13541, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "input.unchanged", "label": "输入文件保持原样", "expected": 1, "actual": 1}
+{"offset": 13692, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "space.borrow", "label": "借用任务地址空间的返回值", "expected": 0, "actual": 0}
+{"offset": 13852, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "image.contents", "label": "段内容正确，BSS 和页尾均清零", "expected": 1, "actual": 1}
+{"offset": 14018, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "image.permissions", "label": "各段权限、16 张栈页和下方保护页符合约定", "expected": 1, "actual": 1}
+{"offset": 14238, "schema_version": 2, "event": "output_begin", "attempt": 4, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 14378, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 14378, "schema_version": 2, "event": "output_end", "attempt": 4, "index": 1}
+{"offset": 14477, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "run.return", "label": "run 的返回值", "expected": 0, "actual": 0}
+{"offset": 14615, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "space.destroy.borrowed", "label": "在 join 前销毁借来的空间应返回 -EPERM", "expected": -1, "actual": -1}
+{"offset": 14800, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "join.return", "label": "join 的返回值", "expected": 0, "actual": 0}
+{"offset": 14940, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "exit.status", "label": "用户程序的退出值", "expected": 0, "actual": 0}
+{"offset": 15087, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "exit.reason", "label": "程序正常退出（reason）", "expected": 1, "actual": 1}
+{"offset": 15277, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "pages.final_query", "label": "查询剩余页数", "expected": 0, "actual": 0}
+{"offset": 15424, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 15582, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 14, "detail": ""}
+{"offset": 15684, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 5, "group": "loader", "case_id": "elf.reject.truncated-header", "name": "ELF 文件头不足 64 字节", "variant": "default", "phase": "main"}
+{"offset": 15923, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 16066, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 16242, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 16442, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 16589, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 16759, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 16942, "schema_version": 2, "event": "output_begin", "attempt": 5, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 17082, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 17082, "schema_version": 2, "event": "output_end", "attempt": 5, "index": 1}
+{"offset": 17181, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 17314, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 17460, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 17608, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 17796, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 17955, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 18119, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 18221, "schema_version": 2, "event": "begin", "attempt": 6, "lab": 5, "group": "loader", "case_id": "elf.reject.truncated-phdr", "name": "程序头表缺项", "variant": "default", "phase": "main"}
+{"offset": 18447, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 18590, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 18766, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 18966, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 19113, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 19283, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 19466, "schema_version": 2, "event": "output_begin", "attempt": 6, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 19606, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 19606, "schema_version": 2, "event": "output_end", "attempt": 6, "index": 1}
+{"offset": 19705, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 19838, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 19984, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 20132, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 20320, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 20479, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 20643, "schema_version": 2, "event": "end", "attempt": 6, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 20745, "schema_version": 2, "event": "begin", "attempt": 7, "lab": 5, "group": "loader", "case_id": "elf.reject.truncated-segment", "name": "文件缺少段末数据", "variant": "default", "phase": "main"}
+{"offset": 20980, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 21123, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 21299, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 21499, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 21646, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 21816, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 21999, "schema_version": 2, "event": "output_begin", "attempt": 7, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 22139, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 22139, "schema_version": 2, "event": "output_end", "attempt": 7, "index": 1}
+{"offset": 22238, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 22371, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 22517, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 22665, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 22853, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 23012, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 23176, "schema_version": 2, "event": "end", "attempt": 7, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 23278, "schema_version": 2, "event": "begin", "attempt": 8, "lab": 5, "group": "loader", "case_id": "elf.reject.range-overflow", "name": "计算段末地址时溢出", "variant": "default", "phase": "main"}
+{"offset": 23513, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 23656, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 23832, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 24032, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 24179, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 24349, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 24532, "schema_version": 2, "event": "output_begin", "attempt": 8, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 24672, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 24672, "schema_version": 2, "event": "output_end", "attempt": 8, "index": 1}
+{"offset": 24771, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 24904, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 25050, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 25198, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 25386, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 25545, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 25709, "schema_version": 2, "event": "end", "attempt": 8, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 25811, "schema_version": 2, "event": "begin", "attempt": 9, "lab": 5, "group": "loader", "case_id": "elf.reject.overlapping-loads", "name": "段和其他段或设备页重叠", "variant": "default", "phase": "main"}
+{"offset": 26055, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 26198, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 26374, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 26537, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "reserved.rtc", "label": "数据段从实时时钟页开始，创建任务的返回值", "expected": -8, "actual": -8}
+{"offset": 26723, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "reserved.uart", "label": "数据段越过页尾进入串口页，创建任务的返回值", "expected": -8, "actual": -8}
+{"offset": 26950, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 27097, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 27267, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 27450, "schema_version": 2, "event": "output_begin", "attempt": 9, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 27590, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 27590, "schema_version": 2, "event": "output_end", "attempt": 9, "index": 1}
+{"offset": 27689, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 27822, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 27968, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 28116, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 28304, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 28463, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 28627, "schema_version": 2, "event": "end", "attempt": 9, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 28729, "schema_version": 2, "event": "begin", "attempt": 10, "lab": 5, "group": "loader", "case_id": "elf.reject.entry-nonexec", "name": "入口必须指向可执行的文件字节", "variant": "default", "phase": "main"}
+{"offset": 28979, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 29123, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 29300, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 29464, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "entry.odd", "label": "入口 0x10001 未按 2 字节对齐", "expected": -8, "actual": -8}
+{"offset": 29624, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "entry.zero", "label": "入口在 RX 段内，但这段的文件长度为 0", "expected": -8, "actual": -8}
+{"offset": 29800, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "entry.padding", "label": "入口在 RX 页内，却已越过段尾", "expected": -8, "actual": -8}
+{"offset": 30005, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 30153, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 30324, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 30508, "schema_version": 2, "event": "output_begin", "attempt": 10, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 30649, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 30649, "schema_version": 2, "event": "output_end", "attempt": 10, "index": 1}
+{"offset": 30749, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 30883, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 31030, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 31179, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 31368, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 31528, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 31693, "schema_version": 2, "event": "end", "attempt": 10, "status": "PASS", "checks": 16, "detail": ""}
+{"offset": 31796, "schema_version": 2, "event": "begin", "attempt": 11, "lab": 5, "group": "loader", "case_id": "elf.reject.wrong-machine", "name": "机器类型不是 RISC-V", "variant": "default", "phase": "main"}
+{"offset": 32029, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 32173, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 32350, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 32551, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 32699, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 32870, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 33054, "schema_version": 2, "event": "output_begin", "attempt": 11, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 33195, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 33195, "schema_version": 2, "event": "output_end", "attempt": 11, "index": 1}
+{"offset": 33295, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 33429, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 33576, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 33725, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 33914, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 34074, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 34239, "schema_version": 2, "event": "end", "attempt": 11, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 34342, "schema_version": 2, "event": "begin", "attempt": 12, "lab": 5, "group": "loader", "case_id": "elf.reject.unsupported-interp", "name": "程序要求解释器", "variant": "default", "phase": "main"}
+{"offset": 34576, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 34720, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 34897, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 35098, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 35246, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 35417, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 35601, "schema_version": 2, "event": "output_begin", "attempt": 12, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 35742, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 35742, "schema_version": 2, "event": "output_end", "attempt": 12, "index": 1}
+{"offset": 35842, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 35976, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 36123, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 36272, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 36461, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 36621, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 36786, "schema_version": 2, "event": "end", "attempt": 12, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 36889, "schema_version": 2, "event": "begin", "attempt": 13, "lab": 5, "group": "loader", "case_id": "elf.reject.unsupported-dynamic", "name": "程序要求动态链接", "variant": "default", "phase": "main"}
+{"offset": 37127, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 37271, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 37448, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 37649, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 37797, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 37968, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 38152, "schema_version": 2, "event": "output_begin", "attempt": 13, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 38293, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 38293, "schema_version": 2, "event": "output_end", "attempt": 13, "index": 1}
+{"offset": 38393, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 38527, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 38674, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 38823, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 39012, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 39172, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 39337, "schema_version": 2, "event": "end", "attempt": 13, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 39440, "schema_version": 2, "event": "begin", "attempt": 14, "lab": 5, "group": "loader", "case_id": "elf.reject.unsupported-tls", "name": "程序使用线程局部存储", "variant": "default", "phase": "main"}
+{"offset": 39680, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 39824, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 40001, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 40202, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 40350, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 40521, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 40705, "schema_version": 2, "event": "output_begin", "attempt": 14, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 40846, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 40846, "schema_version": 2, "event": "output_end", "attempt": 14, "index": 1}
+{"offset": 40946, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 41080, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 41227, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 41376, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 41565, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 41725, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 41890, "schema_version": 2, "event": "end", "attempt": 14, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 41993, "schema_version": 2, "event": "begin", "attempt": 15, "lab": 5, "group": "loader", "case_id": "elf.reject.unsupported-unknown", "name": "未知的程序头类型", "variant": "default", "phase": "main"}
+{"offset": 42231, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "load.return", "label": "装载器返回值", "expected": -8, "actual": -8}
+{"offset": 42375, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 42552, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "input.unchanged", "label": "拒绝装入后原文件保持不变", "expected": 1, "actual": 1}
+{"offset": 42753, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 42901, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "pages.unchanged", "label": "拒绝这份 ELF 后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 43072, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 43256, "schema_version": 2, "event": "output_begin", "attempt": 15, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 43397, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 43397, "schema_version": 2, "event": "output_end", "attempt": 15, "index": 1}
+{"offset": 43497, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 43631, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.join", "label": "有效任务完成回收", "expected": 0, "actual": 0}
+{"offset": 43778, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.status", "label": "有效任务的退出值", "expected": 0, "actual": 0}
+{"offset": 43927, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.reason", "label": "有效任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 44116, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "pages.final_query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 44276, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 44441, "schema_version": 2, "event": "end", "attempt": 15, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 44620, "schema_version": 2, "event": "begin", "attempt": 16, "lab": 5, "group": "recovery", "case_id": "elf.oom-rollback", "name": "分别留出 1、0、15 张空闲页再装入 ELF", "variant": "C", "phase": "main"}
+{"offset": 44902, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "pressure.prepare", "label": "预先申请普通页", "expected": 0, "actual": 0}
+{"offset": 45052, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "pressure.free", "label": "留给装载器的空闲页数", "expected": 1, "actual": 1}
+{"offset": 45208, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "load.oom", "label": "空闲页不足时创建任务", "expected": -12, "actual": -12}
+{"offset": 45363, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 45540, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "input.changed_offset", "label": "失败后 ELF 中第一个被改写的字节偏移，无改动为 -1", "expected": -1, "actual": -1}
+{"offset": 45743, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "rollback.available", "label": "失败后重新取到的页数", "expected": 1, "actual": 1}
+{"offset": 45904, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "rollback.exhausted", "label": "把空闲页全部取走时的返回值", "expected": -12, "actual": -12}
+{"offset": 46078, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "rollback.release", "label": "归还刚才取出的页", "expected": 0, "actual": 0}
+{"offset": 46231, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "pressure.release", "label": "归还预先申请的页", "expected": 0, "actual": 0}
+{"offset": 46384, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 46537, "schema_version": 2, "event": "output_begin", "attempt": 16, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 46678, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 46678, "schema_version": 2, "event": "output_end", "attempt": 16, "index": 1}
+{"offset": 46778, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 47009, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "retry.terminal", "label": "重试时正常退出并回收", "expected": 1, "actual": 1}
+{"offset": 47203, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 47351, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 47516, "schema_version": 2, "event": "end", "attempt": 16, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 47619, "schema_version": 2, "event": "begin", "attempt": 17, "lab": 5, "group": "recovery", "case_id": "elf.oom-rollback", "name": "分别留出 1、0、15 张空闲页再装入 ELF", "variant": "C", "phase": "zero-free"}
+{"offset": 47906, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "pressure.prepare", "label": "预先申请普通页", "expected": 0, "actual": 0}
+{"offset": 48056, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "pressure.free", "label": "留给装载器的空闲页数", "expected": 0, "actual": 0}
+{"offset": 48212, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "load.oom", "label": "空闲页不足时创建任务", "expected": -12, "actual": -12}
+{"offset": 48367, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 48544, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "input.changed_offset", "label": "失败后 ELF 中第一个被改写的字节偏移，无改动为 -1", "expected": -1, "actual": -1}
+{"offset": 48747, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "rollback.available", "label": "失败后重新取到的页数", "expected": 0, "actual": 0}
+{"offset": 48908, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "rollback.exhausted", "label": "把空闲页全部取走时的返回值", "expected": -12, "actual": -12}
+{"offset": 49082, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "rollback.release", "label": "归还刚才取出的页", "expected": 0, "actual": 0}
+{"offset": 49235, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "pressure.release", "label": "归还预先申请的页", "expected": 0, "actual": 0}
+{"offset": 49388, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 49541, "schema_version": 2, "event": "output_begin", "attempt": 17, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 49682, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 49682, "schema_version": 2, "event": "output_end", "attempt": 17, "index": 1}
+{"offset": 49782, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 50013, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "retry.terminal", "label": "重试时正常退出并回收", "expected": 1, "actual": 1}
+{"offset": 50207, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 50355, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 50520, "schema_version": 2, "event": "end", "attempt": 17, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 50623, "schema_version": 2, "event": "begin", "attempt": 18, "lab": 5, "group": "recovery", "case_id": "elf.oom-rollback", "name": "分别留出 1、0、15 张空闲页再装入 ELF", "variant": "C", "phase": "fifteen-free"}
+{"offset": 50913, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "pressure.prepare", "label": "预先申请普通页", "expected": 0, "actual": 0}
+{"offset": 51063, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "pressure.free", "label": "留给装载器的空闲页数", "expected": 15, "actual": 15}
+{"offset": 51221, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "load.oom", "label": "空闲页不足时创建任务", "expected": -12, "actual": -12}
+{"offset": 51376, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 51553, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "input.changed_offset", "label": "失败后 ELF 中第一个被改写的字节偏移，无改动为 -1", "expected": -1, "actual": -1}
+{"offset": 51756, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rollback.available", "label": "失败后重新取到的页数", "expected": 15, "actual": 15}
+{"offset": 51919, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rollback.exhausted", "label": "把空闲页全部取走时的返回值", "expected": -12, "actual": -12}
+{"offset": 52093, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rollback.release", "label": "归还刚才取出的页", "expected": 0, "actual": 0}
+{"offset": 52246, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "pressure.release", "label": "归还预先申请的页", "expected": 0, "actual": 0}
+{"offset": 52399, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 52552, "schema_version": 2, "event": "output_begin", "attempt": 18, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a"}
+{"offset": 52693, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 52693, "schema_version": 2, "event": "output_end", "attempt": 18, "index": 1}
+{"offset": 52793, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 53024, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "retry.terminal", "label": "重试时正常退出并回收", "expected": 1, "actual": 1}
+{"offset": 53218, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 53366, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 53531, "schema_version": 2, "event": "end", "attempt": 18, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 53634, "schema_version": 2, "event": "begin", "attempt": 19, "lab": 5, "group": "recovery", "case_id": "elf.oom-rollback", "name": "分别留出 1、0、15 张空闲页再装入 ELF", "variant": "Rust", "phase": "main"}
+{"offset": 53919, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pressure.prepare", "label": "预先申请普通页", "expected": 0, "actual": 0}
+{"offset": 54069, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pressure.free", "label": "留给装载器的空闲页数", "expected": 1, "actual": 1}
+{"offset": 54225, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "load.oom", "label": "空闲页不足时创建任务", "expected": -12, "actual": -12}
+{"offset": 54380, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 54557, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "input.changed_offset", "label": "失败后 ELF 中第一个被改写的字节偏移，无改动为 -1", "expected": -1, "actual": -1}
+{"offset": 54760, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "rollback.available", "label": "失败后重新取到的页数", "expected": 1, "actual": 1}
+{"offset": 54921, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "rollback.exhausted", "label": "把空闲页全部取走时的返回值", "expected": -12, "actual": -12}
+{"offset": 55095, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "rollback.release", "label": "归还刚才取出的页", "expected": 0, "actual": 0}
+{"offset": 55248, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pressure.release", "label": "归还预先申请的页", "expected": 0, "actual": 0}
+{"offset": 55401, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 55554, "schema_version": 2, "event": "output_begin", "attempt": 19, "index": 1, "expected_hex": "6f736c61622072757374207573657220656c660a"}
+{"offset": 55693, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "output.bytes.1", "label": "串口输出", "expected": "6f736c61622072757374207573657220656c660a", "actual": "6f736c61622072757374207573657220656c660a", "source": "output-window-oracle"}
+{"offset": 55693, "schema_version": 2, "event": "output_end", "attempt": 19, "index": 1}
+{"offset": 55792, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 56023, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "retry.terminal", "label": "重试时正常退出并回收", "expected": 1, "actual": 1}
+{"offset": 56217, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 56365, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 56530, "schema_version": 2, "event": "end", "attempt": 19, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 56633, "schema_version": 2, "event": "begin", "attempt": 20, "lab": 5, "group": "recovery", "case_id": "elf.oom-rollback", "name": "分别留出 1、0、15 张空闲页再装入 ELF", "variant": "Rust", "phase": "zero-free"}
+{"offset": 56923, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "pressure.prepare", "label": "预先申请普通页", "expected": 0, "actual": 0}
+{"offset": 57073, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "pressure.free", "label": "留给装载器的空闲页数", "expected": 0, "actual": 0}
+{"offset": 57229, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "load.oom", "label": "空闲页不足时创建任务", "expected": -12, "actual": -12}
+{"offset": 57384, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 57561, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "input.changed_offset", "label": "失败后 ELF 中第一个被改写的字节偏移，无改动为 -1", "expected": -1, "actual": -1}
+{"offset": 57764, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "rollback.available", "label": "失败后重新取到的页数", "expected": 0, "actual": 0}
+{"offset": 57925, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "rollback.exhausted", "label": "把空闲页全部取走时的返回值", "expected": -12, "actual": -12}
+{"offset": 58099, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "rollback.release", "label": "归还刚才取出的页", "expected": 0, "actual": 0}
+{"offset": 58252, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "pressure.release", "label": "归还预先申请的页", "expected": 0, "actual": 0}
+{"offset": 58405, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 58558, "schema_version": 2, "event": "output_begin", "attempt": 20, "index": 1, "expected_hex": "6f736c61622072757374207573657220656c660a"}
+{"offset": 58697, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "output.bytes.1", "label": "串口输出", "expected": "6f736c61622072757374207573657220656c660a", "actual": "6f736c61622072757374207573657220656c660a", "source": "output-window-oracle"}
+{"offset": 58697, "schema_version": 2, "event": "output_end", "attempt": 20, "index": 1}
+{"offset": 58796, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 59027, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "retry.terminal", "label": "重试时正常退出并回收", "expected": 1, "actual": 1}
+{"offset": 59221, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 59369, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 59534, "schema_version": 2, "event": "end", "attempt": 20, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 59637, "schema_version": 2, "event": "begin", "attempt": 21, "lab": 5, "group": "recovery", "case_id": "elf.oom-rollback", "name": "分别留出 1、0、15 张空闲页再装入 ELF", "variant": "Rust", "phase": "fifteen-free"}
+{"offset": 59930, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "pressure.prepare", "label": "预先申请普通页", "expected": 0, "actual": 0}
+{"offset": 60080, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "pressure.free", "label": "留给装载器的空闲页数", "expected": 15, "actual": 15}
+{"offset": 60238, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "load.oom", "label": "空闲页不足时创建任务", "expected": -12, "actual": -12}
+{"offset": 60393, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "load.task_id", "label": "创建失败后的任务号输出，调用前为 123", "expected": 0, "actual": 0}
+{"offset": 60570, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "input.changed_offset", "label": "失败后 ELF 中第一个被改写的字节偏移，无改动为 -1", "expected": -1, "actual": -1}
+{"offset": 60773, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "rollback.available", "label": "失败后重新取到的页数", "expected": 15, "actual": 15}
+{"offset": 60936, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "rollback.exhausted", "label": "把空闲页全部取走时的返回值", "expected": -12, "actual": -12}
+{"offset": 61110, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "rollback.release", "label": "归还刚才取出的页", "expected": 0, "actual": 0}
+{"offset": 61263, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "pressure.release", "label": "归还预先申请的页", "expected": 0, "actual": 0}
+{"offset": 61416, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "retry.load", "label": "重新用原文件创建任务", "expected": 0, "actual": 0}
+{"offset": 61569, "schema_version": 2, "event": "output_begin", "attempt": 21, "index": 1, "expected_hex": "6f736c61622072757374207573657220656c660a"}
+{"offset": 61708, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "output.bytes.1", "label": "串口输出", "expected": "6f736c61622072757374207573657220656c660a", "actual": "6f736c61622072757374207573657220656c660a", "source": "output-window-oracle"}
+{"offset": 61708, "schema_version": 2, "event": "output_end", "attempt": 21, "index": 1}
+{"offset": 61807, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "retry.run", "label": "重新运行", "expected": 0, "actual": 0}
+{"offset": 62038, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "retry.terminal", "label": "重试时正常退出并回收", "expected": 1, "actual": 1}
+{"offset": 62232, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 62380, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 62545, "schema_version": 2, "event": "end", "attempt": 21, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 62648, "schema_version": 2, "event": "begin", "attempt": 22, "lab": 5, "group": "recovery", "case_id": "elf.load-repeat", "name": "同一个程序连续运行三次", "variant": "default", "phase": "main"}
+{"offset": 62882, "schema_version": 2, "event": "output_begin", "attempt": 22, "index": 1, "expected_hex": "656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a"}
+{"offset": 63107, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "output.bytes.1", "label": "串口输出", "expected": "656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a", "actual": "656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a656c662d633a20777269746520726561636865640a", "source": "output-window-oracle"}
+{"offset": 63107, "schema_version": 2, "event": "output_end", "attempt": 22, "index": 1}
+{"offset": 63249, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "repeat.loads", "label": "三次创建都成功", "expected": 1, "actual": 1}
+{"offset": 63491, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "repeat.distinct", "label": "三次创建得到的不同正任务号个数", "expected": 3, "actual": 3}
+{"offset": 63664, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "repeat.runs", "label": "三次运行都成功", "expected": 1, "actual": 1}
+{"offset": 63809, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "repeat.joins", "label": "三次都正常退出并回收", "expected": 1, "actual": 1}
+{"offset": 64001, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "pages.query", "label": "回收后清点普通页", "expected": 0, "actual": 0}
+{"offset": 64149, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "pages.restored", "label": "最后能申请的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 64314, "schema_version": 2, "event": "end", "attempt": 22, "status": "PASS", "checks": 7, "detail": ""}
+{"offset": 64416, "schema_version": 2, "event": "begin", "attempt": 23, "lab": 5, "group": "recovery", "case_id": "elf.physical-reuse", "name": "回收 A 的代码页", "variant": "C", "phase": "main"}
+{"offset": 64635, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "a.load", "label": "装入程序 A", "expected": 0, "actual": 0}
+{"offset": 64768, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "a.space", "label": "借用 A 的地址空间", "expected": 0, "actual": 0}
+{"offset": 64912, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "a.lookup", "label": "查询 A 的入口物理地址", "expected": 0, "actual": 0}
+{"offset": 65063, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "a.run", "label": "运行 A", "expected": 0, "actual": 0}
+{"offset": 65287, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "a.terminal", "label": "A 以 33 退出并完成回收", "expected": 1, "actual": 1}
+{"offset": 65440, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "reuse.acquire", "label": "从普通页池里找回 A 的代码页", "expected": 0, "actual": 0}
+{"offset": 65605, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "reuse.same_pa", "label": "再次分配到的代码页物理地址", "expected": 2251771904, "actual": 2251771904}
+{"offset": 65788, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "reuse.cleanup", "label": "归还重新拿到的代码页", "expected": 0, "actual": 0}
+{"offset": 65981, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "pages.query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 66135, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40925, "actual": 40925}
+{"offset": 66294, "schema_version": 2, "event": "end", "attempt": 23, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 66397, "schema_version": 2, "event": "begin", "attempt": 24, "lab": 5, "group": "recovery", "case_id": "elf.physical-reuse", "name": "回收 A 的代码页", "variant": "Rust", "phase": "main"}
+{"offset": 66619, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "a.load", "label": "装入程序 A", "expected": 0, "actual": 0}
+{"offset": 66752, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "a.space", "label": "借用 A 的地址空间", "expected": 0, "actual": 0}
+{"offset": 66896, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "a.lookup", "label": "查询 A 的入口物理地址", "expected": 0, "actual": 0}
+{"offset": 67047, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "a.run", "label": "运行 A", "expected": 0, "actual": 0}
+{"offset": 67271, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "a.terminal", "label": "A 以 33 退出并完成回收", "expected": 1, "actual": 1}
+{"offset": 67424, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "reuse.acquire", "label": "从普通页池里找回 A 的代码页", "expected": 0, "actual": 0}
+{"offset": 67589, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "reuse.same_pa", "label": "再次分配到的代码页物理地址", "expected": 2251808768, "actual": 2251808768}
+{"offset": 67772, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "reuse.cleanup", "label": "归还重新拿到的代码页", "expected": 0, "actual": 0}
+{"offset": 67965, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "pages.query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 68119, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40925, "actual": 40925}
+{"offset": 68278, "schema_version": 2, "event": "end", "attempt": 24, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 68381, "schema_version": 2, "event": "begin", "attempt": 25, "lab": 5, "group": "recovery", "case_id": "elf.new-code-visible", "name": "同一页上的新指令", "variant": "C", "phase": "main"}
+{"offset": 68605, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "a.load", "label": "装入程序 A", "expected": 0, "actual": 0}
+{"offset": 68738, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "a.space", "label": "借用 A 的地址空间", "expected": 0, "actual": 0}
+{"offset": 68882, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "a.lookup", "label": "查询 A 的入口物理地址", "expected": 0, "actual": 0}
+{"offset": 69033, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "a.run", "label": "运行 A", "expected": 0, "actual": 0}
+{"offset": 69257, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "a.terminal", "label": "A 以 33 退出并完成回收", "expected": 1, "actual": 1}
+{"offset": 69410, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "reuse.acquire", "label": "从普通页池里找回 A 的代码页", "expected": 0, "actual": 0}
+{"offset": 69575, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "reuse.same_pa", "label": "再次分配到的代码页物理地址", "expected": 2251845632, "actual": 2251845632}
+{"offset": 69758, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.load", "label": "装入程序 B", "expected": 0, "actual": 0}
+{"offset": 69891, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.space", "label": "借用 B 的地址空间", "expected": 0, "actual": 0}
+{"offset": 70035, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.unmap", "label": "撤销 B 的入口映射", "expected": 0, "actual": 0}
+{"offset": 70179, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.release", "label": "归还 B 原来的代码页", "expected": 0, "actual": 0}
+{"offset": 70328, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.map_write", "label": "把 A 用过的页映射给 B，暂时允许写入", "expected": 0, "actual": 0}
+{"offset": 70502, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.copy", "label": "复制 B 指令的字节数", "expected": 14, "actual": 14}
+{"offset": 70650, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.revoke_write", "label": "复制后撤销可写映射", "expected": 0, "actual": 0}
+{"offset": 70804, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.map_rx", "label": "把代码页改为用户可读、可执行", "expected": 0, "actual": 0}
+{"offset": 70967, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.lookup", "label": "查询 B 的入口映射", "expected": 0, "actual": 0}
+{"offset": 71112, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.same_pa", "label": "B 的入口物理地址（应与 A 相同）", "expected": 2251845632, "actual": 2251845632}
+{"offset": 71296, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.rx", "label": "B 的最终权限（R、X、U）", "expected": 13, "actual": 13}
+{"offset": 71447, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.run", "label": "从同一张页运行 B", "expected": 0, "actual": 0}
+{"offset": 71686, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "b.terminal", "label": "B 以 66 退出并完成回收", "expected": 1, "actual": 1}
+{"offset": 71876, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "pages.query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 72030, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40925, "actual": 40925}
+{"offset": 72189, "schema_version": 2, "event": "end", "attempt": 25, "status": "PASS", "checks": 22, "detail": ""}
+{"offset": 72292, "schema_version": 2, "event": "begin", "attempt": 26, "lab": 5, "group": "recovery", "case_id": "elf.new-code-visible", "name": "同一页上的新指令", "variant": "Rust", "phase": "main"}
+{"offset": 72519, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "a.load", "label": "装入程序 A", "expected": 0, "actual": 0}
+{"offset": 72652, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "a.space", "label": "借用 A 的地址空间", "expected": 0, "actual": 0}
+{"offset": 72796, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "a.lookup", "label": "查询 A 的入口物理地址", "expected": 0, "actual": 0}
+{"offset": 72947, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "a.run", "label": "运行 A", "expected": 0, "actual": 0}
+{"offset": 73171, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "a.terminal", "label": "A 以 33 退出并完成回收", "expected": 1, "actual": 1}
+{"offset": 73324, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "reuse.acquire", "label": "从普通页池里找回 A 的代码页", "expected": 0, "actual": 0}
+{"offset": 73489, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "reuse.same_pa", "label": "再次分配到的代码页物理地址", "expected": 2251988992, "actual": 2251988992}
+{"offset": 73672, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.load", "label": "装入程序 B", "expected": 0, "actual": 0}
+{"offset": 73805, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.space", "label": "借用 B 的地址空间", "expected": 0, "actual": 0}
+{"offset": 73949, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.unmap", "label": "撤销 B 的入口映射", "expected": 0, "actual": 0}
+{"offset": 74093, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.release", "label": "归还 B 原来的代码页", "expected": 0, "actual": 0}
+{"offset": 74242, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.map_write", "label": "把 A 用过的页映射给 B，暂时允许写入", "expected": 0, "actual": 0}
+{"offset": 74416, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.copy", "label": "复制 B 指令的字节数", "expected": 14, "actual": 14}
+{"offset": 74564, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.revoke_write", "label": "复制后撤销可写映射", "expected": 0, "actual": 0}
+{"offset": 74718, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.map_rx", "label": "把代码页改为用户可读、可执行", "expected": 0, "actual": 0}
+{"offset": 74881, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.lookup", "label": "查询 B 的入口映射", "expected": 0, "actual": 0}
+{"offset": 75026, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.same_pa", "label": "B 的入口物理地址（应与 A 相同）", "expected": 2251988992, "actual": 2251988992}
+{"offset": 75210, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.rx", "label": "B 的最终权限（R、X、U）", "expected": 13, "actual": 13}
+{"offset": 75361, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.run", "label": "从同一张页运行 B", "expected": 0, "actual": 0}
+{"offset": 75600, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "b.terminal", "label": "B 以 66 退出并完成回收", "expected": 1, "actual": 1}
+{"offset": 75790, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "pages.query", "label": "清理后重新清点空闲页", "expected": 0, "actual": 0}
+{"offset": 75944, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40925, "actual": 40925}
+{"offset": 76103, "schema_version": 2, "event": "end", "attempt": 26, "status": "PASS", "checks": 22, "detail": ""}

@@ -37,9 +37,11 @@ user_bootstrap:
     mv gp, s2
     mv sp, s1
 
+    mv a0, s4
+
     mv ra, zero
     mv tp, zero
-    .irp n,0,1,2,3,4,5,6,7
+    .irp n,2,3,4,5,6,7
     mv a\n, zero
     .endr
     .irp n,0,1,2,3,4,5,6
@@ -49,4 +51,5 @@ user_bootstrap:
     mv s\n, zero
     .endr
 
+    addi a1, sp, 8
     sret
