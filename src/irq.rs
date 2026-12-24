@@ -99,6 +99,31 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
             frame.sepc = frame.sepc.wrapping_add(4);
             crate::scheduler::yield_current();
             return;
+        } else if syscall == abi::SYS_FILE_CREATE
+            || syscall == abi::SYS_FILE_DELETE
+            || syscall == abi::SYS_FILE_READ
+            || syscall == abi::SYS_FILE_WRITE
+            || syscall == abi::SYS_FILE_NEXT
+            || syscall == abi::SYS_FILE_STAT
+            || syscall == abi::SYS_FILE_RENAME
+        {
+            let root = crate::page::current_root();
+            let a0 = frame.x[10] as u64;
+            let a1 = frame.x[11] as u64;
+            let a2 = frame.x[12] as u64;
+            let a3 = frame.x[13] as u64;
+            let result = match syscall {
+                abi::SYS_FILE_CREATE => crate::fs::sys_create(root, a0, a1),
+                abi::SYS_FILE_DELETE => crate::fs::sys_delete(root, a0, a1),
+                abi::SYS_FILE_READ => crate::fs::sys_read(root, a0, a1, a2, a3),
+                abi::SYS_FILE_WRITE => crate::fs::sys_write(root, a0, a1, a2, a3),
+                abi::SYS_FILE_NEXT => crate::fs::sys_next(root, a0, a1),
+                abi::SYS_FILE_STAT => crate::fs::sys_stat(root, a0, a1, a2),
+                abi::SYS_FILE_RENAME => crate::fs::sys_rename(root, a0, a1, a2, a3),
+                _ => -abi::ENOSYS,
+            };
+            frame.x[10] = result as usize;
+            frame.sepc = frame.sepc.wrapping_add(4);
         } else {
             frame.x[10] = (-abi::ENOSYS) as usize;
             frame.sepc = frame.sepc.wrapping_add(4);

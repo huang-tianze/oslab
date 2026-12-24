@@ -14,6 +14,7 @@ pub mod lab_api;
 pub mod platform;
 
 pub mod elf;
+pub mod fs;
 pub mod io;
 pub mod irq;
 pub mod isa;
@@ -55,7 +56,7 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init();
 
     unsafe {
-        lab_api::oslab_judge_lab_6_testcase();
+        lab_api::oslab_judge_lab_9_testcase();
     }
 
     console::flush();
