@@ -1,0 +1,115 @@
+{"offset": 3602, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 6, "group": "brk", "case_id": "brk.byte-page", "name": "第二页只剩一个有效字节", "variant": "default", "phase": "main"}
+{"offset": 3890, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "brk.space.create", "label": "创建空地址空间", "expected": 0, "actual": 0}
+{"offset": 4039, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "brk.init.first", "label": "首次初始化用户堆", "expected": 0, "actual": 0}
+{"offset": 4189, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "brk.init.repeat", "label": "第二次初始化返回 -EEXIST", "expected": -17, "actual": -17}
+{"offset": 4352, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "brk.init.current", "label": "重复初始化后仍为 0x13000", "expected": 77824, "actual": 77824}
+{"offset": 4520, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "brk.space.destroy", "label": "销毁临时空间", "expected": 0, "actual": 0}
+{"offset": 4667, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.create", "label": "创建任务", "expected": 0, "actual": 0}
+{"offset": 4802, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.space", "label": "借用任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 5037, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "stage.ready", "label": "用户程序到达第一次让出的位置", "expected": 1, "actual": 1}
+{"offset": 5202, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.start", "label": "初始堆尾，应为 0x13000", "expected": 77824, "actual": 77824}
+{"offset": 5361, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.first", "label": "增加一个字节后的堆尾", "expected": 77825, "actual": 77825}
+{"offset": 5521, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.first-zero", "label": "第一张新页的首字节", "expected": 0, "actual": 0}
+{"offset": 5675, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.second", "label": "增长到 0x14011 时的返回值", "expected": 81937, "actual": 81937}
+{"offset": 5839, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.second-zero", "label": "第二张新页的首字节", "expected": 0, "actual": 0}
+{"offset": 5994, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.shrink", "label": "缩到 0x14001 时的返回值", "expected": 81921, "actual": 81921}
+{"offset": 6155, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.last-byte", "label": "第二页唯一还在堆里的字节（0x6b）", "expected": 107, "actual": 107}
+{"offset": 6331, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.release", "label": "退回 0x13007 时的返回值", "expected": 77831, "actual": 77831}
+{"offset": 6493, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.old-byte", "label": "第一张页的首字节（0x5a）", "expected": 90, "actual": 90}
+{"offset": 6654, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.again", "label": "同一页内增长到 0x13009", "expected": 77833, "actual": 77833}
+{"offset": 6813, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.run", "label": "运行到任务结束", "expected": 0, "actual": 0}
+{"offset": 6954, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "fault.before", "label": "用户程序到达预期的缺页指令之前", "expected": 1, "actual": 1}
+{"offset": 7232, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.terminal", "label": "访问未映射页后异常终止并回收任务", "expected": 1, "actual": 1}
+{"offset": 7442, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "pages.query", "label": "查询可用页数", "expected": 0, "actual": 0}
+{"offset": 7583, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 7741, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 23, "detail": ""}
+{"offset": 7843, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 6, "group": "brk", "case_id": "brk.bounds", "name": "上限可以取到，保护页不能占用", "variant": "default", "phase": "main"}
+{"offset": 8075, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.space", "label": "创建独立地址空间", "expected": 0, "actual": 0}
+{"offset": 8222, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.before", "label": "初始化前查询返回 0", "expected": 0, "actual": 0}
+{"offset": 8372, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.align", "label": "起点未对齐，返回 -EINVAL", "expected": -22, "actual": -22}
+{"offset": 8531, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.init", "label": "把起点设在保护页下方两页处", "expected": 0, "actual": 0}
+{"offset": 8692, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.occupied", "label": "预先映射堆增长会遇到的第二页", "expected": 0, "actual": 0}
+{"offset": 8860, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.write", "label": "向已有映射写入一个字节", "expected": 1, "actual": 1}
+{"offset": 9016, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.conflict", "label": "遇到已有映射，保留原堆尾", "expected": 274877763584, "actual": 274877763584}
+{"offset": 9200, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.absent", "label": "失败后第一张页依旧没有映射", "expected": -2, "actual": -2}
+{"offset": 9365, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.preserved", "label": "原有映射保留，仍读到 0x5a", "expected": 1, "actual": 1}
+{"offset": 9527, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.unmap", "label": "撤销手动建立的映射", "expected": 0, "actual": 0}
+{"offset": 9677, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.free", "label": "归还取回的物理页", "expected": 0, "actual": 0}
+{"offset": 9823, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.reached", "label": "再次请求恰好到达上限 0x3ffffdf000", "expected": 274877771776, "actual": 274877771776}
+{"offset": 10013, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.last", "label": "堆末字节所在页对用户可读写且不可执行", "expected": 1, "actual": 1}
+{"offset": 10189, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.guard", "label": "保护页仍然没有映射", "expected": -2, "actual": -2}
+{"offset": 10341, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "limit.destroy", "label": "销毁独立空间", "expected": 0, "actual": 0}
+{"offset": 10484, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.create", "label": "创建任务", "expected": 0, "actual": 0}
+{"offset": 10619, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.space", "label": "借用任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 10854, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "stage.ready", "label": "用户程序到达第一次让出的位置", "expected": 1, "actual": 1}
+{"offset": 11019, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.start", "label": "初始堆尾", "expected": 77824, "actual": 77824}
+{"offset": 11161, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.below", "label": "请求 0x12fff 后返回原堆尾", "expected": 77824, "actual": 77824}
+{"offset": 11324, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.above", "label": "请求 0x3ffffdf001 后返回原堆尾", "expected": 77824, "actual": 77824}
+{"offset": 11492, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.max", "label": "请求 UINT64_MAX 后返回原堆尾", "expected": 77824, "actual": 77824}
+{"offset": 11656, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.current", "label": "重新查询堆尾", "expected": 77824, "actual": 77824}
+{"offset": 11806, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.run", "label": "运行到任务结束", "expected": 0, "actual": 0}
+{"offset": 11947, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "fault.before", "label": "用户程序到达预期的缺页指令之前", "expected": 1, "actual": 1}
+{"offset": 12225, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.terminal", "label": "访问未映射页后异常终止并回收任务", "expected": 1, "actual": 1}
+{"offset": 12435, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "pages.query", "label": "查询可用页数", "expected": 0, "actual": 0}
+{"offset": 12576, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 12734, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 28, "detail": ""}
+{"offset": 12836, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 6, "group": "brk", "case_id": "brk.oom-rollback", "name": "还需两页，只剩一页", "variant": "default", "phase": "main"}
+{"offset": 13059, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.create", "label": "创建任务", "expected": 0, "actual": 0}
+{"offset": 13194, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.space", "label": "借用任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 13429, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "stage.ready", "label": "用户程序到达第一次让出的位置", "expected": 1, "actual": 1}
+{"offset": 13631, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pressure.prepare", "label": "让分配器只剩一页可用", "expected": 0, "actual": 0}
+{"offset": 13875, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "stage.oom", "label": "请求增长后第二次让出", "expected": 1, "actual": 1}
+{"offset": 14026, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "rollback.page1", "label": "查询 0x14000 应返回 -ENOENT", "expected": -2, "actual": -2}
+{"offset": 14186, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "rollback.page2", "label": "查询 0x15000 应返回 -ENOENT", "expected": -2, "actual": -2}
+{"offset": 14346, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "rollback.capacity", "label": "回滚后还可以分配一页", "expected": 0, "actual": 0}
+{"offset": 14505, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "rollback.release", "label": "归还检查用的页", "expected": 0, "actual": 0}
+{"offset": 14654, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pressure.release", "label": "归还先前占用的页", "expected": 0, "actual": 0}
+{"offset": 14806, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.first", "label": "最初增长到 0x13001", "expected": 77825, "actual": 77825}
+{"offset": 14959, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.rejected", "label": "只剩一页时请求 0x15001 的返回值", "expected": 77825, "actual": 77825}
+{"offset": 15134, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.current", "label": "失败后重新查询堆尾", "expected": 77825, "actual": 77825}
+{"offset": 15293, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.old-byte", "label": "原堆页中写入的 0x5a", "expected": 90, "actual": 90}
+{"offset": 15446, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.run", "label": "运行到任务结束", "expected": 0, "actual": 0}
+{"offset": 15587, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "fault.before", "label": "用户程序到达预期的缺页指令之前", "expected": 1, "actual": 1}
+{"offset": 15865, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.terminal", "label": "访问未映射页后异常终止并回收任务", "expected": 1, "actual": 1}
+{"offset": 16075, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pages.query", "label": "查询可用页数", "expected": 0, "actual": 0}
+{"offset": 16216, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 16374, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 19, "detail": ""}
+{"offset": 16476, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 6, "group": "brk", "case_id": "brk.user-buffer", "name": "跨过堆尾的 write", "variant": "default", "phase": "main"}
+{"offset": 16692, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.create", "label": "创建任务", "expected": 0, "actual": 0}
+{"offset": 16827, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.space", "label": "借用任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 17015, "schema_version": 2, "event": "output_begin", "attempt": 4, "index": 1, "expected_hex": "41424344"}
+{"offset": 17121, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "output.bytes.1", "label": "串口输出", "expected": "41424344", "actual": "41424344", "source": "output-window-oracle"}
+{"offset": 17121, "schema_version": 2, "event": "output_end", "attempt": 4, "index": 1}
+{"offset": 17203, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.run", "label": "运行到任务结束", "expected": 0, "actual": 0}
+{"offset": 17344, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.two-pages", "label": "堆尾增长到 0x15000", "expected": 86016, "actual": 86016}
+{"offset": 17501, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.write", "label": "跨两张有效页写 ABCD 的返回值", "expected": 4, "actual": 4}
+{"offset": 17662, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.shrink", "label": "缩回一页后的堆尾", "expected": 81920, "actual": 81920}
+{"offset": 17817, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.missing", "label": "第二页已经撤销，再写四字节应返回 -EFAULT", "expected": -14, "actual": -14}
+{"offset": 18001, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.prefix", "label": "失败后仍然能读到 A", "expected": 65, "actual": 65}
+{"offset": 18152, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.overflow", "label": "地址加长度溢出，应返回 -EOVERFLOW", "expected": -75, "actual": -75}
+{"offset": 18432, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.terminal", "label": "写入结束，任务正常退出并被回收", "expected": 1, "actual": 1}
+{"offset": 18639, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "pages.query", "label": "查询可用页数", "expected": 0, "actual": 0}
+{"offset": 18780, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 18938, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 19040, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 6, "group": "brk", "case_id": "brk.exit-hygiene", "name": "在另一个任务里重用旧堆页", "variant": "default", "phase": "main"}
+{"offset": 19272, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.create", "label": "创建任务", "expected": 0, "actual": 0}
+{"offset": 19407, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.space", "label": "借用任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 19642, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "stage.ready", "label": "用户程序到达第一次让出的位置", "expected": 1, "actual": 1}
+{"offset": 19807, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "user.a-break", "label": "任务 A 的堆尾", "expected": 81920, "actual": 81920}
+{"offset": 19957, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "heap.lookup", "label": "查询 A 的第一张堆页", "expected": 0, "actual": 0}
+{"offset": 20107, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "heap.filled", "label": "A 在每个字节都写入 0xa5", "expected": 1, "actual": 1}
+{"offset": 20261, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "a.run", "label": "继续运行 A", "expected": 0, "actual": 0}
+{"offset": 20499, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "a.terminal", "label": "A 正常退出并被回收", "expected": 1, "actual": 1}
+{"offset": 20647, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "heap.recycle", "label": "取得 A 曾经使用的页", "expected": 0, "actual": 0}
+{"offset": 20798, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "heap.same_pa", "label": "两次得到同一物理地址", "expected": 2248859648, "actual": 2248859648}
+{"offset": 20970, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.create", "label": "创建任务 B", "expected": 0, "actual": 0}
+{"offset": 21104, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.space", "label": "借用 B 的地址空间", "expected": 0, "actual": 0}
+{"offset": 21247, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.map", "label": "把 A 归还的页映到 B 的 0x20000", "expected": 0, "actual": 0}
+{"offset": 21402, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.run", "label": "运行 B", "expected": 0, "actual": 0}
+{"offset": 21527, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.break", "label": "B 自己增长一字节后的堆尾", "expected": 77825, "actual": 77825}
+{"offset": 21689, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.heap", "label": "B 的新堆首字节", "expected": 0, "actual": 0}
+{"offset": 21827, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.page", "label": "逐字节检查拿到的旧物理页，所有字节按位或的结果", "expected": 0, "actual": 0}
+{"offset": 22121, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "b.terminal", "label": "B 正常退出并被回收", "expected": 1, "actual": 1}
+{"offset": 22306, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.query", "label": "查询可用页数", "expected": 0, "actual": 0}
+{"offset": 22447, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.restored", "label": "回收后的可用页数", "expected": 40925, "actual": 40925}
+{"offset": 22605, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 20, "detail": ""}

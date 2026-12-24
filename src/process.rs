@@ -6,6 +6,8 @@ const PROCESS_SLOTS: usize = 64;
 struct ProcessEntry {
     root: usize,
     task_refs: u32,
+    brk_initial: usize,
+    brk_current: usize,
 }
 
 struct ProcessTable {
@@ -16,6 +18,8 @@ static PROCESS_TABLE: KernelCell<ProcessTable> = KernelCell::new(ProcessTable {
     entries: [ProcessEntry {
         root: 0,
         task_refs: 0,
+        brk_initial: 0,
+        brk_current: 0,
     }; PROCESS_SLOTS],
 });
 
@@ -32,6 +36,8 @@ pub fn register(root: usize) -> bool {
         };
         slot.root = root;
         slot.task_refs = 0;
+        slot.brk_initial = 0;
+        slot.brk_current = 0;
         true
     })
 }
@@ -80,6 +86,49 @@ pub fn remove(root: usize) -> bool {
             return false;
         }
         entry.root = 0;
+        entry.brk_initial = 0;
+        entry.brk_current = 0;
         true
+    })
+}
+
+pub fn init_brk(root: usize, brk_initial: usize) -> i32 {
+    if !(0x10000..=0x3ffffdf000).contains(&brk_initial) || brk_initial & (4096 - 1) != 0 {
+        return -22;
+    }
+    PROCESS_TABLE.with(|table| {
+        if let Some(entry) = table.entries.iter_mut().find(|entry| entry.root == root) {
+            if entry.brk_current != 0 || entry.brk_initial != 0 {
+                -17
+            } else {
+                entry.brk_initial = brk_initial;
+                entry.brk_current = brk_initial;
+                0
+            }
+        } else {
+            -22
+        }
+    })
+}
+
+pub fn brk_state(root: usize) -> Option<(usize, usize)> {
+    PROCESS_TABLE.with(|table| {
+        let entry = table.entries.iter().find(|entry| entry.root == root)?;
+        if entry.brk_initial == 0 {
+            None
+        } else {
+            Some((entry.brk_initial, entry.brk_current))
+        }
+    })
+}
+
+pub fn set_brk_current(root: usize, current: usize) -> bool {
+    PROCESS_TABLE.with(|table| {
+        if let Some(entry) = table.entries.iter_mut().find(|entry| entry.root == root) {
+            entry.brk_current = current;
+            true
+        } else {
+            false
+        }
     })
 }

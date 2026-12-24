@@ -55,7 +55,7 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init();
 
     unsafe {
-        lab_api::oslab_judge_lab_5_testcase();
+        lab_api::oslab_judge_lab_6_testcase();
     }
 
     console::flush();

@@ -93,6 +93,27 @@ fn task_state(id: u64) -> Option<TaskState> {
     })
 }
 
+fn take_ready() -> Option<(usize, usize)> {
+    SCHEDULER.with(|s| -> Option<(usize, usize)> {
+        for step in 0..TASK_SLOTS {
+            let idx = (s.cursor + step) % TASK_SLOTS;
+            let ready_root = match s.tasks[idx].as_mut() {
+                Some(task) if task.state == TaskState::Ready => {
+                    task.state = TaskState::Running;
+                    Some(task.root)
+                }
+                _ => None,
+            };
+            if let Some(root) = ready_root {
+                s.current = Some(idx);
+                s.cursor = (idx + 1) % TASK_SLOTS;
+                return Some((idx, root));
+            }
+        }
+        None
+    })
+}
+
 fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
     if SCHEDULER.with(|s| s.runner_context != 0) {
         return Err(-(crate::abi::EBUSY as i32));
@@ -122,25 +143,7 @@ fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
                 }
             }
 
-            let next = SCHEDULER.with(|s| -> Option<(usize, usize)> {
-                for step in 0..TASK_SLOTS {
-                    let idx = (s.cursor + step) % TASK_SLOTS;
-                    let ready_root = match s.tasks[idx].as_mut() {
-                        Some(task) if task.state == TaskState::Ready => {
-                            task.state = TaskState::Running;
-                            Some(task.root)
-                        }
-                        _ => None,
-                    };
-                    if let Some(root) = ready_root {
-                        s.current = Some(idx);
-                        s.cursor = (idx + 1) % TASK_SLOTS;
-                        return Some((idx, root));
-                    }
-                }
-                None
-            });
-            let Some((idx, root)) = next else {
+            let Some((idx, root)) = take_ready() else {
                 if target.is_some() {
                     return Err(-(crate::abi::EAGAIN as i32));
                 }
@@ -158,7 +161,7 @@ fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
 
             SCHEDULER.with(|s| {
                 if let Some(current) = s.current
-                    && s.tasks[current].is_some_and(|task| task.state == TaskState::Exited)
+                    && s.tasks[current].is_some_and(|task| task.state != TaskState::Running)
                 {
                     s.current = None;
                 }
@@ -211,6 +214,50 @@ pub fn reap_task(id: u64) -> Option<ExitInfo> {
         status: removed.exit_status,
         reason: removed.exit_reason,
     })
+}
+
+pub fn run_once() -> i32 {
+    if SCHEDULER.with(|s| s.runner_context != 0) {
+        return -(crate::abi::EBUSY as i32);
+    }
+    let Some((idx, root)) = take_ready() else {
+        return 0;
+    };
+    let caller_root = page::current_root();
+    let mut kernel_ctx = Context::zeroed();
+    let runner_addr = &mut kernel_ctx as *mut Context as usize;
+    SCHEDULER.with(|s| {
+        s.runner_context = runner_addr;
+    });
+    let context_ptr = SCHEDULER.with(|s| {
+        &s.tasks[idx]
+            .as_ref()
+            .expect("scheduler: task missing")
+            .context as *const Context
+    });
+    page::activate(root);
+    unsafe { switch_context(&mut kernel_ctx, context_ptr) };
+    SCHEDULER.with(|s| {
+        s.current = None;
+        s.runner_context = 0;
+    });
+    page::activate(caller_root);
+    crate::isa::fence::fence_i();
+    0
+}
+
+pub fn yield_current() {
+    let (task_ctx, runner_addr) = SCHEDULER.with(|s| {
+        let idx = s.current.expect("scheduler: yield without current task");
+        let runner = s.runner_context;
+        let task = s.tasks[idx]
+            .as_mut()
+            .expect("scheduler: current task missing");
+        task.state = TaskState::Ready;
+        (&mut task.context as *mut Context, runner)
+    });
+    assert_ne!(runner_addr, 0, "scheduler: missing runner context");
+    unsafe { switch_context(task_ctx, runner_addr as *const Context) };
 }
 
 pub fn exit_current(status: i64, reason: u32) -> ! {

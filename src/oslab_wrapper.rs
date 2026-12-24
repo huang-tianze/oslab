@@ -28,6 +28,49 @@ pub(crate) fn create_space_root() -> Result<usize, i32> {
     Ok(root)
 }
 
+pub(crate) fn space_brk(root: usize, requested: u64) -> u64 {
+    let Some((initial, current)) = crate::process::brk_state(root) else {
+        return 0;
+    };
+    if requested == 0 {
+        return current as u64;
+    }
+    if requested < initial as u64 || requested > crate::abi::BRK_MAXIMUM {
+        return current as u64;
+    }
+    let page = crate::page::PAGE_SIZE as u64;
+    let align = |v: u64| (v + page - 1) & !(page - 1);
+    let old_end = align(current as u64);
+    let new_end = align(requested);
+    if old_end < new_end {
+        let pages = (new_end - old_end) / page;
+        let permissions = crate::lab_api::OSLAB_MEM_READ
+            | crate::lab_api::OSLAB_MEM_WRITE
+            | crate::lab_api::OSLAB_MEM_USER;
+        if Lab4::oslab_space_map_zeroed_range(
+            root as *mut core::ffi::c_void,
+            old_end,
+            pages,
+            permissions,
+        ) != 0
+        {
+            return current as u64;
+        }
+    } else if new_end < old_end {
+        let mut va = new_end as usize;
+        while va < old_end as usize {
+            if let Ok(pa) = crate::page::unmap_page(root, va) {
+                let _ = crate::page::free_page(pa, crate::page::PageState::AddressSpace);
+            }
+            va += crate::page::PAGE_SIZE;
+        }
+    }
+    if !crate::process::set_brk_current(root, requested as usize) {
+        return current as u64;
+    }
+    requested
+}
+
 mod Lab1 {
     #[unsafe(no_mangle)]
     pub extern "C" fn oslab_uart_put(byte: u8) {
@@ -613,6 +656,12 @@ mod Lab5 {
                 };
             }
         };
+        if process::init_brk(root, loaded.heap_start) != 0 {
+            page::flush_tlb();
+            page::destroy_user_root(root);
+            process::remove(root);
+            return -(EINVAL as i32);
+        }
         let id = match scheduler::add_task(root, loaded.entry, loaded.sp, 0, loaded.argc, true) {
             Ok(id) => id,
             Err(code) => {
@@ -656,7 +705,7 @@ mod Lab5 {
 
     #[unsafe(no_mangle)]
     pub extern "C" fn oslab_task_run_once() -> i32 {
-        -(ENOSYS as i32)
+        scheduler::run_once()
     }
 
     #[unsafe(no_mangle)]
@@ -690,5 +739,17 @@ mod Lab5 {
     #[unsafe(no_mangle)]
     pub extern "C" fn oslab_task_set_stdin_owner(_task: u64) -> i32 {
         -(ENOSYS as i32)
+    }
+}
+
+mod Lab6 {
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_space_brk_init(space: *mut core::ffi::c_void, initial: u64) -> i32 {
+        crate::process::init_brk(space as usize, initial as usize)
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_space_brk(space: *mut core::ffi::c_void, requested: u64) -> u64 {
+        super::space_brk(space as usize, requested)
     }
 }

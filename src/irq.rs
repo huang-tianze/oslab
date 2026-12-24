@@ -87,6 +87,18 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
             };
             frame.x[10] = result as usize;
             frame.sepc = frame.sepc.wrapping_add(4);
+        } else if syscall == abi::SYS_BRK {
+            let actual = crate::oslab_wrapper::space_brk(
+                crate::page::current_root(),
+                frame.x[10] as u64,
+            );
+            frame.x[10] = actual as usize;
+            frame.sepc = frame.sepc.wrapping_add(4);
+        } else if syscall == abi::SYS_YIELD {
+            frame.x[10] = 0;
+            frame.sepc = frame.sepc.wrapping_add(4);
+            crate::scheduler::yield_current();
+            return;
         } else {
             frame.x[10] = (-abi::ENOSYS) as usize;
             frame.sepc = frame.sepc.wrapping_add(4);
