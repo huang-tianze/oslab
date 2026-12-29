@@ -1,6 +1,6 @@
-use crate::abi;
 use crate::isa::csr::Sscratch;
 use crate::static_assert;
+use crate::{abi, mq, scheduler};
 
 pub fn disable() {
     crate::csr::SStatus::clear(1u64 << 1);
@@ -77,47 +77,38 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
     }
 
     if from_user && code == 8 {
-        let syscall = frame.x[17];
-        if syscall == abi::SYS_EXIT {
-            // NOTE: lab7需要 exit(-233); 因而负数value合法
-            let value = frame.x[10] as isize;
-            crate::scheduler::exit_current(value as i64, 1);
-        } else if syscall == abi::SYS_READ {
-            let result = crate::io::read(frame.x[10], frame.x[11], frame.x[12]);
-            frame.x[10] = result.unwrap_or_else(|code| code as usize);
-            frame.sepc = frame.sepc.wrapping_add(4);
-        } else if syscall == abi::SYS_WRITE {
-            let fd = frame.x[10];
-            let result = if fd != 1 && fd != 2 {
-                -abi::EBADF
-            } else {
-                crate::io::write(crate::page::current_root(), frame.x[11], frame.x[12])
-            };
-            frame.x[10] = result as usize;
-            frame.sepc = frame.sepc.wrapping_add(4);
-        } else if syscall == abi::SYS_BRK {
-            let actual =
-                crate::oslab_wrapper::space_brk(crate::page::current_root(), frame.x[10] as u64);
-            frame.x[10] = actual as usize;
-            frame.sepc = frame.sepc.wrapping_add(4);
-        } else if syscall == abi::SYS_YIELD {
-            frame.x[10] = 0;
-            frame.sepc = frame.sepc.wrapping_add(4);
-            crate::scheduler::yield_current();
-            return;
-        } else if syscall == abi::SYS_SLEEP {
-            let result = sys_sleep(frame.x[10], frame.x[11]);
-
-            frame.x[10] = match result {
-                Ok(()) => 0,
-                Err(code) => code as usize,
-            };
-
-            frame.sepc = frame.sepc.wrapping_add(4);
-        } else {
-            frame.x[10] = (-abi::ENOSYS) as usize;
-            frame.sepc = frame.sepc.wrapping_add(4);
-        }
+        let (a0, a1, a2) = (frame.x[10], frame.x[11], frame.x[12]);
+        let status = |result: Result<(), i64>| result.err().unwrap_or(0);
+        let result = match frame.x[17] {
+            abi::SYS_EXIT => scheduler::exit_current(a0 as i64, 1),
+            abi::SYS_READ => crate::io::read(a0, a1, a2).map_or_else(|err| err, |n| n as i64),
+            abi::SYS_WRITE if a0 == 1 || a0 == 2 => {
+                crate::io::write(crate::page::current_root(), a1, a2)
+            }
+            abi::SYS_WRITE => -abi::EBADF,
+            abi::SYS_BRK => {
+                crate::oslab_wrapper::space_brk(crate::page::current_root(), a0 as u64) as i64
+            }
+            abi::SYS_YIELD => {
+                scheduler::yield_current();
+                0
+            }
+            abi::SYS_SLEEP => status(sys_sleep(a0, a1)),
+            abi::SYS_MQ_CREATE => {
+                mq::create(scheduler::current_id()).map_or_else(|err| err, |id| id as i64)
+            }
+            abi::SYS_MQ_SEND => status(mq::send(
+                scheduler::current_id(),
+                a0 as u64,
+                mq::Input::User(a1),
+            )),
+            abi::SYS_MQ_RECV => status(mq::recv(a0 as u64, a1)),
+            abi::SYS_MQ_DESTROY => status(mq::destroy(scheduler::current_id(), a0 as u64)),
+            _ => -abi::ENOSYS,
+        };
+        
+        frame.x[10] = result as usize;
+        frame.sepc = frame.sepc.wrapping_add(4);
         return;
     }
 

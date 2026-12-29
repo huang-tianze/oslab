@@ -29,6 +29,7 @@ pub fn kernel_stack_top(slot: usize) -> usize {
 pub enum WaitReason {
     Sleep { deadline: u64 },
     Stdin { poll_deadline: u64 },
+    MessageQueue { queue_id: u64 },
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]

@@ -17,6 +17,7 @@ pub mod elf;
 pub mod io;
 pub mod irq;
 pub mod isa;
+mod mq;
 pub mod oslab_wrapper;
 pub mod page;
 pub mod process;
@@ -56,7 +57,7 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init_timer();
 
     unsafe {
-        lab_api::oslab_judge_lab_7_testcase();
+        lab_api::oslab_judge_lab_8_testcase();
     }
 
     console::flush();

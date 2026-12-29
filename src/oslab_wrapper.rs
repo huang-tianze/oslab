@@ -810,3 +810,52 @@ mod Lab6 {
         super::space_brk(space as usize, requested)
     }
 }
+
+mod Lab8 {
+    use crate::{abi, mq, scheduler};
+
+    fn valid_actor(id: u64) -> bool {
+        id == 0 || scheduler::is_live(id)
+    }
+
+    /// `queue` 必须是非空、对齐且可写的内核指针
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oslab_mq_create(owner: u64, queue: *mut u64) -> i32 {
+        if queue.is_null() || !queue.is_aligned() {
+            return -abi::EINVAL as i32;
+        }
+        unsafe { queue.write(0) };
+        if !valid_actor(owner) {
+            return -abi::EINVAL as i32;
+        }
+        match mq::create(owner) {
+            Ok(id) => {
+                unsafe { queue.write(id) };
+                0
+            }
+            Err(code) => code as i32,
+        }
+    }
+
+    /// 非空且对齐的 `message` 必须指向本次调用期间可读的内核消息。
+    #[unsafe(no_mangle)]
+    pub unsafe extern "C" fn oslab_mq_send(
+        source: u64,
+        queue: u64,
+        message: *const abi::oslab_mq_message,
+    ) -> i32 {
+        if !valid_actor(source) || message.is_null() || !message.is_aligned() {
+            return -abi::EINVAL as i32;
+        }
+        let input = mq::Input::Kernel(unsafe { &*message });
+        mq::send(source, queue, input).map_or_else(|code| code as i32, |()| 0)
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_mq_destroy(owner: u64, queue: u64) -> i32 {
+        if !valid_actor(owner) {
+            return -abi::EINVAL as i32;
+        }
+        mq::destroy(owner, queue).map_or_else(|code| code as i32, |()| 0)
+    }
+}

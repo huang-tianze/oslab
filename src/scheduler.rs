@@ -117,6 +117,17 @@ pub fn add_task(
     Ok(id)
 }
 
+pub(crate) fn current_id() -> u64 {
+    SCHEDULER.with(|s| {
+        let idx = s.current.expect("scheduler: no running task");
+        s.tasks[idx].as_ref().expect("scheduler: task missing").id
+    })
+}
+
+pub(crate) fn is_live(id: u64) -> bool {
+    task_state(id).is_some_and(|state| state != TaskState::Exited)
+}
+
 pub fn task_root(id: u64) -> Option<usize> {
     SCHEDULER.with(|s| {
         s.tasks
@@ -287,7 +298,14 @@ fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
                 dispatch_task(idx, root);
                 continue;
             }
-            if SCHEDULER.with(|s| s.next_wait_deadline().is_some()) {
+            // MQ 等待没有时钟期限。就绪队列为空时，只要还有等待者，run 就尚未完成。
+            let has_waiters = SCHEDULER.with(|s| {
+                s.tasks
+                    .iter()
+                    .flatten()
+                    .any(|task| matches!(task.state, TaskState::Blocked(_)))
+            });
+            if has_waiters {
                 program_next_timer();
                 idle_wait();
                 continue;
@@ -391,6 +409,8 @@ pub fn yield_current() {
 }
 
 pub fn exit_current(status: i64, reason: u32) -> ! {
+    // 删队列可能唤醒其他任务，须在借用调度器之前完成。正常退出和用户异常都走这里。
+    crate::mq::destroy_owned_by(current_id());
     let (task_ctx, runner_addr) = SCHEDULER.with(|s| {
         let idx = s
             .current
@@ -436,6 +456,29 @@ pub fn block_current(reason: WaitReason) {
     assert_ne!(runner_addr, 0);
 
     unsafe { switch_context(task_ctx, runner_addr as *const Context) };
+}
+
+pub(crate) enum Wake {
+    One,
+    All,
+}
+
+// 等待关系只存在任务状态中。转成 Ready 后，下一次发送就不会再选中它。
+pub(crate) fn wake_mq_receivers(queue_id: u64, mode: Wake) {
+    let waiting = TaskState::Blocked(WaitReason::MessageQueue { queue_id });
+    SCHEDULER.with(|s| {
+        for idx in 0..TASK_SLOTS {
+            if s.tasks[idx]
+                .as_ref()
+                .is_some_and(|task| task.state == waiting)
+            {
+                s.wake_task(idx);
+                if matches!(mode, Wake::One) {
+                    break;
+                }
+            }
+        }
+    });
 }
 
 impl SchedulerState {
