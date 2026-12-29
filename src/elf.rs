@@ -1,7 +1,9 @@
-use crate::{page, platform};
+use crate::{abi, page, platform};
 
 pub enum Error {
     InvalidElf,
+    InvalidArgs,
+    StackWrite,
     OutOfMemory,
 }
 
@@ -11,9 +13,11 @@ const MAX_PHDRS: usize = 16;
 const MAX_SEGMENTS: usize = 16;
 const PAGE_SIZE: usize = page::PAGE_SIZE;
 const USER_START: usize = 0x0001_0000;
-const USER_LIMIT: usize = 0x003f_fffd_f000;
-const STACK_TOP: usize = 0x003f_ffff_0000;
-const STACK_PAGES: usize = 16;
+const USER_LIMIT: usize = STACK_BOTTOM - abi::USER_STACK_GUARD_SIZE as usize;
+const STACK_TOP: usize = abi::USER_STACK_TOP as usize;
+const STACK_SIZE: usize = abi::USER_STACK_SIZE as usize;
+const STACK_PAGES: usize = STACK_SIZE / PAGE_SIZE;
+const STACK_BOTTOM: usize = STACK_TOP - STACK_SIZE;
 
 const PT_NULL: u32 = 0;
 const PT_LOAD: u32 = 1;
@@ -36,7 +40,8 @@ struct Segment {
     flags: u32,
 }
 
-struct ParsedElf {
+pub(crate) struct ParsedElf<'orig> {
+    file: &'orig [u8],
     entry: usize,
     segments: [Segment; MAX_SEGMENTS],
     count: usize,
@@ -72,11 +77,12 @@ fn align_up(value: usize, align: usize) -> Option<usize> {
     value.checked_add(align - 1).map(|v| v & !(align - 1))
 }
 
-fn parse_elf(elf: &[u8], size: usize) -> Result<ParsedElf, Error> {
-    if size < ELF_HEADER_SIZE || size > elf.len() {
+pub(crate) fn parse_elf(file: &[u8]) -> Result<ParsedElf<'_>, Error> {
+    let size = file.len();
+
+    if size < ELF_HEADER_SIZE {
         return Err(Error::InvalidElf);
     }
-    let file = &elf[..size];
 
     if file.get(0..7) != Some(&[0x7f, b'E', b'L', b'F', 2, 1, 1][..]) {
         return Err(Error::InvalidElf);
@@ -191,15 +197,12 @@ fn parse_elf(elf: &[u8], size: usize) -> Result<ParsedElf, Error> {
     }
 
     Ok(ParsedElf {
+        file,
         entry: entry as usize,
         segments,
         count,
         heap_start: next_allowed as usize,
     })
-}
-
-pub fn valid_elf(elf: &[u8], size: usize) -> Result<(), Error> {
-    parse_elf(elf, size).map(|_| ())
 }
 
 fn map_error(err: page::Error) -> Error {
@@ -209,9 +212,58 @@ fn map_error(err: page::Error) -> Error {
     }
 }
 
-pub fn load_elf(root: usize, elf: &[u8], size: usize) -> Result<LoadedProgram, Error> {
-    let parsed = parse_elf(elf, size)?;
-    let file = &elf[..size];
+fn put_bytes(root: usize, addr: usize, data: &[u8]) -> Result<(), Error> {
+    let result = unsafe {
+        crate::lab_api::oslab_space_copy_out(
+            root as *mut core::ffi::c_void,
+            addr as u64,
+            data.as_ptr().cast(),
+            data.len() as u64,
+        )
+    };
+
+    if result != data.len() as i64 {
+        return Err(Error::StackWrite);
+    }
+
+    Ok(())
+}
+
+fn put_u64(root: usize, addr: usize, value: u64) -> Result<(), Error> {
+    put_bytes(root, addr, &value.to_le_bytes())
+}
+
+fn setup_user_stack(root: usize, args: &[&str]) -> Result<usize, Error> {
+    let argc = args.len();
+
+    let string_bytes: usize = args.iter().map(|s| s.len() + 1).sum();
+    let table_bytes = (argc + 3) * 8;
+    let total = table_bytes + string_bytes;
+    let sp = (STACK_TOP - total) & !15usize;
+    put_u64(root, sp, argc as u64)?;
+
+    put_u64(root, sp + 8 * (argc + 1), 0)?;
+    put_u64(root, sp + 8 * (argc + 2), 0)?;
+    let mut cursor = STACK_TOP;
+
+    for (i, arg) in args.iter().enumerate().rev() {
+        cursor -= arg.len() + 1;
+
+        put_bytes(root, cursor, arg.as_bytes())?;
+        put_bytes(root, cursor + arg.len(), &[0])?;
+
+        put_u64(root, sp + 8 * (i + 1), cursor as u64)?;
+    }
+
+    Ok(sp)
+}
+
+pub(crate) fn load_elf(
+    root: usize,
+    parsed: &ParsedElf<'_>,
+    args: &[&str],
+) -> Result<LoadedProgram, Error> {
+    let file = parsed.file;
 
     #[allow(clippy::needless_range_loop)]
     for index in 0..parsed.count {
@@ -267,10 +319,12 @@ pub fn load_elf(root: usize, elf: &[u8], size: usize) -> Result<LoadedProgram, E
         va += PAGE_SIZE;
     }
 
+    let sp = setup_user_stack(root, args)?;
+
     Ok(LoadedProgram {
         entry: parsed.entry,
-        sp: STACK_TOP - 0x20,
-        argc: 0,
+        sp,
+        argc: args.len(),
         heap_start: parsed.heap_start,
     })
 }

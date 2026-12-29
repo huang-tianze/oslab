@@ -48,6 +48,62 @@ pub mod uart {
 
 pub use uart::*;
 
+static STDIN_BYTE: crate::runtime::KernelCell<Option<u8>> = crate::runtime::KernelCell::new(None);
+
+pub(crate) fn poll_stdin() -> Option<u8> {
+    STDIN_BYTE.with(|pending| {
+        if pending.is_none() {
+            let mut byte = 0;
+            if try_getchar(&mut byte) {
+                *pending = Some(byte);
+            }
+        }
+        *pending
+    })
+}
+
+pub fn read(fd: usize, buf: usize, len: usize) -> Result<usize, i64> {
+    use crate::{abi, page, scheduler, task::WaitReason, timer};
+
+    if fd != 0 {
+        return Err(-abi::EBADF);
+    }
+    let generation = scheduler::stdin_generation().ok_or(-abi::EBADF)?;
+    if len == 0 {
+        return Ok(0);
+    }
+    if len > i64::MAX as usize {
+        return Err(-abi::EOVERFLOW);
+    }
+
+    let root = page::current_root();
+    loop {
+        page::check_user_writable(root, buf, len)?;
+        if let Some(byte) = poll_stdin() {
+            let rc = unsafe {
+                crate::lab_api::oslab_space_copy_out(
+                    root as *mut core::ffi::c_void,
+                    buf as u64,
+                    core::ptr::addr_of!(byte).cast(),
+                    1,
+                )
+            };
+            if rc < 0 {
+                return Err(rc);
+            }
+            STDIN_BYTE.with(|pending| *pending = None);
+            return Ok(1);
+        }
+
+        scheduler::block_current(WaitReason::Stdin {
+            poll_deadline: timer::next_stdin_poll(timer::now()),
+        });
+        if scheduler::stdin_generation() != Some(generation) {
+            return Err(-abi::EBADF);
+        }
+    }
+}
+
 pub fn write(root: usize, buf: usize, len: usize) -> i64 {
     const USER_START: usize = 0x1_0000;
     const USER_END: usize = 0x003f_ffff_0000;

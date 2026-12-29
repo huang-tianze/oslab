@@ -596,3 +596,34 @@ fn install_pool_direct_map(root: usize) -> Result<(), Error> {
     }
     Ok(())
 }
+
+pub fn check_user_writable(root: usize, addr: usize, len: usize) -> Result<(), i64> {
+    use crate::abi;
+
+    const USER_START: usize = 0x1_0000;
+    const USER_END: usize = 0x003f_ffff_0000;
+
+    if len == 0 {
+        return Ok(());
+    }
+
+    let end = addr.checked_add(len).ok_or(-abi::EOVERFLOW)?;
+
+    if addr < USER_START || end > USER_END {
+        return Err(-abi::EFAULT);
+    }
+
+    let mut cursor = addr & !(PAGE_SIZE - 1);
+
+    while cursor < end {
+        let found = lookup_page(root, cursor).map_err(|_| -abi::EFAULT)?;
+
+        if found.flags & PTE_U == 0 || found.flags & PTE_W == 0 {
+            return Err(-abi::EFAULT);
+        }
+
+        cursor += PAGE_SIZE;
+    }
+
+    Ok(())
+}

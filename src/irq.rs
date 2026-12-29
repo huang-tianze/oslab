@@ -17,6 +17,13 @@ pub fn init() {
     Sscratch::write(0);
 }
 
+const SUPERVISOR_TIMER: u16 = 5;
+
+pub fn init_timer() {
+    crate::csr::Scounteren::set(1u64 << 1);
+    set_enable(SUPERVISOR_TIMER, true);
+}
+
 pub fn set_enable(source: u16, enable: bool) {
     let mask = 1u64 << source;
     if enable {
@@ -59,8 +66,8 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
     let code = frame.scause & !(1usize << 63);
 
     if interrupt {
-        if code == 5 {
-            let _ = crate::sbi::oslab_sbi_time_set_timer(u64::MAX);
+        if code == SUPERVISOR_TIMER as usize {
+            crate::scheduler::on_timer_interrupt(from_user);
             return;
         }
         panic!(
@@ -72,12 +79,13 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
     if from_user && code == 8 {
         let syscall = frame.x[17];
         if syscall == abi::SYS_EXIT {
+            // NOTE: lab7需要 exit(-233); 因而负数value合法
             let value = frame.x[10] as isize;
-            if value < 0 || value > i32::MAX as isize {
-                crate::scheduler::exit_current(-abi::EINVAL, 2);
-            } else {
-                crate::scheduler::exit_current(value as i64, 1);
-            }
+            crate::scheduler::exit_current(value as i64, 1);
+        } else if syscall == abi::SYS_READ {
+            let result = crate::io::read(frame.x[10], frame.x[11], frame.x[12]);
+            frame.x[10] = result.unwrap_or_else(|code| code as usize);
+            frame.sepc = frame.sepc.wrapping_add(4);
         } else if syscall == abi::SYS_WRITE {
             let fd = frame.x[10];
             let result = if fd != 1 && fd != 2 {
@@ -88,10 +96,8 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
             frame.x[10] = result as usize;
             frame.sepc = frame.sepc.wrapping_add(4);
         } else if syscall == abi::SYS_BRK {
-            let actual = crate::oslab_wrapper::space_brk(
-                crate::page::current_root(),
-                frame.x[10] as u64,
-            );
+            let actual =
+                crate::oslab_wrapper::space_brk(crate::page::current_root(), frame.x[10] as u64);
             frame.x[10] = actual as usize;
             frame.sepc = frame.sepc.wrapping_add(4);
         } else if syscall == abi::SYS_YIELD {
@@ -99,6 +105,15 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
             frame.sepc = frame.sepc.wrapping_add(4);
             crate::scheduler::yield_current();
             return;
+        } else if syscall == abi::SYS_SLEEP {
+            let result = sys_sleep(frame.x[10], frame.x[11]);
+
+            frame.x[10] = match result {
+                Ok(()) => 0,
+                Err(code) => code as usize,
+            };
+
+            frame.sepc = frame.sepc.wrapping_add(4);
         } else {
             frame.x[10] = (-abi::ENOSYS) as usize;
             frame.sepc = frame.sepc.wrapping_add(4);
@@ -115,4 +130,49 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
         "unexpected trap: scause={:#x} sepc={:#x} stval={:#x}",
         frame.scause, frame.sepc, frame.stval
     );
+}
+
+fn sys_sleep(req_addr: usize, rem_addr: usize) -> Result<(), i64> {
+    use crate::scheduler;
+    use crate::task::WaitReason;
+    use crate::timer;
+
+    let req = read_user_timespec(req_addr)?;
+
+    if rem_addr != 0 {
+        crate::page::check_user_writable(crate::page::current_root(), rem_addr, 16)?;
+    }
+
+    let duration = timer::duration_ticks(req.seconds, req.nanoseconds)?;
+
+    if duration == 0 {
+        return Ok(());
+    }
+
+    let deadline = timer::now().checked_add(duration).ok_or(-abi::EOVERFLOW)?;
+
+    scheduler::block_current(WaitReason::Sleep { deadline });
+
+    Ok(())
+}
+
+fn read_user_timespec(addr: usize) -> Result<abi::oslab_timespec, i64> {
+    let root = crate::page::current_root();
+
+    let mut req = abi::oslab_timespec::default();
+
+    let rc = unsafe {
+        crate::lab_api::oslab_space_copy_in(
+            root as *mut core::ffi::c_void,
+            core::ptr::addr_of_mut!(req).cast(),
+            addr as u64,
+            core::mem::size_of::<abi::oslab_timespec>() as u64,
+        )
+    };
+
+    if rc < 0 {
+        return Err(rc);
+    }
+
+    Ok(req)
 }

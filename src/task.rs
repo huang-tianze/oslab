@@ -26,10 +26,17 @@ pub fn kernel_stack_top(slot: usize) -> usize {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
+pub enum WaitReason {
+    Sleep { deadline: u64 },
+    Stdin { poll_deadline: u64 },
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub enum TaskState {
     Ready,
     Running,
     Exited,
+    Blocked(WaitReason),
 }
 
 #[derive(Clone, Copy)]

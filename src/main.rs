@@ -53,9 +53,10 @@ macro_rules! static_assert {
 pub extern "C" fn oslab_main() -> ! {
     page::init();
     irq::init();
+    irq::init_timer();
 
     unsafe {
-        lab_api::oslab_judge_lab_6_testcase();
+        lab_api::oslab_judge_lab_7_testcase();
     }
 
     console::flush();

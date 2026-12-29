@@ -1,0 +1,194 @@
+{"offset": 3602, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 7, "group": "scheduler", "case_id": "sched.preempt", "name": "两个计算任务都能被抢占", "variant": "C", "phase": "main"}
+{"offset": 4036, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 4178, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 4413, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "preempt.partial", "label": "A 的计数增加，仍未退出", "expected": 1, "actual": 1}
+{"offset": 4572, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "preempt.peer_progress", "label": "A 还没退出时 B 也开始计数", "expected": 1, "actual": 1}
+{"offset": 4777, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 4990, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 5413, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 5890, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 6097, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 6247, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 6417, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 6519, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 7, "group": "scheduler", "case_id": "sched.preempt", "name": "两个计算任务都能被抢占", "variant": "Rust", "phase": "main"}
+{"offset": 6956, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 7098, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 7333, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "preempt.partial", "label": "A 的计数增加，仍未退出", "expected": 1, "actual": 1}
+{"offset": 7492, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "preempt.peer_progress", "label": "A 还没退出时 B 也开始计数", "expected": 1, "actual": 1}
+{"offset": 7697, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 7910, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 8333, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 8810, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 9017, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 9167, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 9337, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 9439, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 7, "group": "scheduler", "case_id": "sched.rr", "name": "两个计数都能继续增长", "variant": "C", "phase": "main"}
+{"offset": 9865, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 10007, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 10242, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "rr.partial", "label": "两边都开始计数", "expected": 1, "actual": 1}
+{"offset": 10385, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "rr.twoway", "label": "两次读数相比，两边的计数都增加", "expected": 1, "actual": 1}
+{"offset": 10588, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 10801, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 11224, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 11701, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 11908, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 12058, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 12228, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 12330, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 7, "group": "scheduler", "case_id": "sched.rr", "name": "两个计数都能继续增长", "variant": "Rust", "phase": "main"}
+{"offset": 12759, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 12901, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 13136, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "rr.partial", "label": "两边都开始计数", "expected": 1, "actual": 1}
+{"offset": 13279, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "rr.twoway", "label": "两次读数相比，两边的计数都增加", "expected": 1, "actual": 1}
+{"offset": 13482, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 13695, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 14119, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 14596, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 14803, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 14953, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 15123, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 15225, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 7, "group": "scheduler", "case_id": "sched.sleep", "name": "A 睡眠时 B 开始计算", "variant": "C", "phase": "main"}
+{"offset": 15651, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 15793, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 16028, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "sleep.pending", "label": "A 已记下起始时间，尚未写回结束时间", "expected": 1, "actual": 1}
+{"offset": 16240, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 16453, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 16871, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 17140, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "sleep.peer", "label": "A 请求的 200 毫秒过去之前，B 已开始计数", "expected": 1, "actual": 1}
+{"offset": 17362, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "sleep.not_early", "label": "sleep 返回 0，前后读数相差至少 2000000", "expected": 1, "actual": 1}
+{"offset": 17844, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 18051, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 18201, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 18371, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 18473, "schema_version": 2, "event": "begin", "attempt": 6, "lab": 7, "group": "scheduler", "case_id": "sched.sleep", "name": "A 睡眠时 B 开始计算", "variant": "Rust", "phase": "main"}
+{"offset": 18903, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 19045, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 19280, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "sleep.pending", "label": "A 已记下起始时间，尚未写回结束时间", "expected": 1, "actual": 1}
+{"offset": 19492, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 19705, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 20123, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 20392, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "sleep.peer", "label": "A 请求的 200 毫秒过去之前，B 已开始计数", "expected": 1, "actual": 1}
+{"offset": 20614, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "sleep.not_early", "label": "sleep 返回 0，前后读数相差至少 2000000", "expected": 1, "actual": 1}
+{"offset": 21096, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 21303, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 21453, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 21623, "schema_version": 2, "event": "end", "attempt": 6, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 21725, "schema_version": 2, "event": "begin", "attempt": 7, "lab": 7, "group": "scheduler", "case_id": "sched.idle", "name": "最后一个睡眠任务到期", "variant": "C", "phase": "main"}
+{"offset": 22050, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 22192, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 22427, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "sleep.pending", "label": "A 已记下起始时间，尚未写回结束时间", "expected": 1, "actual": 1}
+{"offset": 22639, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 22852, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 23132, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 23349, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "sleep.not_early", "label": "sleep 返回 0，前后读数相差至少 2000000", "expected": 1, "actual": 1}
+{"offset": 23678, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 23885, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 24035, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 24205, "schema_version": 2, "event": "end", "attempt": 7, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 24307, "schema_version": 2, "event": "begin", "attempt": 8, "lab": 7, "group": "scheduler", "case_id": "sched.idle", "name": "最后一个睡眠任务到期", "variant": "Rust", "phase": "main"}
+{"offset": 24635, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 24777, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 25012, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "sleep.pending", "label": "A 已记下起始时间，尚未写回结束时间", "expected": 1, "actual": 1}
+{"offset": 25224, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 25437, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 25717, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 25934, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "sleep.not_early", "label": "sleep 返回 0，前后读数相差至少 2000000", "expected": 1, "actual": 1}
+{"offset": 26263, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 26470, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 26620, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 26790, "schema_version": 2, "event": "end", "attempt": 8, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 26892, "schema_version": 2, "event": "begin", "attempt": 9, "lab": 7, "group": "scheduler", "case_id": "sched.input-wait", "name": "先等 B 退出，再给 A 一个 q", "variant": "C", "phase": "main"}
+{"offset": 27333, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 27475, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 27633, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.owner", "label": "把标准输入交给 A", "expected": 0, "actual": 0}
+{"offset": 27856, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.pending", "label": "A 开始读，输入尚未提供", "expected": 1, "actual": 1}
+{"offset": 28013, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.peer", "label": "B 算完时，A 尚未读到字符", "expected": 1, "actual": 1}
+{"offset": 28381, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.join", "label": "发送 q 之前，join 已取回 B 的正常退出值 0", "expected": 1, "actual": 1}
+{"offset": 28637, "schema_version": 2, "event": "input", "attempt": 9, "device": "uart", "hex": "71"}
+{"offset": 28764, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 28977, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 29396, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 29567, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.resumed", "label": "A 已从 read 返回", "expected": 1, "actual": 1}
+{"offset": 29712, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.count", "label": "只提供一个字节时 read 的返回值", "expected": 1, "actual": 1}
+{"offset": 29877, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.byte", "label": "读入的首字节应为小写 q", "expected": 113, "actual": 113}
+{"offset": 30035, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "input.tail", "label": "短读后被改写的第一个多余字节下标（0 表示未改写）", "expected": 0, "actual": 0}
+{"offset": 30381, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 30588, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 30738, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 30908, "schema_version": 2, "event": "end", "attempt": 9, "status": "PASS", "checks": 16, "detail": ""}
+{"offset": 31010, "schema_version": 2, "event": "begin", "attempt": 10, "lab": 7, "group": "scheduler", "case_id": "sched.input-wait", "name": "先等 B 退出，再给 A 一个 q", "variant": "Rust", "phase": "main"}
+{"offset": 31455, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 31598, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 31757, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.owner", "label": "把标准输入交给 A", "expected": 0, "actual": 0}
+{"offset": 31981, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.pending", "label": "A 开始读，输入尚未提供", "expected": 1, "actual": 1}
+{"offset": 32139, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.peer", "label": "B 算完时，A 尚未读到字符", "expected": 1, "actual": 1}
+{"offset": 32508, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.join", "label": "发送 q 之前，join 已取回 B 的正常退出值 0", "expected": 1, "actual": 1}
+{"offset": 32765, "schema_version": 2, "event": "input", "attempt": 10, "device": "uart", "hex": "71"}
+{"offset": 32893, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 33107, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 33527, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 33699, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.resumed", "label": "A 已从 read 返回", "expected": 1, "actual": 1}
+{"offset": 33845, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.count", "label": "只提供一个字节时 read 的返回值", "expected": 1, "actual": 1}
+{"offset": 34011, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.byte", "label": "读入的首字节应为小写 q", "expected": 113, "actual": 113}
+{"offset": 34170, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "input.tail", "label": "短读后被改写的第一个多余字节下标（0 表示未改写）", "expected": 0, "actual": 0}
+{"offset": 34517, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 34725, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 34876, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 35047, "schema_version": 2, "event": "end", "attempt": 10, "status": "PASS", "checks": 16, "detail": ""}
+{"offset": 35150, "schema_version": 2, "event": "begin", "attempt": 11, "lab": 7, "group": "scheduler", "case_id": "sched.isolation", "name": "相同地址里的两份计数", "variant": "C", "phase": "main"}
+{"offset": 35586, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 35729, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 35965, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "rr.partial", "label": "两边都开始计数", "expected": 1, "actual": 1}
+{"offset": 36109, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "rr.twoway", "label": "两次读数相比，两边的计数都增加", "expected": 1, "actual": 1}
+{"offset": 36276, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "space.independent", "label": "两边结果页的物理页不同", "expected": 1, "actual": 1}
+{"offset": 36476, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 36690, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 37114, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 37592, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 37800, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 37951, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 38122, "schema_version": 2, "event": "end", "attempt": 11, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 38225, "schema_version": 2, "event": "begin", "attempt": 12, "lab": 7, "group": "scheduler", "case_id": "sched.isolation", "name": "相同地址里的两份计数", "variant": "Rust", "phase": "main"}
+{"offset": 38664, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 38807, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 39043, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "rr.partial", "label": "两边都开始计数", "expected": 1, "actual": 1}
+{"offset": 39187, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "rr.twoway", "label": "两次读数相比，两边的计数都增加", "expected": 1, "actual": 1}
+{"offset": 39354, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "space.independent", "label": "两边结果页的物理页不同", "expected": 1, "actual": 1}
+{"offset": 39554, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "rounds.real", "label": "每次 run_once 和结果页复制均成功", "expected": 1, "actual": 1}
+{"offset": 39768, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 40192, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 40670, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 40878, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 41029, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 41200, "schema_version": 2, "event": "end", "attempt": 12, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 41303, "schema_version": 2, "event": "begin", "attempt": 13, "lab": 7, "group": "scheduler", "case_id": "sched.reclaim", "name": "启动参数、退出值和回收后的任务号", "variant": "C", "phase": "main"}
+{"offset": 41755, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 41898, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 42104, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 42252, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "argv.a", "label": "A 的参数错误编号（1 入口、2 结束指针、3 程序名或“中”、4 角色或空串、5 未进入）", "expected": 0, "actual": 0}
+{"offset": 42618, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "argv.b", "label": "B 的参数错误编号（1 入口、2 结束指针、3 程序名或“中”、4 角色或空串、5 未进入）", "expected": 0, "actual": 0}
+{"offset": 42984, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 43464, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 43635, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "join.again-a", "label": "第二次 join(A) 的返回值", "expected": -2, "actual": -2}
+{"offset": 43792, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "space.gone-a", "label": "回收后再查询 A 的地址空间", "expected": -2, "actual": -2}
+{"offset": 43955, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "join.again-b", "label": "第二次 join(B) 的返回值", "expected": -2, "actual": -2}
+{"offset": 44112, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "space.gone-b", "label": "回收后再查询 B 的地址空间", "expected": -2, "actual": -2}
+{"offset": 44275, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "join.released", "label": "第二次 join 和查询旧任务空间应保留所有输出原值", "expected": 1, "actual": 1}
+{"offset": 44504, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 44655, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 44826, "schema_version": 2, "event": "end", "attempt": 13, "status": "PASS", "checks": 14, "detail": ""}
+{"offset": 44929, "schema_version": 2, "event": "begin", "attempt": 14, "lab": 7, "group": "scheduler", "case_id": "sched.reclaim", "name": "启动参数、退出值和回收后的任务号", "variant": "Rust", "phase": "main"}
+{"offset": 45384, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "tasks.create", "label": "创建所有任务", "expected": 1, "actual": 1}
+{"offset": 45527, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "spaces.borrow", "label": "取得每个任务的地址空间", "expected": 1, "actual": 1}
+{"offset": 45733, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.run", "label": "剩下的任务都能结束", "expected": 0, "actual": 0}
+{"offset": 45881, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "argv.a", "label": "A 的参数错误编号（1 入口、2 结束指针、3 程序名或“中”、4 角色或空串、5 未进入）", "expected": 0, "actual": 0}
+{"offset": 46247, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "argv.b", "label": "B 的参数错误编号（1 入口、2 结束指针、3 程序名或“中”、4 角色或空串、5 未进入）", "expected": 0, "actual": 0}
+{"offset": 46613, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "user.totals", "label": "逐个核对进度、任务标记和结束标记", "expected": 1, "actual": 1}
+{"offset": 47093, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.joins", "label": "每次 join 的返回值、退出原因和状态", "expected": 1, "actual": 1}
+{"offset": 47264, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "join.again-a", "label": "第二次 join(A) 的返回值", "expected": -2, "actual": -2}
+{"offset": 47421, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "space.gone-a", "label": "回收后再查询 A 的地址空间", "expected": -2, "actual": -2}
+{"offset": 47584, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "join.again-b", "label": "第二次 join(B) 的返回值", "expected": -2, "actual": -2}
+{"offset": 47741, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "space.gone-b", "label": "回收后再查询 B 的地址空间", "expected": -2, "actual": -2}
+{"offset": 47904, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "join.released", "label": "第二次 join 和查询旧任务空间应保留所有输出原值", "expected": 1, "actual": 1}
+{"offset": 48133, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "pages.query", "label": "回收后查询空闲页数", "expected": 0, "actual": 0}
+{"offset": 48284, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "pages.restored", "label": "空闲页数恢复到创建前的值", "expected": 40925, "actual": 40925}
+{"offset": 48455, "schema_version": 2, "event": "end", "attempt": 14, "status": "PASS", "checks": 14, "detail": ""}

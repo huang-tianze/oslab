@@ -611,9 +611,16 @@ mod Lab4 {
             EXECUTING.store(false, Ordering::SeqCst);
             return -(crate::abi::ENOENT as i32);
         };
-        let result = crate::lab_api::OslabUserResult {
-            status: exit.status,
-            reason: exit.reason as u64,
+        let result = if exit.reason == 1 && !(0..=i32::MAX as i64).contains(&exit.status) {
+            crate::lab_api::OslabUserResult {
+                status: -EINVAL,
+                reason: 2,
+            }
+        } else {
+            crate::lab_api::OslabUserResult {
+                status: exit.status,
+                reason: exit.reason as u64,
+            }
         };
         unsafe { out.write(result) };
         EXECUTING.store(false, Ordering::SeqCst);
@@ -622,7 +629,38 @@ mod Lab4 {
 }
 
 mod Lab5 {
+
     use crate::{abi::*, elf, page, process, scheduler};
+
+    fn map_elf_error(err: elf::Error) -> i32 {
+        match err {
+            elf::Error::InvalidElf => -(ENOEXEC as i32),
+            elf::Error::OutOfMemory => -(ENOMEM as i32),
+            elf::Error::StackWrite => -(EFAULT as i32),
+            elf::Error::InvalidArgs => -(EINVAL as i32),
+        }
+    }
+
+    fn create_task(image: &[u8], args: &[&str]) -> Result<u64, i32> {
+        let parsed = elf::parse_elf(image).map_err(map_elf_error)?;
+        let root = super::create_space_root()?;
+
+        let result = (|| {
+            let loaded = elf::load_elf(root, &parsed, args).map_err(map_elf_error)?;
+            let rc = process::init_brk(root, loaded.heap_start);
+            if rc != 0 {
+                return Err(rc);
+            }
+            scheduler::add_task(root, loaded.entry, loaded.sp, 0, loaded.argc, true)
+        })();
+
+        if result.is_err() {
+            page::flush_tlb();
+            page::destroy_user_root(root);
+            process::remove(root);
+        }
+        result
+    }
 
     #[unsafe(no_mangle)]
     pub extern "C" fn oslab_task_create(elf_ptr: *const u8, bytes: u64, task: *mut u64) -> i32 {
@@ -634,42 +672,9 @@ mod Lab5 {
             return -(EINVAL as i32);
         }
         let image = unsafe { core::slice::from_raw_parts(elf_ptr, bytes as usize) };
-        if let Err(err) = elf::valid_elf(image, bytes as usize) {
-            return match err {
-                elf::Error::InvalidElf => -(ENOEXEC as i32),
-                elf::Error::OutOfMemory => -(ENOMEM as i32),
-            };
-        }
-        let root = match super::create_space_root() {
-            Ok(root) => root,
-            Err(code) => return code,
-        };
-        let loaded = match elf::load_elf(root, image, bytes as usize) {
-            Ok(loaded) => loaded,
-            Err(err) => {
-                page::flush_tlb();
-                page::destroy_user_root(root);
-                process::remove(root);
-                return match err {
-                    elf::Error::InvalidElf => -(ENOEXEC as i32),
-                    elf::Error::OutOfMemory => -(ENOMEM as i32),
-                };
-            }
-        };
-        if process::init_brk(root, loaded.heap_start) != 0 {
-            page::flush_tlb();
-            page::destroy_user_root(root);
-            process::remove(root);
-            return -(EINVAL as i32);
-        }
-        let id = match scheduler::add_task(root, loaded.entry, loaded.sp, 0, loaded.argc, true) {
+        let id = match create_task(image, &[]) {
             Ok(id) => id,
-            Err(code) => {
-                page::flush_tlb();
-                page::destroy_user_root(root);
-                process::remove(root);
-                return code;
-            }
+            Err(code) => return code,
         };
         unsafe { task.write(id) };
         0
@@ -677,13 +682,65 @@ mod Lab5 {
 
     #[unsafe(no_mangle)]
     pub extern "C" fn oslab_task_create_args(
-        _elf: *const u8,
-        _bytes: u64,
-        _argc: u64,
-        _argv: *const crate::lab_api::OslabArgument,
-        _out_task: *mut u64,
+        elf: *const u8,
+        bytes: u64,
+        argc: u64,
+        argv: *const crate::lab_api::OslabArgument,
+        out_task: *mut u64,
     ) -> i32 {
-        -(ENOSYS as i32)
+        if out_task.is_null() || !out_task.is_aligned() {
+            return -(EINVAL as i32);
+        }
+        unsafe { out_task.write(0) };
+        if elf.is_null() || bytes > i64::MAX as u64 {
+            return -(EINVAL as i32);
+        }
+        let image = unsafe { core::slice::from_raw_parts(elf, bytes as usize) };
+
+        let mut args = [""; USER_ARGC_MAX as usize];
+        if argc == 0 || argc > USER_ARGC_MAX as u64 {
+            return -(EINVAL as i32);
+        }
+        if argv.is_null() || !argv.is_aligned() {
+            return -(EINVAL as i32);
+        }
+        let descriptors = unsafe { core::slice::from_raw_parts(argv, argc as usize) };
+        let mut total = 0usize;
+        for (i, arg) in descriptors.iter().enumerate() {
+            if arg.length > USER_ARG_BYTES_MAX as u64 {
+                return -(EINVAL as i32);
+            }
+            let len = arg.length as usize;
+
+            total += len + 1;
+            if total > USER_ARG_TOTAL_BYTES_MAX as usize {
+                return -(EINVAL as i32);
+            }
+            if len == 0 {
+                args[i] = "";
+                continue;
+            }
+            if arg.bytes.is_null() {
+                return -(EINVAL as i32);
+            }
+            let data = unsafe { core::slice::from_raw_parts(arg.bytes, len) };
+            if data.contains(&0) {
+                return -(EINVAL as i32);
+            }
+
+            let Ok(s) = core::str::from_utf8(data) else {
+                return -(EINVAL as i32);
+            };
+            args[i] = s;
+        }
+
+        let id = match create_task(image, &args[..argc as usize]) {
+            Ok(id) => id,
+            Err(code) => return code,
+        };
+        unsafe { out_task.write(id) };
+
+        0
     }
 
     #[unsafe(no_mangle)]
@@ -737,8 +794,8 @@ mod Lab5 {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "C" fn oslab_task_set_stdin_owner(_task: u64) -> i32 {
-        -(ENOSYS as i32)
+    pub extern "C" fn oslab_task_set_stdin_owner(task: u64) -> i32 {
+        scheduler::set_stdin_owner(task)
     }
 }
 

@@ -2,27 +2,73 @@ use crate::page;
 use crate::process;
 use crate::runtime::KernelCell;
 use crate::switch::{Context, switch_context};
-use crate::task::{self, TASK_SLOTS, Task, TaskState};
+use crate::task::{self, TASK_SLOTS, Task, TaskState, WaitReason};
+use crate::timer;
 
 struct SchedulerState {
     tasks: [Option<Task>; TASK_SLOTS],
+    ready: ReadyQueue,
     current: Option<usize>,
+    quantum_deadline: Option<u64>,
+    stdin_owner: Option<usize>, // 任务槽号，退出时撤销
+    stdin_generation: u64,
     runner_context: usize,
-    cursor: usize,
     next_id: u64,
 }
 
 static SCHEDULER: KernelCell<SchedulerState> = KernelCell::new(SchedulerState {
     tasks: [None; TASK_SLOTS],
+    ready: ReadyQueue {
+        slots: [0; TASK_SLOTS],
+        head: 0,
+        len: 0,
+    },
     current: None,
+    quantum_deadline: None,
+    stdin_owner: None,
+    stdin_generation: 0,
     runner_context: 0,
-    cursor: 0,
     next_id: 1,
 });
 
 pub struct ExitInfo {
     pub status: i64,
     pub reason: u32,
+}
+
+struct ReadyQueue {
+    slots: [usize; TASK_SLOTS],
+    head: usize,
+    len: usize,
+}
+
+impl ReadyQueue {
+    fn push_back(&mut self, slot: usize) {
+        assert!(self.len < TASK_SLOTS);
+        assert!(slot < TASK_SLOTS);
+
+        let tail = (self.head + self.len) % TASK_SLOTS;
+
+        self.slots[tail] = slot;
+        self.len += 1;
+    }
+
+    fn pop_front(&mut self) -> Option<usize> {
+        if self.is_empty() {
+            return None;
+        }
+
+        let slot = self.slots[self.head];
+
+        self.head = (self.head + 1) % TASK_SLOTS;
+        self.len -= 1;
+
+        Some(slot)
+    }
+
+    fn is_empty(&self) -> bool {
+        self.len == 0
+    }
 }
 
 pub fn add_task(
@@ -52,9 +98,6 @@ pub fn add_task(
     let mut context = Context::zeroed();
     context.init_user(kernel_stack_top, user_entry, user_sp, user_gp, argc);
     let stored = SCHEDULER.with(|s| {
-        if s.tasks[slot].is_some() {
-            return false;
-        }
         s.tasks[slot] = Some(Task {
             id,
             root,
@@ -64,6 +107,7 @@ pub fn add_task(
             exit_reason: 0,
             owns_process,
         });
+        s.ready.push_back(slot);
         true
     });
     if !stored {
@@ -93,25 +137,122 @@ fn task_state(id: u64) -> Option<TaskState> {
     })
 }
 
-fn take_ready() -> Option<(usize, usize)> {
-    SCHEDULER.with(|s| -> Option<(usize, usize)> {
-        for step in 0..TASK_SLOTS {
-            let idx = (s.cursor + step) % TASK_SLOTS;
-            let ready_root = match s.tasks[idx].as_mut() {
-                Some(task) if task.state == TaskState::Ready => {
-                    task.state = TaskState::Running;
-                    Some(task.root)
-                }
-                _ => None,
+pub fn set_stdin_owner(id: u64) -> i32 {
+    let result = SCHEDULER.with(|s| {
+        let owner = if id == 0 {
+            None
+        } else {
+            let slot = s.tasks.iter().position(|slot| {
+                slot.as_ref()
+                    .is_some_and(|task| task.id == id && task.state != TaskState::Exited)
+            });
+            let Some(idx) = slot else {
+                return Err(-(crate::abi::ENOENT as i32));
             };
-            if let Some(root) = ready_root {
-                s.current = Some(idx);
-                s.cursor = (idx + 1) % TASK_SLOTS;
-                return Some((idx, root));
+            Some(idx)
+        };
+        Ok(s.change_stdin_owner(owner))
+    });
+    match result {
+        Ok(woke_reader) => {
+            if woke_reader {
+                program_next_timer();
             }
+            0
         }
-        None
+        Err(code) => code,
+    }
+}
+
+pub fn stdin_generation() -> Option<u64> {
+    SCHEDULER.with(|s| {
+        let idx = s.current?;
+        (s.stdin_owner == Some(idx)).then_some(s.stdin_generation)
     })
+}
+
+fn take_ready() -> Option<(usize, usize)> {
+    SCHEDULER.with(|s| {
+        s.process_waits(timer::now());
+
+        let idx = s.ready.pop_front()?;
+
+        let task = s.tasks[idx]
+            .as_mut()
+            .expect("scheduler: ready task missing");
+
+        assert!(task.state == TaskState::Ready);
+
+        task.state = TaskState::Running;
+        s.current = Some(idx);
+
+        Some((idx, task.root))
+    })
+}
+
+fn start_quantum() {
+    let deadline = timer::next_quantum();
+
+    SCHEDULER.with(|s| {
+        debug_assert!(s.current.is_some());
+
+        s.quantum_deadline = Some(deadline);
+    });
+
+    program_next_timer();
+}
+
+fn finish_quantum() {
+    SCHEDULER.with(|s| {
+        debug_assert!(s.current.is_none());
+
+        s.quantum_deadline = None;
+    });
+
+    program_next_timer();
+}
+
+fn dispatch_task(idx: usize, root: usize) {
+    let (runner, task_ctx) = SCHEDULER.with(|s| {
+        let task = s.tasks[idx].as_ref().expect("scheduler: task missing");
+        (
+            s.runner_context as *mut Context,
+            &task.context as *const Context,
+        )
+    });
+    page::activate(root);
+    start_quantum(); // set timer with a quantum ddl
+    unsafe { switch_context(runner, task_ctx) };
+    // cancel timer ddl whether the task exited, yielded or reached ddl
+    finish_quantum();
+}
+
+pub fn on_timer_interrupt(from_user: bool) {
+    let now = timer::now();
+
+    let (deadline, has_peer) = SCHEDULER.with(|s| {
+        s.process_waits(now);
+
+        (s.quantum_deadline, !s.ready.is_empty())
+    });
+
+    if !from_user {
+        program_next_timer();
+        return;
+    }
+
+    let Some(deadline) = deadline else {
+        program_next_timer();
+        return;
+    };
+
+    if !timer::expired(now, deadline) {
+        program_next_timer();
+    } else if has_peer {
+        yield_current();
+    } else {
+        start_quantum();
+    }
 }
 
 fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
@@ -142,30 +283,21 @@ fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
                     _ => {}
                 }
             }
+            if let Some((idx, root)) = take_ready() {
+                dispatch_task(idx, root);
+                continue;
+            }
+            if SCHEDULER.with(|s| s.next_wait_deadline().is_some()) {
+                program_next_timer();
+                idle_wait();
+                continue;
+            }
 
-            let Some((idx, root)) = take_ready() else {
-                if target.is_some() {
-                    return Err(-(crate::abi::EAGAIN as i32));
-                }
-                break;
-            };
+            if target.is_some() {
+                return Err(-(crate::abi::EAGAIN as i32));
+            }
 
-            let context_ptr = SCHEDULER.with(|s| {
-                &s.tasks[idx]
-                    .as_ref()
-                    .expect("scheduler: task missing")
-                    .context as *const Context
-            });
-            page::activate(root);
-            unsafe { switch_context(&mut kernel_ctx, context_ptr) };
-
-            SCHEDULER.with(|s| {
-                if let Some(current) = s.current
-                    && s.tasks[current].is_some_and(|task| task.state != TaskState::Running)
-                {
-                    s.current = None;
-                }
-            });
+            break;
         }
         Ok(())
     })();
@@ -229,14 +361,7 @@ pub fn run_once() -> i32 {
     SCHEDULER.with(|s| {
         s.runner_context = runner_addr;
     });
-    let context_ptr = SCHEDULER.with(|s| {
-        &s.tasks[idx]
-            .as_ref()
-            .expect("scheduler: task missing")
-            .context as *const Context
-    });
-    page::activate(root);
-    unsafe { switch_context(&mut kernel_ctx, context_ptr) };
+    dispatch_task(idx, root);
     SCHEDULER.with(|s| {
         s.current = None;
         s.runner_context = 0;
@@ -248,21 +373,32 @@ pub fn run_once() -> i32 {
 
 pub fn yield_current() {
     let (task_ctx, runner_addr) = SCHEDULER.with(|s| {
-        let idx = s.current.expect("scheduler: yield without current task");
+        let idx = s
+            .current
+            .take()
+            .expect("scheduler: yield without current task");
         let runner = s.runner_context;
         let task = s.tasks[idx]
             .as_mut()
             .expect("scheduler: current task missing");
+        assert!(task.state == TaskState::Running);
         task.state = TaskState::Ready;
+        s.ready.push_back(idx);
         (&mut task.context as *mut Context, runner)
     });
-    assert_ne!(runner_addr, 0, "scheduler: missing runner context");
+    assert_ne!(runner_addr, 0);
     unsafe { switch_context(task_ctx, runner_addr as *const Context) };
 }
 
 pub fn exit_current(status: i64, reason: u32) -> ! {
     let (task_ctx, runner_addr) = SCHEDULER.with(|s| {
-        let idx = s.current.expect("scheduler: exit without current task");
+        let idx = s
+            .current
+            .take()
+            .expect("scheduler: exit without current task");
+        if s.stdin_owner == Some(idx) {
+            s.change_stdin_owner(None);
+        }
         let runner = s.runner_context;
         let task = s.tasks[idx]
             .as_mut()
@@ -275,4 +411,145 @@ pub fn exit_current(status: i64, reason: u32) -> ! {
     assert_ne!(runner_addr, 0, "scheduler: missing runner context");
     unsafe { switch_context(task_ctx, runner_addr as *const Context) };
     unreachable!("exited task resumed")
+}
+
+pub fn block_current(reason: WaitReason) {
+    let (task_ctx, runner_addr) = SCHEDULER.with(|s| {
+        let idx = s
+            .current
+            .take()
+            .expect("scheduler: block without current task");
+
+        let runner = s.runner_context;
+
+        let task = s.tasks[idx]
+            .as_mut()
+            .expect("scheduler: current task missing");
+
+        assert!(task.state == TaskState::Running);
+
+        task.state = TaskState::Blocked(reason);
+
+        (&mut task.context as *mut Context, runner)
+    });
+
+    assert_ne!(runner_addr, 0);
+
+    unsafe { switch_context(task_ctx, runner_addr as *const Context) };
+}
+
+impl SchedulerState {
+    // 输入权唯一，轮询期限随 Blocked 状态一起撤销。
+    fn stdin_wait(&self) -> Option<(usize, u64)> {
+        let idx = self.stdin_owner?;
+        match self.tasks[idx].as_ref()?.state {
+            TaskState::Blocked(WaitReason::Stdin { poll_deadline }) => Some((idx, poll_deadline)),
+            _ => None,
+        }
+    }
+
+    fn change_stdin_owner(&mut self, owner: Option<usize>) -> bool {
+        if self.stdin_owner == owner {
+            return false;
+        }
+        let waiting = self.stdin_wait();
+        self.stdin_generation = self.stdin_generation.wrapping_add(1);
+        self.stdin_owner = owner;
+        if let Some((idx, _)) = waiting {
+            self.wake_task(idx);
+        }
+        waiting.is_some()
+    }
+
+    fn process_waits(&mut self, now: u64) {
+        self.wake_expired_sleepers(now);
+        let Some((idx, deadline)) = self.stdin_wait() else {
+            return;
+        };
+        if !timer::expired(now, deadline) {
+            return;
+        }
+        if crate::io::poll_stdin().is_some() {
+            self.wake_task(idx);
+        } else {
+            // 只有真正检查过 UART 才续约，其他任务 yield 不会推迟轮询。
+            let task = self.tasks[idx].as_mut().expect("scheduler: reader missing");
+            task.state = TaskState::Blocked(WaitReason::Stdin {
+                poll_deadline: timer::next_stdin_poll(now),
+            });
+        }
+    }
+
+    fn wake_task(&mut self, idx: usize) {
+        let task = self.tasks[idx].as_mut().expect("scheduler: task missing");
+
+        assert!(matches!(task.state, TaskState::Blocked(_)));
+
+        task.state = TaskState::Ready;
+
+        self.ready.push_back(idx);
+    }
+
+    fn wake_expired_sleepers(&mut self, now: u64) {
+        loop {
+            let next = self
+                .tasks
+                .iter()
+                .enumerate()
+                .filter_map(|(idx, slot)| {
+                    let task = slot.as_ref()?;
+
+                    let TaskState::Blocked(WaitReason::Sleep { deadline }) = task.state else {
+                        return None;
+                    };
+
+                    if !timer::expired(now, deadline) {
+                        return None;
+                    }
+
+                    let overdue = now.wrapping_sub(deadline);
+
+                    Some((idx, overdue, task.id))
+                })
+                .min_by_key(|&(_, overdue, id)| (core::cmp::Reverse(overdue), id));
+
+            let Some((idx, _, _)) = next else {
+                break;
+            };
+
+            self.wake_task(idx);
+        }
+    }
+
+    fn next_wait_deadline(&self) -> Option<u64> {
+        self.tasks
+            .iter()
+            .flatten()
+            .filter_map(|task| match task.state {
+                TaskState::Blocked(WaitReason::Sleep { deadline }) => Some(deadline),
+                TaskState::Blocked(WaitReason::Stdin { poll_deadline }) => Some(poll_deadline),
+                _ => None,
+            })
+            .min()
+    }
+}
+
+fn program_next_timer() {
+    let next = SCHEDULER.with(|s| {
+        s.quantum_deadline
+            .into_iter()
+            .chain(s.next_wait_deadline())
+            .min()
+    });
+
+    match next {
+        Some(deadline) => timer::set_timer(deadline),
+        None => timer::cancel(),
+    }
+}
+
+fn idle_wait() {
+    unsafe {
+        core::arch::asm!("wfi", "csrsi sstatus, 2", "csrci sstatus, 2",);
+    }
 }
