@@ -859,3 +859,25 @@ mod Lab8 {
         mq::destroy(owner, queue).map_or_else(|code| code as i32, |()| 0)
     }
 }
+
+mod Lab9 {
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_minifs_mount(image: *mut core::ffi::c_void, bytes: u64) -> i32 {
+        crate::fs::mount(image as *mut u8, bytes)
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_minifs_unmount() -> i32 {
+        crate::fs::unmount()
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_minifs_lookup(
+        name: *const u8,
+        name_bytes: u64,
+        file: *mut *const u8,
+        bytes: *mut u64,
+    ) -> i32 {
+        unsafe { crate::fs::lookup(name, name_bytes, file, bytes) }
+    }
+}

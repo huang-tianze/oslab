@@ -104,9 +104,47 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
             )),
             abi::SYS_MQ_RECV => status(mq::recv(a0 as u64, a1)),
             abi::SYS_MQ_DESTROY => status(mq::destroy(scheduler::current_id(), a0 as u64)),
+            abi::SYS_FILE_CREATE => {
+                crate::fs::sys_create(crate::page::current_root(), a0 as u64, a1 as u64)
+            }
+            abi::SYS_FILE_DELETE => {
+                crate::fs::sys_delete(crate::page::current_root(), a0 as u64, a1 as u64)
+            }
+            abi::SYS_FILE_READ => crate::fs::sys_read(
+                crate::page::current_root(),
+                a0 as u64,
+                a1 as u64,
+                a2 as u64,
+                frame.x[13] as u64,
+            ),
+            abi::SYS_FILE_WRITE => crate::fs::sys_write(
+                crate::page::current_root(),
+                a0 as u64,
+                a1 as u64,
+                a2 as u64,
+                frame.x[13] as u64,
+            ),
+            abi::SYS_FILE_NEXT => crate::fs::sys_next(
+                crate::page::current_root(),
+                a0 as u64,
+                a1 as u64,
+            ),
+            abi::SYS_FILE_STAT => crate::fs::sys_stat(
+                crate::page::current_root(),
+                a0 as u64,
+                a1 as u64,
+                a2 as u64,
+            ),
+            abi::SYS_FILE_RENAME => crate::fs::sys_rename(
+                crate::page::current_root(),
+                a0 as u64,
+                a1 as u64,
+                a2 as u64,
+                frame.x[13] as u64,
+            ),
             _ => -abi::ENOSYS,
         };
-        
+
         frame.x[10] = result as usize;
         frame.sepc = frame.sepc.wrapping_add(4);
         return;

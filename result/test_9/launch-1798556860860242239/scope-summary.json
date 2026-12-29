@@ -1,0 +1,1649 @@
+{
+  "results": [
+    {
+      "case_id": "stat.info",
+      "name": "短名与 48 字节名",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "1/4",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "stat.errors",
+      "name": "查询失败不写输出",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "1/4",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "dir.first",
+      "name": "从第一个槽开始",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "3/10",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "dir.holes",
+      "name": "跳过空槽后继续",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "3/10",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "dir.end",
+      "name": "末尾和越界游标",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "3/10",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "dir.empty",
+      "name": "空目录与未挂载",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "3/10",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "dir.output",
+      "name": "无法写完整记录",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "3/10",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "rename.in-place",
+      "name": "原槽改名",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "1/4",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "rename.same",
+      "name": "改为原名",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "1/4",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "rename.conflict",
+      "name": "目标重名与源文件缺失",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "1/4",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "rename.names",
+      "name": "先检查两个名称",
+      "lab": 9,
+      "group": "lab9-minifs/extensions",
+      "category": "functional",
+      "requirement": "optional",
+      "status": "NOT_RUN",
+      "detail": "",
+      "records": [],
+      "selected_seen": 0,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [
+        "default/main"
+      ],
+      "coverage_passed": [],
+      "coverage_failed": [],
+      "points": "1/4",
+      "earned_points": "0",
+      "complete": false
+    },
+    {
+      "case_id": "create-delete",
+      "name": "删除后再创建同名文件",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "create-delete",
+          "name": "删除后再创建同名文件",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 39,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=98787"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "capacity",
+      "name": "还有一个大槽空着",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "capacity",
+          "name": "还有一个大槽空着",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 40,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=102204"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "overwrite",
+      "name": "从三个字节覆盖到空文件",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "overwrite",
+          "name": "从三个字节覆盖到空文件",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 41,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=108578"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "short-read",
+      "name": "读缓冲区少一个字节",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "short-read",
+          "name": "读缓冲区少一个字节",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 42,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=110765"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "bad-read-pointer",
+      "name": "读文件时跨过栈顶",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "bad-read-pointer",
+          "name": "读文件时跨过栈顶",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 43,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=112825"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "bad-write-pointer",
+      "name": "覆盖文件时跨过栈顶",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "bad-write-pointer",
+          "name": "覆盖文件时跨过栈顶",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 44,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=114944"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "oversized-write",
+      "name": "文件太长，源地址也无效",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "oversized-write",
+          "name": "文件太长，源地址也无效",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 45,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=117111"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "bad-names",
+      "name": "文件名的长度和内容",
+      "lab": 9,
+      "group": "lab9-minifs/minifs",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs",
+          "case_id": "bad-names",
+          "name": "文件名的长度和内容",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 46,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=119197"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1/2",
+      "earned_points": "1/2",
+      "complete": true
+    },
+    {
+      "case_id": "Rust-wrapper-roundtrip",
+      "name": "用 Rust 创建文件并读回 RUST",
+      "lab": 9,
+      "group": "lab9-minifs/minifs-interop",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/minifs-interop",
+          "case_id": "Rust-wrapper-roundtrip",
+          "name": "用 Rust 创建文件并读回 RUST",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 47,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=121600"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1",
+      "earned_points": "1",
+      "complete": true
+    },
+    {
+      "case_id": "replace-root",
+      "name": "换一张槽大小不同的镜像",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "replace-root",
+          "name": "换一张槽大小不同的镜像",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 13,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=37783"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "1",
+      "earned_points": "1",
+      "complete": true
+    },
+    {
+      "case_id": "bad-magic",
+      "name": "魔数错误",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-magic",
+          "name": "魔数错误",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 14,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=40169"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-version",
+      "name": "版本错误",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-version",
+          "name": "版本错误",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 15,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=42497"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-header-size",
+      "name": "头长度错误",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-header-size",
+          "name": "头长度错误",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 16,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=44827"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-entry-size",
+      "name": "目录项长度错误",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-entry-size",
+          "name": "目录项长度错误",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 17,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=47164"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-name-width",
+      "name": "名称字段宽度错误",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-name-width",
+          "name": "名称字段宽度错误",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 18,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=49506"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-entry-count",
+      "name": "目录项数为零",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-entry-count",
+          "name": "目录项数为零",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 19,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=51851"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-slot-size",
+      "name": "普通槽容量没有按页对齐",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-slot-size",
+          "name": "普通槽容量没有按页对齐",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 20,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=54191"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-table-offset",
+      "name": "目录表起点错误",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-table-offset",
+          "name": "目录表起点错误",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 21,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=56544"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-data-offset",
+      "name": "数据起点不一致",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-data-offset",
+          "name": "数据起点不一致",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 22,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=58888"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-image-size",
+      "name": "镜像声明长度错误",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-image-size",
+          "name": "镜像声明长度错误",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 23,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=61231"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "bad-flags",
+      "name": "镜像头出现未知标志",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "bad-flags",
+          "name": "镜像头出现未知标志",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 24,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=63576"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "header-reserved",
+      "name": "镜像头偏移 52 处非零",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "header-reserved",
+          "name": "镜像头偏移 52 处非零",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 25,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=65919"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "header-reserved1",
+      "name": "镜像头偏移 56 处非零",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "header-reserved1",
+          "name": "镜像头偏移 56 处非零",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 26,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=68269"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "entry-state",
+      "name": "目录项的状态为 2",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "entry-state",
+          "name": "目录项的状态为 2",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 27,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=70620"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "entry-name-length",
+      "name": "已用项名称为空",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "entry-name-length",
+          "name": "已用项名称为空",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 28,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=72961"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "entry-reserved",
+      "name": "目录项保留字段非零",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "entry-reserved",
+          "name": "目录项保留字段非零",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 29,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=75306"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "file-too-large",
+      "name": "文件比数据槽长一字节",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "file-too-large",
+          "name": "文件比数据槽长一字节",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 30,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=77654"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "invalid-name-byte",
+      "name": "名称包含斜杠",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "invalid-name-byte",
+          "name": "名称包含斜杠",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 31,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=80005"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "name-tail",
+      "name": "名称尾部未清零",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "name-tail",
+          "name": "名称尾部未清零",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 32,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=82347"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "entry-reserved1",
+      "name": "数据槽的偏移没有按页对齐",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "entry-reserved1",
+          "name": "数据槽的偏移没有按页对齐",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 33,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=84684"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "free-entry-nonzero",
+      "name": "空闲项里仍有文件信息",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "free-entry-nonzero",
+          "name": "空闲项里仍有文件信息",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 34,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=87042"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "alignment-padding",
+      "name": "目录后的填充字节非零",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "alignment-padding",
+          "name": "目录后的填充字节非零",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 35,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=89397"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "duplicate-name",
+      "name": "两个文件同名",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "duplicate-name",
+          "name": "两个文件同名",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 36,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=91751"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "truncated-image",
+      "name": "镜像末尾少一个字节",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "truncated-image",
+          "name": "镜像末尾少一个字节",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 37,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=94090"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    },
+    {
+      "case_id": "trailing-image",
+      "name": "镜像末尾多一个字节",
+      "lab": 9,
+      "group": "lab9-minifs/mount",
+      "category": "functional",
+      "requirement": "required",
+      "status": "PASS",
+      "detail": "",
+      "records": [
+        {
+          "schema_version": 1,
+          "lab": 9,
+          "group": "lab9-minifs/mount",
+          "case_id": "trailing-image",
+          "name": "镜像末尾多一个字节",
+          "category": "functional",
+          "requirement": "required",
+          "variant": "default",
+          "phase": "main",
+          "run_id": "launch-1798556860860242239",
+          "attempt": 38,
+          "status": "PASS",
+          "detail": "",
+          "evidence": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798556860860242239/uart.log:byte=96439"
+        }
+      ],
+      "selected_seen": 1,
+      "selected_required": 1,
+      "selected_phases": [],
+      "coverage_missing": [],
+      "coverage_passed": [
+        "default/main"
+      ],
+      "coverage_failed": [],
+      "points": "2/25",
+      "earned_points": "2/25",
+      "complete": true
+    }
+  ],
+  "completion": {
+    "base": {
+      "selected": 35,
+      "counts": {
+        "PASS": 35,
+        "FAIL": 0,
+        "UNIMPLEMENTED": 0,
+        "PREREQUISITE": 0,
+        "CRASH": 0,
+        "TIMEOUT": 0,
+        "INVALID": 0,
+        "NOT_RUN": 0
+      },
+      "complete": true,
+      "passed": true,
+      "status": "PASS"
+    },
+    "optional": {
+      "selected": 11,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "UNIMPLEMENTED": 0,
+        "PREREQUISITE": 0,
+        "CRASH": 0,
+        "TIMEOUT": 0,
+        "INVALID": 0,
+        "NOT_RUN": 11
+      },
+      "complete": false,
+      "passed": false,
+      "status": "NOT_RUN"
+    },
+    "basis": "base",
+    "passed": true
+  },
+  "scope_complete": false,
+  "process_complete": false
+}

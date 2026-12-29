@@ -1,0 +1,621 @@
+{"offset": 3602, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 8, "group": "message-queue", "case_id": "mq.fifo", "name": "三个发送者和一条内核消息", "variant": "C", "phase": "main"}
+{"offset": 3792, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "nonowner", "label": "非所有者删除队列的返回值", "expected": -1, "actual": -1}
+{"offset": 3950, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "send", "label": "成功发送单字节消息的任务数", "expected": 3, "actual": 3}
+{"offset": 4105, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "kernel.send", "label": "内核发送 64 字节的返回值", "expected": 0, "actual": 0}
+{"offset": 4262, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "receive", "label": "四次接收的返回值", "expected": 0, "actual": 0}
+{"offset": 4405, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "abc", "label": "A、B、C 记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 4589, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "kernel", "label": "来源为 0、载荷为 0 到 63 的记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 4802, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 4, "actual": 4}
+{"offset": 4951, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 4, "actual": 4}
+{"offset": 5099, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 4, "actual": 4}
+{"offset": 5247, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 4, "actual": 4}
+{"offset": 5401, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 5560, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 5662, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 8, "group": "message-queue", "case_id": "mq.fifo", "name": "三个发送者和一条内核消息", "variant": "Rust", "phase": "main"}
+{"offset": 5855, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "nonowner", "label": "非所有者删除队列的返回值", "expected": -1, "actual": -1}
+{"offset": 6013, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "send", "label": "成功发送单字节消息的任务数", "expected": 3, "actual": 3}
+{"offset": 6168, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "kernel.send", "label": "内核发送 64 字节的返回值", "expected": 0, "actual": 0}
+{"offset": 6325, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "receive", "label": "四次接收的返回值", "expected": 0, "actual": 0}
+{"offset": 6468, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "abc", "label": "A、B、C 记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 6652, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "kernel", "label": "来源为 0、载荷为 0 到 63 的记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 6865, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 4, "actual": 4}
+{"offset": 7014, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 4, "actual": 4}
+{"offset": 7162, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 4, "actual": 4}
+{"offset": 7310, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 4, "actual": 4}
+{"offset": 7464, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 7623, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 7725, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 8, "group": "message-queue", "case_id": "mq.capacity", "name": "用完队列槽，再让队尾绕回开头", "variant": "C", "phase": "main"}
+{"offset": 7925, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "slots", "label": "内核依次取得的合法槽号数（0 到 14）", "expected": 15, "actual": 15}
+{"offset": 8094, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "slot", "label": "第 16 个队列的槽号", "expected": 15, "actual": 15}
+{"offset": 8237, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "limit", "label": "创建第 17 个队列", "expected": -28, "actual": -28}
+{"offset": 8380, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "fill", "label": "第一次填入 16 条消息", "expected": 0, "actual": 0}
+{"offset": 8524, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "full", "label": "队列已满时再发送", "expected": -11, "actual": -11}
+{"offset": 8668, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "full.null", "label": "队列已满时传空指针", "expected": -14, "actual": -14}
+{"offset": 8820, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "full.kind", "label": "队列已满时伪造完成记录", "expected": -22, "actual": -22}
+{"offset": 8978, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "full.length", "label": "队列已满时发送 65 字节", "expected": -22, "actual": -22}
+{"offset": 9136, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "full.tail", "label": "队列已满时未用载荷中有非零字节", "expected": -22, "actual": -22}
+{"offset": 9306, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "take", "label": "取走最早的 5 条", "expected": 0, "actual": 0}
+{"offset": 9443, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "refill", "label": "在队尾补入 5 条", "expected": 0, "actual": 0}
+{"offset": 9582, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "full.again", "label": "补入 5 条后再发一条", "expected": -11, "actual": -11}
+{"offset": 9735, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "drain", "label": "按顺序取走最后 16 条", "expected": 0, "actual": 0}
+{"offset": 9880, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "records", "label": "按 0 到 20 读出的记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 10080, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "destroy", "label": "删除第 16 个队列", "expected": 0, "actual": 0}
+{"offset": 10221, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "reuse", "label": "再次取得槽 15 且代次加一", "expected": 1, "actual": 1}
+{"offset": 10372, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "close", "label": "删除复用后的队列", "expected": 0, "actual": 0}
+{"offset": 10513, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 1, "actual": 1}
+{"offset": 10662, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 1, "actual": 1}
+{"offset": 10810, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 1, "actual": 1}
+{"offset": 10958, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 1, "actual": 1}
+{"offset": 11112, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 15, "actual": 15}
+{"offset": 11273, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 22, "detail": ""}
+{"offset": 11375, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 8, "group": "message-queue", "case_id": "mq.capacity", "name": "用完队列槽，再让队尾绕回开头", "variant": "Rust", "phase": "main"}
+{"offset": 11578, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "slots", "label": "内核依次取得的合法槽号数（0 到 14）", "expected": 15, "actual": 15}
+{"offset": 11747, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "slot", "label": "第 16 个队列的槽号", "expected": 15, "actual": 15}
+{"offset": 11890, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "limit", "label": "创建第 17 个队列", "expected": -28, "actual": -28}
+{"offset": 12033, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "fill", "label": "第一次填入 16 条消息", "expected": 0, "actual": 0}
+{"offset": 12177, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "full", "label": "队列已满时再发送", "expected": -11, "actual": -11}
+{"offset": 12321, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "full.null", "label": "队列已满时传空指针", "expected": -14, "actual": -14}
+{"offset": 12473, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "full.kind", "label": "队列已满时伪造完成记录", "expected": -22, "actual": -22}
+{"offset": 12631, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "full.length", "label": "队列已满时发送 65 字节", "expected": -22, "actual": -22}
+{"offset": 12789, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "full.tail", "label": "队列已满时未用载荷中有非零字节", "expected": -22, "actual": -22}
+{"offset": 12959, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "take", "label": "取走最早的 5 条", "expected": 0, "actual": 0}
+{"offset": 13096, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "refill", "label": "在队尾补入 5 条", "expected": 0, "actual": 0}
+{"offset": 13235, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "full.again", "label": "补入 5 条后再发一条", "expected": -11, "actual": -11}
+{"offset": 13388, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "drain", "label": "按顺序取走最后 16 条", "expected": 0, "actual": 0}
+{"offset": 13533, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "records", "label": "按 0 到 20 读出的记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 13733, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "destroy", "label": "删除第 16 个队列", "expected": 0, "actual": 0}
+{"offset": 13874, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "reuse", "label": "再次取得槽 15 且代次加一", "expected": 1, "actual": 1}
+{"offset": 14025, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "close", "label": "删除复用后的队列", "expected": 0, "actual": 0}
+{"offset": 14166, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 1, "actual": 1}
+{"offset": 14315, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 1, "actual": 1}
+{"offset": 14463, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 1, "actual": 1}
+{"offset": 14611, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 1, "actual": 1}
+{"offset": 14765, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 15, "actual": 15}
+{"offset": 14926, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 22, "detail": ""}
+{"offset": 15028, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 8, "group": "message-queue", "case_id": "mq.competing-receivers", "name": "两个接收者竞争 A 和 B", "variant": "C", "phase": "main"}
+{"offset": 15226, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "waiting", "label": "发送前已走到接收处且尚未取到消息的任务数", "expected": 2, "actual": 2}
+{"offset": 15405, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "send", "label": "发送 A 和 B 的返回值", "expected": 0, "actual": 0}
+{"offset": 15548, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "receive.1", "label": "第一个任务接收的返回值", "expected": 0, "actual": 0}
+{"offset": 15702, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "receive.2", "label": "第二个任务接收的返回值", "expected": 0, "actual": 0}
+{"offset": 15856, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "record.1", "label": "第一个任务收到的 A 或 B 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 16062, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "record.2", "label": "第二个任务应收到另一条，首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 16268, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 3, "actual": 3}
+{"offset": 16417, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 3, "actual": 3}
+{"offset": 16565, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 3, "actual": 3}
+{"offset": 16713, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 3, "actual": 3}
+{"offset": 16867, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 17026, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 17128, "schema_version": 2, "event": "begin", "attempt": 6, "lab": 8, "group": "message-queue", "case_id": "mq.competing-receivers", "name": "两个接收者竞争 A 和 B", "variant": "Rust", "phase": "main"}
+{"offset": 17329, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "waiting", "label": "发送前已走到接收处且尚未取到消息的任务数", "expected": 2, "actual": 2}
+{"offset": 17508, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "send", "label": "发送 A 和 B 的返回值", "expected": 0, "actual": 0}
+{"offset": 17651, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "receive.1", "label": "第一个任务接收的返回值", "expected": 0, "actual": 0}
+{"offset": 17805, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "receive.2", "label": "第二个任务接收的返回值", "expected": 0, "actual": 0}
+{"offset": 17959, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "record.1", "label": "第一个任务收到的 A 或 B 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 18165, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "record.2", "label": "第二个任务应收到另一条，首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 18371, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 3, "actual": 3}
+{"offset": 18520, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 3, "actual": 3}
+{"offset": 18668, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 3, "actual": 3}
+{"offset": 18816, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 3, "actual": 3}
+{"offset": 18970, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 19129, "schema_version": 2, "event": "end", "attempt": 6, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 19231, "schema_version": 2, "event": "begin", "attempt": 7, "lab": 8, "group": "message-queue", "case_id": "mq.bad-pointer", "name": "接收区只有前 8 字节可写", "variant": "C", "phase": "main"}
+{"offset": 19425, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "send.null", "label": "发送时传空指针", "expected": -14, "actual": -14}
+{"offset": 19571, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "send.wrap", "label": "发送时地址计算溢出", "expected": -75, "actual": -75}
+{"offset": 19723, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "send.cross", "label": "发送时只有前 8 字节可读", "expected": -14, "actual": -14}
+{"offset": 19882, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "send", "label": "发送 A 和 B 的返回值", "expected": 0, "actual": 0}
+{"offset": 20025, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "markers", "label": "在队尾放入 C、D、E 的返回值", "expected": 0, "actual": 0}
+{"offset": 20182, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "recv.wrap", "label": "接收时地址计算溢出", "expected": -75, "actual": -75}
+{"offset": 20334, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "recv.null", "label": "接收时传空指针", "expected": -14, "actual": -14}
+{"offset": 20480, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "recv.cross", "label": "接收时只有前 8 字节可写", "expected": -14, "actual": -14}
+{"offset": 20639, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "prefix", "label": "失败后 8 个可写字节仍全为 0x55", "expected": 1, "actual": 1}
+{"offset": 20798, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "retry", "label": "改用完整缓冲区后的两次接收", "expected": 0, "actual": 0}
+{"offset": 20954, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "record.1", "label": "重试取到的 A 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 21145, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "record.2", "label": "重试取到的 B 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 21336, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 1, "actual": 1}
+{"offset": 21485, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 1, "actual": 1}
+{"offset": 21633, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 1, "actual": 1}
+{"offset": 21781, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 1, "actual": 1}
+{"offset": 21935, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 22094, "schema_version": 2, "event": "end", "attempt": 7, "status": "PASS", "checks": 17, "detail": ""}
+{"offset": 22196, "schema_version": 2, "event": "begin", "attempt": 8, "lab": 8, "group": "message-queue", "case_id": "mq.bad-pointer", "name": "接收区只有前 8 字节可写", "variant": "Rust", "phase": "main"}
+{"offset": 22393, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "send.null", "label": "发送时传空指针", "expected": -14, "actual": -14}
+{"offset": 22539, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "send.wrap", "label": "发送时地址计算溢出", "expected": -75, "actual": -75}
+{"offset": 22691, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "send.cross", "label": "发送时只有前 8 字节可读", "expected": -14, "actual": -14}
+{"offset": 22850, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "send", "label": "发送 A 和 B 的返回值", "expected": 0, "actual": 0}
+{"offset": 22993, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "markers", "label": "在队尾放入 C、D、E 的返回值", "expected": 0, "actual": 0}
+{"offset": 23150, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "recv.wrap", "label": "接收时地址计算溢出", "expected": -75, "actual": -75}
+{"offset": 23302, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "recv.null", "label": "接收时传空指针", "expected": -14, "actual": -14}
+{"offset": 23448, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "recv.cross", "label": "接收时只有前 8 字节可写", "expected": -14, "actual": -14}
+{"offset": 23607, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "prefix", "label": "失败后 8 个可写字节仍全为 0x55", "expected": 1, "actual": 1}
+{"offset": 23766, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "retry", "label": "改用完整缓冲区后的两次接收", "expected": 0, "actual": 0}
+{"offset": 23922, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "record.1", "label": "重试取到的 A 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 24113, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "record.2", "label": "重试取到的 B 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 24304, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 1, "actual": 1}
+{"offset": 24453, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 1, "actual": 1}
+{"offset": 24601, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 1, "actual": 1}
+{"offset": 24749, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 1, "actual": 1}
+{"offset": 24903, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 25062, "schema_version": 2, "event": "end", "attempt": 8, "status": "PASS", "checks": 17, "detail": ""}
+{"offset": 25164, "schema_version": 2, "event": "begin", "attempt": 9, "lab": 8, "group": "message-queue", "case_id": "mq.delete-waiters", "name": "删除空队列，立即复用同一个槽", "variant": "C", "phase": "main"}
+{"offset": 25370, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "waiting", "label": "删除前已走到接收处且尚未取到消息的任务数", "expected": 2, "actual": 2}
+{"offset": 25549, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "reuse", "label": "立即复用同一个槽并把代次加一", "expected": 1, "actual": 1}
+{"offset": 25708, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "new.1", "label": "向新队列发送 X", "expected": 0, "actual": 0}
+{"offset": 25845, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "new.2", "label": "向新队列发送 Y", "expected": 0, "actual": 0}
+{"offset": 25982, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "receive.1", "label": "第一个接收者从旧队列返回", "expected": -43, "actual": -43}
+{"offset": 26143, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "receive.2", "label": "第二个接收者从旧队列返回", "expected": -43, "actual": -43}
+{"offset": 26304, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "intact.1", "label": "第一个接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 26498, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "intact.2", "label": "第二个接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 26692, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "stale.send.1", "label": "第一个接收者用旧 ID 发送", "expected": -43, "actual": -43}
+{"offset": 26854, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "stale.send.2", "label": "第二个接收者用旧 ID 发送", "expected": -43, "actual": -43}
+{"offset": 27016, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "stale.recv.1", "label": "第一个接收者用旧 ID 和空指针接收", "expected": -43, "actual": -43}
+{"offset": 27190, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "stale.recv.2", "label": "第二个接收者用旧 ID 和空指针接收", "expected": -43, "actual": -43}
+{"offset": 27364, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "stale.destroy", "label": "用旧 ID 再次删除", "expected": -43, "actual": -43}
+{"offset": 27515, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 27664, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 27812, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 27960, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 28114, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 28273, "schema_version": 2, "event": "end", "attempt": 9, "status": "PASS", "checks": 18, "detail": ""}
+{"offset": 28375, "schema_version": 2, "event": "begin", "attempt": 10, "lab": 8, "group": "message-queue", "case_id": "mq.delete-waiters", "name": "删除空队列，立即复用同一个槽", "variant": "Rust", "phase": "main"}
+{"offset": 28585, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "waiting", "label": "删除前已走到接收处且尚未取到消息的任务数", "expected": 2, "actual": 2}
+{"offset": 28765, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "reuse", "label": "立即复用同一个槽并把代次加一", "expected": 1, "actual": 1}
+{"offset": 28925, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "new.1", "label": "向新队列发送 X", "expected": 0, "actual": 0}
+{"offset": 29063, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "new.2", "label": "向新队列发送 Y", "expected": 0, "actual": 0}
+{"offset": 29201, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "receive.1", "label": "第一个接收者从旧队列返回", "expected": -43, "actual": -43}
+{"offset": 29363, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "receive.2", "label": "第二个接收者从旧队列返回", "expected": -43, "actual": -43}
+{"offset": 29525, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "intact.1", "label": "第一个接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 29720, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "intact.2", "label": "第二个接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 29915, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "stale.send.1", "label": "第一个接收者用旧 ID 发送", "expected": -43, "actual": -43}
+{"offset": 30078, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "stale.send.2", "label": "第二个接收者用旧 ID 发送", "expected": -43, "actual": -43}
+{"offset": 30241, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "stale.recv.1", "label": "第一个接收者用旧 ID 和空指针接收", "expected": -43, "actual": -43}
+{"offset": 30416, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "stale.recv.2", "label": "第二个接收者用旧 ID 和空指针接收", "expected": -43, "actual": -43}
+{"offset": 30591, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "stale.destroy", "label": "用旧 ID 再次删除", "expected": -43, "actual": -43}
+{"offset": 30743, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 30893, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 31042, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 31191, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 31346, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 31506, "schema_version": 2, "event": "end", "attempt": 10, "status": "PASS", "checks": 18, "detail": ""}
+{"offset": 31609, "schema_version": 2, "event": "begin", "attempt": 11, "lab": 8, "group": "message-queue", "case_id": "mq.owner-exit", "name": "退出后暂时不回收任务", "variant": "C", "phase": "main"}
+{"offset": 31800, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "waiting", "label": "所有者退出前已有任务走到接收处", "expected": 1, "actual": 1}
+{"offset": 31965, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "receive", "label": "所有者退出后接收者的返回值", "expected": -43, "actual": -43}
+{"offset": 32128, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "intact", "label": "接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 32312, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "stale.send", "label": "向原队列发送", "expected": -43, "actual": -43}
+{"offset": 32457, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "stale.recv", "label": "用旧 ID 和空指针接收", "expected": -43, "actual": -43}
+{"offset": 32612, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "stale.destroy", "label": "回收任务前再次删除原队列", "expected": -43, "actual": -43}
+{"offset": 32778, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "exited.create", "label": "用已退出、尚未回收的任务号创建队列", "expected": -22, "actual": -22}
+{"offset": 32959, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "exited.out", "label": "创建失败后将队列号清零", "expected": 1, "actual": 1}
+{"offset": 33115, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "exited.send", "label": "以已退出的任务为来源发送", "expected": -22, "actual": -22}
+{"offset": 33279, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "exited.destroy", "label": "以已退出的任务为所有者删除有效队列", "expected": -22, "actual": -22}
+{"offset": 33461, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "joined.send", "label": "回收后仍用原任务号发送", "expected": -22, "actual": -22}
+{"offset": 33622, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "joined.destroy", "label": "回收任务后再次删除原队列", "expected": -43, "actual": -43}
+{"offset": 33789, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 33939, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 34088, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 34237, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 34392, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 34552, "schema_version": 2, "event": "end", "attempt": 11, "status": "PASS", "checks": 17, "detail": ""}
+{"offset": 34655, "schema_version": 2, "event": "begin", "attempt": 12, "lab": 8, "group": "message-queue", "case_id": "mq.owner-exit", "name": "退出后暂时不回收任务", "variant": "Rust", "phase": "main"}
+{"offset": 34849, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "waiting", "label": "所有者退出前已有任务走到接收处", "expected": 1, "actual": 1}
+{"offset": 35014, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "receive", "label": "所有者退出后接收者的返回值", "expected": -43, "actual": -43}
+{"offset": 35177, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "intact", "label": "接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 35361, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "stale.send", "label": "向原队列发送", "expected": -43, "actual": -43}
+{"offset": 35506, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "stale.recv", "label": "用旧 ID 和空指针接收", "expected": -43, "actual": -43}
+{"offset": 35661, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "stale.destroy", "label": "回收任务前再次删除原队列", "expected": -43, "actual": -43}
+{"offset": 35827, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "exited.create", "label": "用已退出、尚未回收的任务号创建队列", "expected": -22, "actual": -22}
+{"offset": 36008, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "exited.out", "label": "创建失败后将队列号清零", "expected": 1, "actual": 1}
+{"offset": 36164, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "exited.send", "label": "以已退出的任务为来源发送", "expected": -22, "actual": -22}
+{"offset": 36328, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "exited.destroy", "label": "以已退出的任务为所有者删除有效队列", "expected": -22, "actual": -22}
+{"offset": 36510, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "joined.send", "label": "回收后仍用原任务号发送", "expected": -22, "actual": -22}
+{"offset": 36671, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "joined.destroy", "label": "回收任务后再次删除原队列", "expected": -43, "actual": -43}
+{"offset": 36838, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 36988, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 37137, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 37286, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "tasks.status", "label": "退出状态为 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 37441, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 1, "actual": 1}
+{"offset": 37601, "schema_version": 2, "event": "end", "attempt": 12, "status": "PASS", "checks": 17, "detail": ""}
+{"offset": 37783, "schema_version": 2, "event": "begin", "attempt": 13, "lab": 9, "group": "mount", "case_id": "replace-root", "name": "换一张槽大小不同的镜像", "variant": "default", "phase": "main"}
+{"offset": 38014, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 28672, "actual": 28672}
+{"offset": 38218, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 38435, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 38662, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "replace.mount", "label": "直接换到新的合法镜像", "expected": 0, "actual": 0}
+{"offset": 38897, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "replace.contents", "label": "新镜像中 seed 的内容", "expected": "78797a", "actual": "78797a"}
+{"offset": 39067, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "replace.absent", "label": "换根后再找旧文件 workload.elf", "expected": -2, "actual": -2}
+{"offset": 39233, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "replace.outputs", "label": "查找失败后地址和长度都清零", "expected": 1, "actual": 1}
+{"offset": 39400, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "replace.unchanged", "label": "挂载和查找没有改动新镜像", "expected": 1, "actual": 1}
+{"offset": 39566, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 39724, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "unmounted.absent", "label": "卸载后再找 seed 的返回值", "expected": -2, "actual": -2}
+{"offset": 39888, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "unmounted.outputs", "label": "卸载后查找失败时指针和长度都清零", "expected": 1, "actual": 1}
+{"offset": 40066, "schema_version": 2, "event": "end", "attempt": 13, "status": "PASS", "checks": 11, "detail": ""}
+{"offset": 40169, "schema_version": 2, "event": "begin", "attempt": 14, "lab": 9, "group": "mount", "case_id": "bad-magic", "name": "魔数错误", "variant": "default", "phase": "main"}
+{"offset": 40376, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 40582, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 40799, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 41076, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 41232, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 41514, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 41700, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 41841, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 42065, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 42236, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 42394, "schema_version": 2, "event": "end", "attempt": 14, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 42497, "schema_version": 2, "event": "begin", "attempt": 15, "lab": 9, "group": "mount", "case_id": "bad-version", "name": "版本错误", "variant": "default", "phase": "main"}
+{"offset": 42706, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 42912, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 43129, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 43406, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 43562, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 43844, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 44030, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 44171, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 44395, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 44566, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 44724, "schema_version": 2, "event": "end", "attempt": 15, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 44827, "schema_version": 2, "event": "begin", "attempt": 16, "lab": 9, "group": "mount", "case_id": "bad-header-size", "name": "头长度错误", "variant": "default", "phase": "main"}
+{"offset": 45043, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 45249, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 45466, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 45743, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 45899, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 46181, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 46367, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 46508, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 46732, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 46903, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 47061, "schema_version": 2, "event": "end", "attempt": 16, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 47164, "schema_version": 2, "event": "begin", "attempt": 17, "lab": 9, "group": "mount", "case_id": "bad-entry-size", "name": "目录项长度错误", "variant": "default", "phase": "main"}
+{"offset": 47385, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 47591, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 47808, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 48085, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 48241, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 48523, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 48709, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 48850, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 49074, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 49245, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 49403, "schema_version": 2, "event": "end", "attempt": 17, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 49506, "schema_version": 2, "event": "begin", "attempt": 18, "lab": 9, "group": "mount", "case_id": "bad-name-width", "name": "名称字段宽度错误", "variant": "default", "phase": "main"}
+{"offset": 49730, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 49936, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 50153, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 50430, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 50586, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 50868, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 51054, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 51195, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 51419, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 51590, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 51748, "schema_version": 2, "event": "end", "attempt": 18, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 51851, "schema_version": 2, "event": "begin", "attempt": 19, "lab": 9, "group": "mount", "case_id": "bad-entry-count", "name": "目录项数为零", "variant": "default", "phase": "main"}
+{"offset": 52070, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 52276, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 52493, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 52770, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 52926, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 53208, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 53394, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 53535, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 53759, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 53930, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 54088, "schema_version": 2, "event": "end", "attempt": 19, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 54191, "schema_version": 2, "event": "begin", "attempt": 20, "lab": 9, "group": "mount", "case_id": "bad-slot-size", "name": "普通槽容量没有按页对齐", "variant": "default", "phase": "main"}
+{"offset": 54423, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 54629, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 54846, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 55123, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 55279, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 55561, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 55747, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 55888, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 56112, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 56283, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 56441, "schema_version": 2, "event": "end", "attempt": 20, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 56544, "schema_version": 2, "event": "begin", "attempt": 21, "lab": 9, "group": "mount", "case_id": "bad-table-offset", "name": "目录表起点错误", "variant": "default", "phase": "main"}
+{"offset": 56767, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 56973, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 57190, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 57467, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 57623, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 57905, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 58091, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 58232, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 58456, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 58627, "schema_version": 2, "event": "check", "attempt": 21, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 58785, "schema_version": 2, "event": "end", "attempt": 21, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 58888, "schema_version": 2, "event": "begin", "attempt": 22, "lab": 9, "group": "mount", "case_id": "bad-data-offset", "name": "数据起点不一致", "variant": "default", "phase": "main"}
+{"offset": 59110, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 59316, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 59533, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 59810, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 59966, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 60248, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 60434, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 60575, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 60799, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 60970, "schema_version": 2, "event": "check", "attempt": 22, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 61128, "schema_version": 2, "event": "end", "attempt": 22, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 61231, "schema_version": 2, "event": "begin", "attempt": 23, "lab": 9, "group": "mount", "case_id": "bad-image-size", "name": "镜像声明长度错误", "variant": "default", "phase": "main"}
+{"offset": 61455, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 61661, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 61878, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 62155, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 62311, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 62593, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 62779, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 62920, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 63144, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 63315, "schema_version": 2, "event": "check", "attempt": 23, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 63473, "schema_version": 2, "event": "end", "attempt": 23, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 63576, "schema_version": 2, "event": "begin", "attempt": 24, "lab": 9, "group": "mount", "case_id": "bad-flags", "name": "镜像头出现未知标志", "variant": "default", "phase": "main"}
+{"offset": 63798, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 64004, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 64221, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 64498, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 64654, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 64936, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 65122, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 65263, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 65487, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 65658, "schema_version": 2, "event": "check", "attempt": 24, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 65816, "schema_version": 2, "event": "end", "attempt": 24, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 65919, "schema_version": 2, "event": "begin", "attempt": 25, "lab": 9, "group": "mount", "case_id": "header-reserved", "name": "镜像头偏移 52 处非零", "variant": "default", "phase": "main"}
+{"offset": 66148, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 66354, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 66571, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 66848, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 67004, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 67286, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 67472, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 67613, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 67837, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 68008, "schema_version": 2, "event": "check", "attempt": 25, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 68166, "schema_version": 2, "event": "end", "attempt": 25, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 68269, "schema_version": 2, "event": "begin", "attempt": 26, "lab": 9, "group": "mount", "case_id": "header-reserved1", "name": "镜像头偏移 56 处非零", "variant": "default", "phase": "main"}
+{"offset": 68499, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 68705, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 68922, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 69199, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 69355, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 69637, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 69823, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 69964, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 70188, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 70359, "schema_version": 2, "event": "check", "attempt": 26, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 70517, "schema_version": 2, "event": "end", "attempt": 26, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 70620, "schema_version": 2, "event": "begin", "attempt": 27, "lab": 9, "group": "mount", "case_id": "entry-state", "name": "目录项的状态为 2", "variant": "default", "phase": "main"}
+{"offset": 70840, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 71046, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 71263, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 71540, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 71696, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 71978, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 72164, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 72305, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 72529, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 72700, "schema_version": 2, "event": "check", "attempt": 27, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 72858, "schema_version": 2, "event": "end", "attempt": 27, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 72961, "schema_version": 2, "event": "begin", "attempt": 28, "lab": 9, "group": "mount", "case_id": "entry-name-length", "name": "已用项名称为空", "variant": "default", "phase": "main"}
+{"offset": 73185, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 73391, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 73608, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 73885, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 74041, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 74323, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 74509, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 74650, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 74874, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 75045, "schema_version": 2, "event": "check", "attempt": 28, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 75203, "schema_version": 2, "event": "end", "attempt": 28, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 75306, "schema_version": 2, "event": "begin", "attempt": 29, "lab": 9, "group": "mount", "case_id": "entry-reserved", "name": "目录项保留字段非零", "variant": "default", "phase": "main"}
+{"offset": 75533, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 75739, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 75956, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 76233, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 76389, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 76671, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 76857, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 76998, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 77222, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 77393, "schema_version": 2, "event": "check", "attempt": 29, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 77551, "schema_version": 2, "event": "end", "attempt": 29, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 77654, "schema_version": 2, "event": "begin", "attempt": 30, "lab": 9, "group": "mount", "case_id": "file-too-large", "name": "文件比数据槽长一字节", "variant": "default", "phase": "main"}
+{"offset": 77884, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 78090, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 78307, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 78584, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 78740, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 79022, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 79208, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 79349, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 79573, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 79744, "schema_version": 2, "event": "check", "attempt": 30, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 79902, "schema_version": 2, "event": "end", "attempt": 30, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 80005, "schema_version": 2, "event": "begin", "attempt": 31, "lab": 9, "group": "mount", "case_id": "invalid-name-byte", "name": "名称包含斜杠", "variant": "default", "phase": "main"}
+{"offset": 80226, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 80432, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 80649, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 80926, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 81082, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 81364, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 81550, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 81691, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 81915, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 82086, "schema_version": 2, "event": "check", "attempt": 31, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 82244, "schema_version": 2, "event": "end", "attempt": 31, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 82347, "schema_version": 2, "event": "begin", "attempt": 32, "lab": 9, "group": "mount", "case_id": "name-tail", "name": "名称尾部未清零", "variant": "default", "phase": "main"}
+{"offset": 82563, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 82769, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 82986, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 83263, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 83419, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 83701, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 83887, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 84028, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 84252, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 84423, "schema_version": 2, "event": "check", "attempt": 32, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 84581, "schema_version": 2, "event": "end", "attempt": 32, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 84684, "schema_version": 2, "event": "begin", "attempt": 33, "lab": 9, "group": "mount", "case_id": "entry-reserved1", "name": "数据槽的偏移没有按页对齐", "variant": "default", "phase": "main"}
+{"offset": 84921, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 85127, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 85344, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 85621, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 85777, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 86059, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 86245, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 86386, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 86610, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 86781, "schema_version": 2, "event": "check", "attempt": 33, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 86939, "schema_version": 2, "event": "end", "attempt": 33, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 87042, "schema_version": 2, "event": "begin", "attempt": 34, "lab": 9, "group": "mount", "case_id": "free-entry-nonzero", "name": "空闲项里仍有文件信息", "variant": "default", "phase": "main"}
+{"offset": 87276, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 87482, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 87699, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 87976, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 88132, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 88414, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 88600, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 88741, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 88965, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 89136, "schema_version": 2, "event": "check", "attempt": 34, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 89294, "schema_version": 2, "event": "end", "attempt": 34, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 89397, "schema_version": 2, "event": "begin", "attempt": 35, "lab": 9, "group": "mount", "case_id": "alignment-padding", "name": "目录后的填充字节非零", "variant": "default", "phase": "main"}
+{"offset": 89630, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 89836, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 90053, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 90330, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 90486, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 90768, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 90954, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 91095, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 91319, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 91490, "schema_version": 2, "event": "check", "attempt": 35, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 91648, "schema_version": 2, "event": "end", "attempt": 35, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 91751, "schema_version": 2, "event": "begin", "attempt": 36, "lab": 9, "group": "mount", "case_id": "duplicate-name", "name": "两个文件同名", "variant": "default", "phase": "main"}
+{"offset": 91969, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 92175, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 92392, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 92669, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 92825, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 93107, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 93293, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 93434, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 93658, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 93829, "schema_version": 2, "event": "check", "attempt": 36, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 93987, "schema_version": 2, "event": "end", "attempt": 36, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 94090, "schema_version": 2, "event": "begin", "attempt": 37, "lab": 9, "group": "mount", "case_id": "truncated-image", "name": "镜像末尾少一个字节", "variant": "default", "phase": "main"}
+{"offset": 94318, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823295, "actual": 823295}
+{"offset": 94524, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 94741, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 95018, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 95174, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 95456, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 95642, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 95783, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 96007, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 96178, "schema_version": 2, "event": "check", "attempt": 37, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 96336, "schema_version": 2, "event": "end", "attempt": 37, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 96439, "schema_version": 2, "event": "begin", "attempt": 38, "lab": 9, "group": "mount", "case_id": "trailing-image", "name": "镜像末尾多一个字节", "variant": "default", "phase": "main"}
+{"offset": 96666, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823297, "actual": 823297}
+{"offset": 96872, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "seed.mount", "label": "挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 97089, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "seed.contents", "label": "原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 97366, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "bad_mount.rejected", "label": "挂载损坏的镜像", "expected": -22, "actual": -22}
+{"offset": 97522, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "input.first_changed", "label": "拒绝后输入首个变化偏移", "expected": 18446744073709551615, "actual": 18446744073709551615}
+{"offset": 97804, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "old_root.contents", "label": "挂载失败后原镜像中 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 97990, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "retry.unmount", "label": "卸载原镜像", "expected": 0, "actual": 0}
+{"offset": 98131, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "retry.mount", "label": "重新挂载原镜像", "expected": 0, "actual": 0}
+{"offset": 98355, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "retry.contents", "label": "重新挂载后 seed 的内容", "expected": "616263", "actual": "616263"}
+{"offset": 98526, "schema_version": 2, "event": "check", "attempt": 38, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 98684, "schema_version": 2, "event": "end", "attempt": 38, "status": "PASS", "checks": 10, "detail": ""}
+{"offset": 98787, "schema_version": 2, "event": "begin", "attempt": 39, "lab": 9, "group": "minifs", "case_id": "create-delete", "name": "删除后再创建同名文件", "variant": "default", "phase": "main"}
+{"offset": 99017, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 99175, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 99332, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 101122, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 3, "actual": 3}
+{"offset": 101275, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 3, "actual": 3}
+{"offset": 101427, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 3, "actual": 3}
+{"offset": 101582, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 3, "actual": 3}
+{"offset": 101748, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "metadata.transitions", "label": "目录项符合预期的次数（选最靠前的普通空槽）", "expected": 3, "actual": 3}
+{"offset": 101944, "schema_version": 2, "event": "check", "attempt": 39, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 102102, "schema_version": 2, "event": "end", "attempt": 39, "status": "PASS", "checks": 9, "detail": ""}
+{"offset": 102204, "schema_version": 2, "event": "begin", "attempt": 40, "lab": 9, "group": "minifs", "case_id": "capacity", "name": "还有一个大槽空着", "variant": "default", "phase": "main"}
+{"offset": 102423, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 102581, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 102738, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 107496, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 9, "actual": 9}
+{"offset": 107649, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 9, "actual": 9}
+{"offset": 107801, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 9, "actual": 9}
+{"offset": 107956, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 9, "actual": 9}
+{"offset": 108122, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "metadata.transitions", "label": "目录项符合预期的次数（选最靠前的普通空槽）", "expected": 9, "actual": 9}
+{"offset": 108318, "schema_version": 2, "event": "check", "attempt": 40, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 108476, "schema_version": 2, "event": "end", "attempt": 40, "status": "PASS", "checks": 9, "detail": ""}
+{"offset": 108578, "schema_version": 2, "event": "begin", "attempt": 41, "lab": 9, "group": "minifs", "case_id": "overwrite", "name": "从三个字节覆盖到空文件", "variant": "default", "phase": "main"}
+{"offset": 108807, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 108965, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 109122, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 109879, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 1, "actual": 1}
+{"offset": 110032, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 1, "actual": 1}
+{"offset": 110184, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 1, "actual": 1}
+{"offset": 110339, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 1, "actual": 1}
+{"offset": 110505, "schema_version": 2, "event": "check", "attempt": 41, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 110663, "schema_version": 2, "event": "end", "attempt": 41, "status": "PASS", "checks": 8, "detail": ""}
+{"offset": 110765, "schema_version": 2, "event": "begin", "attempt": 42, "lab": 9, "group": "minifs", "case_id": "short-read", "name": "读缓冲区少一个字节", "variant": "default", "phase": "main"}
+{"offset": 110989, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 111147, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 111304, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 111939, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 1, "actual": 1}
+{"offset": 112092, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 1, "actual": 1}
+{"offset": 112244, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 1, "actual": 1}
+{"offset": 112399, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 1, "actual": 1}
+{"offset": 112565, "schema_version": 2, "event": "check", "attempt": 42, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 112723, "schema_version": 2, "event": "end", "attempt": 42, "status": "PASS", "checks": 8, "detail": ""}
+{"offset": 112825, "schema_version": 2, "event": "begin", "attempt": 43, "lab": 9, "group": "minifs", "case_id": "bad-read-pointer", "name": "读文件时跨过栈顶", "variant": "default", "phase": "main"}
+{"offset": 113052, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 113210, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 113367, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 114058, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 1, "actual": 1}
+{"offset": 114211, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 1, "actual": 1}
+{"offset": 114363, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 1, "actual": 1}
+{"offset": 114518, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 1, "actual": 1}
+{"offset": 114684, "schema_version": 2, "event": "check", "attempt": 43, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 114842, "schema_version": 2, "event": "end", "attempt": 43, "status": "PASS", "checks": 8, "detail": ""}
+{"offset": 114944, "schema_version": 2, "event": "begin", "attempt": 44, "lab": 9, "group": "minifs", "case_id": "bad-write-pointer", "name": "覆盖文件时跨过栈顶", "variant": "default", "phase": "main"}
+{"offset": 115175, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 115333, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 115490, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 116225, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 1, "actual": 1}
+{"offset": 116378, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 1, "actual": 1}
+{"offset": 116530, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 1, "actual": 1}
+{"offset": 116685, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 1, "actual": 1}
+{"offset": 116851, "schema_version": 2, "event": "check", "attempt": 44, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 117009, "schema_version": 2, "event": "end", "attempt": 44, "status": "PASS", "checks": 8, "detail": ""}
+{"offset": 117111, "schema_version": 2, "event": "begin", "attempt": 45, "lab": 9, "group": "minifs", "case_id": "oversized-write", "name": "文件太长，源地址也无效", "variant": "default", "phase": "main"}
+{"offset": 117346, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 117504, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 117661, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 118311, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 1, "actual": 1}
+{"offset": 118464, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 1, "actual": 1}
+{"offset": 118616, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 1, "actual": 1}
+{"offset": 118771, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 1, "actual": 1}
+{"offset": 118937, "schema_version": 2, "event": "check", "attempt": 45, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 119095, "schema_version": 2, "event": "end", "attempt": 45, "status": "PASS", "checks": 8, "detail": ""}
+{"offset": 119197, "schema_version": 2, "event": "begin", "attempt": 46, "lab": 9, "group": "minifs", "case_id": "bad-names", "name": "文件名的长度和内容", "variant": "default", "phase": "main"}
+{"offset": 119420, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 119578, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 119735, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 120714, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 1, "actual": 1}
+{"offset": 120867, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 1, "actual": 1}
+{"offset": 121019, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 1, "actual": 1}
+{"offset": 121174, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 1, "actual": 1}
+{"offset": 121340, "schema_version": 2, "event": "check", "attempt": 46, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 121498, "schema_version": 2, "event": "end", "attempt": 46, "status": "PASS", "checks": 8, "detail": ""}
+{"offset": 121600, "schema_version": 2, "event": "begin", "attempt": 47, "lab": 9, "group": "minifs-interop", "case_id": "Rust-wrapper-roundtrip", "name": "用 Rust 创建文件并读回 RUST", "variant": "default", "phase": "main"}
+{"offset": 121852, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "input.bytes", "label": "镜像长度（字节）", "expected": 823296, "actual": 823296}
+{"offset": 122010, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "image.mount", "label": "挂载含有用户程序的镜像", "expected": 0, "actual": 0}
+{"offset": 122167, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "image.lookup", "label": "按名称查找用户程序", "expected": 0, "actual": 0}
+{"offset": 122740, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "tasks.created", "label": "成功创建任务的次数", "expected": 1, "actual": 1}
+{"offset": 122893, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "tasks.joined", "label": "成功回收任务的次数", "expected": 1, "actual": 1}
+{"offset": 123045, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "tasks.exit_matches", "label": "退出值为 0 的次数", "expected": 1, "actual": 1}
+{"offset": 123200, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "tasks.normal_exits", "label": "正常退出的次数（reason=1）", "expected": 1, "actual": 1}
+{"offset": 123366, "schema_version": 2, "event": "check", "attempt": 47, "check_id": "cleanup.unmount", "label": "最后一次卸载的返回值", "expected": 0, "actual": 0}
+{"offset": 123524, "schema_version": 2, "event": "end", "attempt": 47, "status": "PASS", "checks": 8, "detail": ""}

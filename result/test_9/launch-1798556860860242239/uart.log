@@ -1,0 +1,1280 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : ---
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x000000008fe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imac
+Boot HART ISA Extensions    : sdtrig
+Boot HART PMP Count         : 0
+Boot HART PMP Granularity   : 0 bits
+Boot HART PMP Address Bits  : 0
+Boot HART MHPM Info         : 0 (0x00000000)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000000222
+Boot HART MEDELEG           : 0x000000000004b109
+[框架启动 01] 到达物理入口，准备临时栈。
+[框架启动 02] 临时栈已按 16 字节对齐，开始清空页表区。
+[框架启动 03] 页表区已清零，开始建立映射。
+[框架启动 04] 映射已建好，准备启用 Sv39。
+[框架启动 05] Sv39 已启用，下一步跳到高半区。
+[框架启动 06] 已在高半区执行，准备换用正式内核栈。
+[框架启动 07] 正式栈、gp 和 tp 已就绪，开始设置早期异常入口。
+[框架启动 08] 早期异常入口已就绪，S 态中断已关闭，开始清空 BSS。
+[框架启动 09] BSS 已清零，设备树地址已保存，开始初始化内核堆。
+[框架启动 10] 内核堆已就绪，准备调用 oslab_main。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":1,"lab":8,"group":"message-queue","case_id":"mq.fifo","name":"三个发送者和一条内核消息","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"nonowner","label":"非所有者删除队列的返回值","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"send","label":"成功发送单字节消息的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"kernel.send","label":"内核发送 64 字节的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"receive","label":"四次接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"abc","label":"A、B、C 记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"kernel","label":"来源为 0、载荷为 0 到 63 的记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"tasks.created","label":"创建成功的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"tasks.joined","label":"成功回收的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"tasks.normal","label":"正常退出的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":1,"status":"PASS","checks":11,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":2,"lab":8,"group":"message-queue","case_id":"mq.fifo","name":"三个发送者和一条内核消息","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"nonowner","label":"非所有者删除队列的返回值","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"send","label":"成功发送单字节消息的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"kernel.send","label":"内核发送 64 字节的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"receive","label":"四次接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"abc","label":"A、B、C 记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"kernel","label":"来源为 0、载荷为 0 到 63 的记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"tasks.created","label":"创建成功的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"tasks.joined","label":"成功回收的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"tasks.normal","label":"正常退出的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":4,"actual":4}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":2,"status":"PASS","checks":11,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":3,"lab":8,"group":"message-queue","case_id":"mq.capacity","name":"用完队列槽，再让队尾绕回开头","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"slots","label":"内核依次取得的合法槽号数（0 到 14）","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"slot","label":"第 16 个队列的槽号","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"limit","label":"创建第 17 个队列","expected":-28,"actual":-28}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"fill","label":"第一次填入 16 条消息","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"full","label":"队列已满时再发送","expected":-11,"actual":-11}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"full.null","label":"队列已满时传空指针","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"full.kind","label":"队列已满时伪造完成记录","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"full.length","label":"队列已满时发送 65 字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"full.tail","label":"队列已满时未用载荷中有非零字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"take","label":"取走最早的 5 条","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"refill","label":"在队尾补入 5 条","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"full.again","label":"补入 5 条后再发一条","expected":-11,"actual":-11}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"drain","label":"按顺序取走最后 16 条","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"records","label":"按 0 到 20 读出的记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"destroy","label":"删除第 16 个队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"reuse","label":"再次取得槽 15 且代次加一","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"close","label":"删除复用后的队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"tasks.created","label":"创建成功的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"tasks.joined","label":"成功回收的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"tasks.normal","label":"正常退出的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":3,"status":"PASS","checks":22,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":4,"lab":8,"group":"message-queue","case_id":"mq.capacity","name":"用完队列槽，再让队尾绕回开头","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"slots","label":"内核依次取得的合法槽号数（0 到 14）","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"slot","label":"第 16 个队列的槽号","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"limit","label":"创建第 17 个队列","expected":-28,"actual":-28}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"fill","label":"第一次填入 16 条消息","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"full","label":"队列已满时再发送","expected":-11,"actual":-11}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"full.null","label":"队列已满时传空指针","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"full.kind","label":"队列已满时伪造完成记录","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"full.length","label":"队列已满时发送 65 字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"full.tail","label":"队列已满时未用载荷中有非零字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"take","label":"取走最早的 5 条","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"refill","label":"在队尾补入 5 条","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"full.again","label":"补入 5 条后再发一条","expected":-11,"actual":-11}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"drain","label":"按顺序取走最后 16 条","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"records","label":"按 0 到 20 读出的记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"destroy","label":"删除第 16 个队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"reuse","label":"再次取得槽 15 且代次加一","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"close","label":"删除复用后的队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"tasks.created","label":"创建成功的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"tasks.joined","label":"成功回收的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"tasks.normal","label":"正常退出的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":15,"actual":15}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":4,"status":"PASS","checks":22,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":5,"lab":8,"group":"message-queue","case_id":"mq.competing-receivers","name":"两个接收者竞争 A 和 B","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"waiting","label":"发送前已走到接收处且尚未取到消息的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"send","label":"发送 A 和 B 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"receive.1","label":"第一个任务接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"receive.2","label":"第二个任务接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"record.1","label":"第一个任务收到的 A 或 B 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"record.2","label":"第二个任务应收到另一条，首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"tasks.created","label":"创建成功的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"tasks.joined","label":"成功回收的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"tasks.normal","label":"正常退出的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":5,"status":"PASS","checks":11,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":6,"lab":8,"group":"message-queue","case_id":"mq.competing-receivers","name":"两个接收者竞争 A 和 B","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"waiting","label":"发送前已走到接收处且尚未取到消息的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"send","label":"发送 A 和 B 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"receive.1","label":"第一个任务接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"receive.2","label":"第二个任务接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"record.1","label":"第一个任务收到的 A 或 B 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"record.2","label":"第二个任务应收到另一条，首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"tasks.created","label":"创建成功的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"tasks.joined","label":"成功回收的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"tasks.normal","label":"正常退出的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":6,"status":"PASS","checks":11,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":7,"lab":8,"group":"message-queue","case_id":"mq.bad-pointer","name":"接收区只有前 8 字节可写","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"send.null","label":"发送时传空指针","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"send.wrap","label":"发送时地址计算溢出","expected":-75,"actual":-75}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"send.cross","label":"发送时只有前 8 字节可读","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"send","label":"发送 A 和 B 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"markers","label":"在队尾放入 C、D、E 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"recv.wrap","label":"接收时地址计算溢出","expected":-75,"actual":-75}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"recv.null","label":"接收时传空指针","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"recv.cross","label":"接收时只有前 8 字节可写","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"prefix","label":"失败后 8 个可写字节仍全为 0x55","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"retry","label":"改用完整缓冲区后的两次接收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"record.1","label":"重试取到的 A 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"record.2","label":"重试取到的 B 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"tasks.created","label":"创建成功的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"tasks.joined","label":"成功回收的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"tasks.normal","label":"正常退出的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":7,"status":"PASS","checks":17,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":8,"lab":8,"group":"message-queue","case_id":"mq.bad-pointer","name":"接收区只有前 8 字节可写","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"send.null","label":"发送时传空指针","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"send.wrap","label":"发送时地址计算溢出","expected":-75,"actual":-75}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"send.cross","label":"发送时只有前 8 字节可读","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"send","label":"发送 A 和 B 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"markers","label":"在队尾放入 C、D、E 的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"recv.wrap","label":"接收时地址计算溢出","expected":-75,"actual":-75}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"recv.null","label":"接收时传空指针","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"recv.cross","label":"接收时只有前 8 字节可写","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"prefix","label":"失败后 8 个可写字节仍全为 0x55","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"retry","label":"改用完整缓冲区后的两次接收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"record.1","label":"重试取到的 A 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"record.2","label":"重试取到的 B 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"tasks.created","label":"创建成功的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"tasks.joined","label":"成功回收的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"tasks.normal","label":"正常退出的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":8,"status":"PASS","checks":17,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":9,"lab":8,"group":"message-queue","case_id":"mq.delete-waiters","name":"删除空队列，立即复用同一个槽","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"waiting","label":"删除前已走到接收处且尚未取到消息的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"reuse","label":"立即复用同一个槽并把代次加一","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"new.1","label":"向新队列发送 X","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"new.2","label":"向新队列发送 Y","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"receive.1","label":"第一个接收者从旧队列返回","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"receive.2","label":"第二个接收者从旧队列返回","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"intact.1","label":"第一个接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"intact.2","label":"第二个接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"stale.send.1","label":"第一个接收者用旧 ID 发送","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"stale.send.2","label":"第二个接收者用旧 ID 发送","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"stale.recv.1","label":"第一个接收者用旧 ID 和空指针接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"stale.recv.2","label":"第二个接收者用旧 ID 和空指针接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"stale.destroy","label":"用旧 ID 再次删除","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":9,"status":"PASS","checks":18,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":10,"lab":8,"group":"message-queue","case_id":"mq.delete-waiters","name":"删除空队列，立即复用同一个槽","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"waiting","label":"删除前已走到接收处且尚未取到消息的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"reuse","label":"立即复用同一个槽并把代次加一","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"new.1","label":"向新队列发送 X","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"new.2","label":"向新队列发送 Y","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"receive.1","label":"第一个接收者从旧队列返回","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"receive.2","label":"第二个接收者从旧队列返回","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"intact.1","label":"第一个接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"intact.2","label":"第二个接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"stale.send.1","label":"第一个接收者用旧 ID 发送","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"stale.send.2","label":"第二个接收者用旧 ID 发送","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"stale.recv.1","label":"第一个接收者用旧 ID 和空指针接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"stale.recv.2","label":"第二个接收者用旧 ID 和空指针接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"stale.destroy","label":"用旧 ID 再次删除","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":10,"status":"PASS","checks":18,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":11,"lab":8,"group":"message-queue","case_id":"mq.owner-exit","name":"退出后暂时不回收任务","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"waiting","label":"所有者退出前已有任务走到接收处","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"receive","label":"所有者退出后接收者的返回值","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"intact","label":"接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"stale.send","label":"向原队列发送","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"stale.recv","label":"用旧 ID 和空指针接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"stale.destroy","label":"回收任务前再次删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"exited.create","label":"用已退出、尚未回收的任务号创建队列","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"exited.out","label":"创建失败后将队列号清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"exited.send","label":"以已退出的任务为来源发送","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"exited.destroy","label":"以已退出的任务为所有者删除有效队列","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"joined.send","label":"回收后仍用原任务号发送","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"joined.destroy","label":"回收任务后再次删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":11,"status":"PASS","checks":17,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":12,"lab":8,"group":"message-queue","case_id":"mq.owner-exit","name":"退出后暂时不回收任务","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"waiting","label":"所有者退出前已有任务走到接收处","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"receive","label":"所有者退出后接收者的返回值","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"intact","label":"接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"stale.send","label":"向原队列发送","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"stale.recv","label":"用旧 ID 和空指针接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"stale.destroy","label":"回收任务前再次删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"exited.create","label":"用已退出、尚未回收的任务号创建队列","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"exited.out","label":"创建失败后将队列号清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"exited.send","label":"以已退出的任务为来源发送","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"exited.destroy","label":"以已退出的任务为所有者删除有效队列","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"joined.send","label":"回收后仍用原任务号发送","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"joined.destroy","label":"回收任务后再次删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"tasks.status","label":"退出状态为 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":12,"status":"PASS","checks":17,"detail":""}
+[实验九] 先挂载和换根，再让 C 和 Rust 用户程序读写文件。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":13,"lab":9,"group":"mount","case_id":"replace-root","name":"换一张槽大小不同的镜像","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"input.bytes","label":"镜像长度（字节）","expected":28672,"actual":28672}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 直接换到第二张镜像，再次读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"replace.mount","label":"直接换到新的合法镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"replace.contents","label":"新镜像中 seed 的内容","expected":"78797a","actual":"78797a"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"replace.absent","label":"换根后再找旧文件 workload.elf","expected":-2,"actual":-2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"replace.outputs","label":"查找失败后地址和长度都清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"replace.unchanged","label":"挂载和查找没有改动新镜像","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"unmounted.absent","label":"卸载后再找 seed 的返回值","expected":-2,"actual":-2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"unmounted.outputs","label":"卸载后查找失败时指针和长度都清零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":13,"status":"PASS","checks":11,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":14,"lab":9,"group":"mount","case_id":"bad-magic","name":"魔数错误","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":14,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":15,"lab":9,"group":"mount","case_id":"bad-version","name":"版本错误","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":15,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":16,"lab":9,"group":"mount","case_id":"bad-header-size","name":"头长度错误","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":16,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":17,"lab":9,"group":"mount","case_id":"bad-entry-size","name":"目录项长度错误","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":17,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":18,"lab":9,"group":"mount","case_id":"bad-name-width","name":"名称字段宽度错误","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":18,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":19,"lab":9,"group":"mount","case_id":"bad-entry-count","name":"目录项数为零","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":19,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":20,"lab":9,"group":"mount","case_id":"bad-slot-size","name":"普通槽容量没有按页对齐","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":20,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":21,"lab":9,"group":"mount","case_id":"bad-table-offset","name":"目录表起点错误","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":21,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":21,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":22,"lab":9,"group":"mount","case_id":"bad-data-offset","name":"数据起点不一致","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":22,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":22,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":23,"lab":9,"group":"mount","case_id":"bad-image-size","name":"镜像声明长度错误","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":23,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":23,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":24,"lab":9,"group":"mount","case_id":"bad-flags","name":"镜像头出现未知标志","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":24,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":24,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":25,"lab":9,"group":"mount","case_id":"header-reserved","name":"镜像头偏移 52 处非零","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":25,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":25,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":26,"lab":9,"group":"mount","case_id":"header-reserved1","name":"镜像头偏移 56 处非零","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":26,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":26,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":27,"lab":9,"group":"mount","case_id":"entry-state","name":"目录项的状态为 2","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":27,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":27,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":28,"lab":9,"group":"mount","case_id":"entry-name-length","name":"已用项名称为空","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":28,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":28,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":29,"lab":9,"group":"mount","case_id":"entry-reserved","name":"目录项保留字段非零","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":29,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":29,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":30,"lab":9,"group":"mount","case_id":"file-too-large","name":"文件比数据槽长一字节","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":30,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":30,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":31,"lab":9,"group":"mount","case_id":"invalid-name-byte","name":"名称包含斜杠","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":31,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":31,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":32,"lab":9,"group":"mount","case_id":"name-tail","name":"名称尾部未清零","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":32,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":32,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":33,"lab":9,"group":"mount","case_id":"entry-reserved1","name":"数据槽的偏移没有按页对齐","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":33,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":33,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":34,"lab":9,"group":"mount","case_id":"free-entry-nonzero","name":"空闲项里仍有文件信息","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":34,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":34,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":35,"lab":9,"group":"mount","case_id":"alignment-padding","name":"目录后的填充字节非零","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":35,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":35,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":36,"lab":9,"group":"mount","case_id":"duplicate-name","name":"两个文件同名","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":36,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":36,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":37,"lab":9,"group":"mount","case_id":"truncated-image","name":"镜像末尾少一个字节","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823295,"actual":823295}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":37,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":37,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":38,"lab":9,"group":"mount","case_id":"trailing-image","name":"镜像末尾多一个字节","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823297,"actual":823297}
+[MiniFS] 挂载第一张镜像，读取 seed。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"seed.mount","label":"挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"seed.contents","label":"原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+[MiniFS] 尝试挂载损坏的镜像，检查输入和原来的根。
+[OSLAB JUDGE FACT] bad_mount_return=-22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"bad_mount.rejected","label":"挂载损坏的镜像","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"input.first_changed","label":"拒绝后输入首个变化偏移","expected":18446744073709551615,"actual":18446744073709551615}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"old_root.contents","label":"挂载失败后原镜像中 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"retry.unmount","label":"卸载原镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"retry.mount","label":"重新挂载原镜像","expected":0,"actual":0}
+[OSLAB JUDGE FACT] lookup_seed_return=0
+[OSLAB JUDGE FACT] lookup_seed_bytes=3
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"retry.contents","label":"重新挂载后 seed 的内容","expected":"616263","actual":"616263"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":38,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":38,"status":"PASS","checks":10,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":39,"lab":9,"group":"minifs","case_id":"create-delete","name":"删除后再创建同名文件","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=27
+
+========== OSLAB TEST CASE create-delete START ==========
+[MiniFS U] 创建 长度=3 实际返回=0
+[MiniFS U] 创建 长度=3 实际返回=-17
+[MiniFS U] 读取 长度=0 实际返回=0
+
+========== OSLAB TEST CASE create-delete END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=2
+[OSLAB JUDGE FACT] user_stage=1
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=28
+
+========== OSLAB TEST CASE create-delete START ==========
+[MiniFS U] 删除 长度=3 实际返回=0
+[MiniFS U] 读取 长度=3 实际返回=-2
+
+========== OSLAB TEST CASE create-delete END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=2
+[OSLAB JUDGE FACT] user_stage=2
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=29
+
+========== OSLAB TEST CASE create-delete START ==========
+[MiniFS U] 创建 长度=3 实际返回=0
+[MiniFS U] 读取 长度=3 实际返回=3
+
+========== OSLAB TEST CASE create-delete END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=2
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"tasks.created","label":"成功创建任务的次数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"metadata.transitions","label":"目录项符合预期的次数（选最靠前的普通空槽）","expected":3,"actual":3}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":39,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":39,"status":"PASS","checks":9,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":40,"lab":9,"group":"minifs","case_id":"capacity","name":"还有一个大槽空着","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=30
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=3
+[OSLAB JUDGE FACT] user_stage=1
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=31
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=4
+[OSLAB JUDGE FACT] user_stage=2
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=32
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=5
+[OSLAB JUDGE FACT] user_stage=3
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=33
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=6
+[OSLAB JUDGE FACT] user_stage=4
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=34
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=7
+[OSLAB JUDGE FACT] user_stage=5
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=35
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=8
+[OSLAB JUDGE FACT] user_stage=6
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=36
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=-28
+[MiniFS U] 读取 长度=0 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] user_stage=7
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=37
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 删除 长度=1 实际返回=0
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=6
+[OSLAB JUDGE FACT] user_stage=8
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=38
+
+========== OSLAB TEST CASE capacity START ==========
+[MiniFS U] 创建 长度=1 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=-2
+[MiniFS U] 读取 长度=3 实际返回=3
+
+========== OSLAB TEST CASE capacity END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+[OSLAB JUDGE FACT] metadata_expected_slot=6
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"tasks.created","label":"成功创建任务的次数","expected":9,"actual":9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":9,"actual":9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":9,"actual":9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":9,"actual":9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"metadata.transitions","label":"目录项符合预期的次数（选最靠前的普通空槽）","expected":9,"actual":9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":40,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":40,"status":"PASS","checks":9,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":41,"lab":9,"group":"minifs","case_id":"overwrite","name":"从三个字节覆盖到空文件","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=39
+
+========== OSLAB TEST CASE overwrite START ==========
+[MiniFS U] 读取 长度=3 实际返回=3
+[MiniFS U] 覆盖 长度=3 实际返回=0
+[MiniFS U] 读取 长度=3 实际返回=3
+[MiniFS U] 覆盖 长度=0 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=0
+
+========== OSLAB TEST CASE overwrite END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"tasks.created","label":"成功创建任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":41,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":41,"status":"PASS","checks":8,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":42,"lab":9,"group":"minifs","case_id":"short-read","name":"读缓冲区少一个字节","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=40
+
+========== OSLAB TEST CASE short-read START ==========
+[MiniFS U] 读取 长度=2 实际返回=-90
+[MiniFS U] 读取 长度=3 实际返回=3
+
+========== OSLAB TEST CASE short-read END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"tasks.created","label":"成功创建任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":42,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":42,"status":"PASS","checks":8,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":43,"lab":9,"group":"minifs","case_id":"bad-read-pointer","name":"读文件时跨过栈顶","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=41
+
+========== OSLAB TEST CASE bad-read-pointer START ==========
+[MiniFS U] 读取 长度=3 实际返回=-14
+[MiniFS U] 读取 长度=3 实际返回=-14
+[MiniFS U] 读取 长度=4 实际返回=3
+
+========== OSLAB TEST CASE bad-read-pointer END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"tasks.created","label":"成功创建任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":43,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":43,"status":"PASS","checks":8,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":44,"lab":9,"group":"minifs","case_id":"bad-write-pointer","name":"覆盖文件时跨过栈顶","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=42
+
+========== OSLAB TEST CASE bad-write-pointer START ==========
+[MiniFS U] 覆盖 长度=3 实际返回=-14
+[MiniFS U] 读取 长度=3 实际返回=3
+[MiniFS U] 覆盖 长度=3 实际返回=-14
+[MiniFS U] 读取 长度=3 实际返回=3
+
+========== OSLAB TEST CASE bad-write-pointer END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"tasks.created","label":"成功创建任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":44,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":44,"status":"PASS","checks":8,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":45,"lab":9,"group":"minifs","case_id":"oversized-write","name":"文件太长，源地址也无效","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=43
+
+========== OSLAB TEST CASE oversized-write START ==========
+[MiniFS U] 覆盖 长度=102401 实际返回=-27
+[MiniFS U] 读取 长度=3 实际返回=3
+
+========== OSLAB TEST CASE oversized-write END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"tasks.created","label":"成功创建任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":45,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":45,"status":"PASS","checks":8,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":46,"lab":9,"group":"minifs","case_id":"bad-names","name":"文件名的长度和内容","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=44
+
+========== OSLAB TEST CASE bad-names START ==========
+[MiniFS U] 创建 长度=0 实际返回=-22
+[MiniFS U] 创建 长度=8 实际返回=-22
+[MiniFS U] 创建 长度=49 实际返回=-36
+[MiniFS U] 删除 长度=7 实际返回=-2
+[MiniFS U] 创建 长度=48 实际返回=0
+[MiniFS U] 创建 长度=47 实际返回=0
+[MiniFS U] 删除 长度=47 实际返回=0
+[MiniFS U] 读取 长度=0 实际返回=0
+[MiniFS U] 删除 长度=48 实际返回=0
+[MiniFS U] 读取 长度=3 实际返回=3
+
+========== OSLAB TEST CASE bad-names END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"tasks.created","label":"成功创建任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":46,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":46,"status":"PASS","checks":8,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":47,"lab":9,"group":"minifs-interop","case_id":"Rust-wrapper-roundtrip","name":"用 Rust 创建文件并读回 RUST","variant":"default","phase":"main"}
+[MiniFS] 为本次测试复制镜像。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"input.bytes","label":"镜像长度（字节）","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"image.mount","label":"挂载含有用户程序的镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"image.lookup","label":"按名称查找用户程序","expected":0,"actual":0}
+[OSLAB JUDGE FACT] user_stage=0
+[MiniFS] 创建无参任务，用 join 等待它结束。
+[OSLAB JUDGE FACT] task_create_return=0
+[OSLAB JUDGE FACT] task_id=45
+
+========== OSLAB TEST CASE Rust-wrapper-roundtrip START ==========
+
+========== OSLAB TEST CASE Rust-wrapper-roundtrip END RESULT: PASS ==========
+[OSLAB JUDGE FACT] task_join_return=0
+[OSLAB JUDGE FACT] task_exit_status=0
+[OSLAB JUDGE FACT] task_exit_reason=1
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"tasks.created","label":"成功创建任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"tasks.joined","label":"成功回收任务的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"tasks.exit_matches","label":"退出值为 0 的次数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"tasks.normal_exits","label":"正常退出的次数（reason=1）","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":47,"check_id":"cleanup.unmount","label":"最后一次卸载的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":47,"status":"PASS","checks":8,"detail":""}
+[实验九] 文件系统测试结束。
