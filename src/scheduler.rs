@@ -1,9 +1,9 @@
-use crate::page;
 use crate::process;
 use crate::runtime::KernelCell;
 use crate::switch::{Context, switch_context};
 use crate::task::{self, TASK_SLOTS, Task, TaskState, WaitReason};
 use crate::timer;
+use crate::{abi, mq, page};
 
 struct SchedulerState {
     tasks: [Option<Task>; TASK_SLOTS],
@@ -71,33 +71,49 @@ impl ReadyQueue {
     }
 }
 
-pub fn add_task(
+#[derive(Clone, Copy)]
+pub(crate) enum Launch {
+    Borrowed,
+    Joinable,
+    Foreground { parent: u64, queue: u64 },
+}
+
+pub(crate) fn add_task(
     root: usize,
     user_entry: usize,
     user_sp: usize,
     user_gp: usize,
     argc: usize,
-    owns_process: bool,
+    launch: Launch, // DELTA: owns_process deduced from launch
 ) -> Result<u64, i32> {
-    let Some(slot) = SCHEDULER.with(|s| s.tasks.iter().position(|slot| slot.is_none())) else {
-        return Err(-(crate::abi::EAGAIN as i32));
-    };
-    if !process::acquire_task(root) {
-        return Err(-(crate::abi::EINVAL as i32));
+    let (slot, id) = SCHEDULER.with(|s| {
+        let slot = s
+            .tasks
+            .iter()
+            .position(Option::is_none)
+            .ok_or(-abi::EAGAIN as i32)?;
+        if s.next_id > abi::SPAWN_TASK_ID_MAXIMUM {
+            return Err(-abi::EOVERFLOW as i32);
+        }
+        Ok((slot, s.next_id))
+    })?;
+    if !process::acquire_task_ref(root) {
+        return Err(-abi::EINVAL as i32);
     }
-    let Some(id) = SCHEDULER.with(|s| {
-        let id = s.next_id;
-        let next = id.checked_add(1)?;
-        s.next_id = next;
-        Some(id)
-    }) else {
-        process::release_task(root);
-        return Err(-(crate::abi::EOVERFLOW as i32));
-    };
     let kernel_stack_top = task::kernel_stack_top(slot);
     let mut context = Context::zeroed();
     context.init_user(kernel_stack_top, user_entry, user_sp, user_gp, argc);
-    let stored = SCHEDULER.with(|s| {
+    let stdin_parent = if let Launch::Foreground { parent, queue } = launch {
+        if let Err(code) = mq::reserve_completion(parent, queue, id) {
+            process::release_task_ref(root);
+            return Err(code as i32);
+        }
+        Some(parent)
+    } else {
+        None
+    };
+    SCHEDULER.with(|s| {
+        s.next_id += 1;
         s.tasks[slot] = Some(Task {
             id,
             root,
@@ -105,15 +121,15 @@ pub fn add_task(
             state: TaskState::Ready,
             exit_status: 0,
             exit_reason: 0,
-            owns_process,
+            owns_process: !matches!(launch, Launch::Borrowed),
+            auto_reap: stdin_parent.is_some(),
+            stdin_parent,
         });
+        if stdin_parent.is_some() {
+            s.change_stdin_owner(Some(slot));
+        }
         s.ready.push_back(slot);
-        true
     });
-    if !stored {
-        process::release_task(root);
-        return Err(-(crate::abi::EAGAIN as i32));
-    }
     Ok(id)
 }
 
@@ -126,6 +142,10 @@ pub(crate) fn current_id() -> u64 {
 
 pub(crate) fn is_live(id: u64) -> bool {
     task_state(id).is_some_and(|state| state != TaskState::Exited)
+}
+
+pub(crate) fn is_ready(id: u64) -> bool {
+    task_state(id) == Some(TaskState::Ready)
 }
 
 pub fn task_root(id: u64) -> Option<usize> {
@@ -153,11 +173,7 @@ pub fn set_stdin_owner(id: u64) -> i32 {
         let owner = if id == 0 {
             None
         } else {
-            let slot = s.tasks.iter().position(|slot| {
-                slot.as_ref()
-                    .is_some_and(|task| task.id == id && task.state != TaskState::Exited)
-            });
-            let Some(idx) = slot else {
+            let Some(idx) = s.live_slot(id) else {
                 return Err(-(crate::abi::ENOENT as i32));
             };
             Some(idx)
@@ -172,6 +188,23 @@ pub fn set_stdin_owner(id: u64) -> i32 {
             0
         }
         Err(code) => code,
+    }
+}
+
+pub(crate) fn cancel_foreground(owner: u64, child: u64) {
+    let woke_reader = SCHEDULER.with(|s| {
+        let (Some(parent), Some(idx)) = (s.live_slot(owner), s.live_slot(child)) else {
+            return false;
+        };
+        let task = s.tasks[idx].as_mut().unwrap();
+        if task.stdin_parent != Some(owner) {
+            return false;
+        }
+        task.stdin_parent = None;
+        s.change_stdin_owner(Some(parent))
+    });
+    if woke_reader {
+        program_next_timer();
     }
 }
 
@@ -223,7 +256,9 @@ fn finish_quantum() {
     program_next_timer();
 }
 
-fn dispatch_task(idx: usize, root: usize) {
+fn dispatch_task(idx: usize, root: usize, join_target: Option<u64>, caller_root: &mut usize) {
+    page::activate(root);
+    start_quantum();
     let (runner, task_ctx) = SCHEDULER.with(|s| {
         let task = s.tasks[idx].as_ref().expect("scheduler: task missing");
         (
@@ -231,11 +266,21 @@ fn dispatch_task(idx: usize, root: usize) {
             &task.context as *const Context,
         )
     });
-    page::activate(root);
-    start_quantum(); // set timer with a quantum ddl
     unsafe { switch_context(runner, task_ctx) };
     // cancel timer ddl whether the task exited, yielded or reached ddl
     finish_quantum();
+    let exited = SCHEDULER.with(|s| {
+        let task = s.tasks[idx].as_ref()?;
+        (task.auto_reap && task.state == TaskState::Exited && Some(task.id) != join_target)
+            .then_some(task.id)
+    });
+    if let Some(id) = exited {
+        if *caller_root == root {
+            *caller_root = page::boot_root();
+        }
+        page::activate(*caller_root);
+        reap_task(id).expect("scheduler: missing exited child");
+    }
 }
 
 pub fn on_timer_interrupt(from_user: bool) {
@@ -278,7 +323,7 @@ fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
         }
     }
 
-    let caller_root = page::current_root();
+    let mut caller_root = page::current_root();
     let mut kernel_ctx = Context::zeroed();
     let runner_addr = &mut kernel_ctx as *mut Context as usize;
     SCHEDULER.with(|s| {
@@ -295,7 +340,7 @@ fn run_scheduler(target: Option<u64>) -> Result<(), i32> {
                 }
             }
             if let Some((idx, root)) = take_ready() {
-                dispatch_task(idx, root);
+                dispatch_task(idx, root, target, &mut caller_root);
                 continue;
             }
             // MQ 等待没有时钟期限。就绪队列为空时，只要还有等待者，run 就尚未完成。
@@ -354,8 +399,11 @@ pub fn reap_task(id: u64) -> Option<ExitInfo> {
         Some(task)
     })?;
 
-    process::release_task(removed.root);
+    process::release_task_ref(removed.root);
     if removed.owns_process {
+        if page::current_root() == removed.root {
+            page::activate(page::boot_root());
+        }
         page::flush_tlb();
         page::destroy_user_root(removed.root);
         process::remove(removed.root);
@@ -373,13 +421,13 @@ pub fn run_once() -> i32 {
     let Some((idx, root)) = take_ready() else {
         return 0;
     };
-    let caller_root = page::current_root();
+    let mut caller_root = page::current_root();
     let mut kernel_ctx = Context::zeroed();
     let runner_addr = &mut kernel_ctx as *mut Context as usize;
     SCHEDULER.with(|s| {
         s.runner_context = runner_addr;
     });
-    dispatch_task(idx, root);
+    dispatch_task(idx, root, None, &mut caller_root);
     SCHEDULER.with(|s| {
         s.current = None;
         s.runner_context = 0;
@@ -409,27 +457,29 @@ pub fn yield_current() {
 }
 
 pub fn exit_current(status: i64, reason: u32) -> ! {
-    // 删队列可能唤醒其他任务，须在借用调度器之前完成。正常退出和用户异常都走这里。
-    crate::mq::destroy_owned_by(current_id());
-    let (task_ctx, runner_addr) = SCHEDULER.with(|s| {
+    let id = current_id();
+    mq::destroy_owned_by(id);
+    let runner_addr = SCHEDULER.with(|s| {
         let idx = s
             .current
             .take()
             .expect("scheduler: exit without current task");
         if s.stdin_owner == Some(idx) {
-            s.change_stdin_owner(None);
+            let parent = s.tasks[idx].as_ref().unwrap().stdin_parent;
+            s.change_stdin_owner(parent.and_then(|id| s.live_slot(id)));
         }
-        let runner = s.runner_context;
         let task = s.tasks[idx]
             .as_mut()
             .expect("scheduler: current task missing");
         task.state = TaskState::Exited;
         task.exit_status = status;
         task.exit_reason = reason;
-        (&mut task.context as *mut Context, runner)
+        s.runner_context
     });
+    mq::complete(id, status, reason);
     assert_ne!(runner_addr, 0, "scheduler: missing runner context");
-    unsafe { switch_context(task_ctx, runner_addr as *const Context) };
+    let mut discarded = Context::zeroed();
+    unsafe { switch_context(&mut discarded, runner_addr as *const Context) };
     unreachable!("exited task resumed")
 }
 
@@ -482,6 +532,13 @@ pub(crate) fn wake_mq_receivers(queue_id: u64, mode: Wake) {
 }
 
 impl SchedulerState {
+    fn live_slot(&self, id: u64) -> Option<usize> {
+        self.tasks.iter().position(|slot| {
+            slot.as_ref()
+                .is_some_and(|task| task.id == id && task.state != TaskState::Exited)
+        })
+    }
+
     // 输入权唯一，轮询期限随 Blocked 状态一起撤销。
     fn stdin_wait(&self) -> Option<(usize, u64)> {
         let idx = self.stdin_owner?;

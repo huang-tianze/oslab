@@ -156,7 +156,7 @@ mod Lab4 {
         if page::current_root() == root {
             return -(EBUSY as i32);
         }
-        if process::task_refs(root).unwrap_or(1) != 0 {
+        if process::task_ref_count(root).unwrap_or(1) != 0 {
             return -(EPERM as i32);
         }
         page::flush_tlb();
@@ -596,7 +596,14 @@ mod Lab4 {
             return -(EBUSY as i32);
         }
 
-        let id = match scheduler::add_task(root, entry as usize, sp as usize, 0, 0, false) {
+        let id = match scheduler::add_task(
+            root,
+            entry as usize,
+            sp as usize,
+            0,
+            0,
+            scheduler::Launch::Borrowed,
+        ) {
             Ok(id) => id,
             Err(code) => {
                 EXECUTING.store(false, Ordering::SeqCst);
@@ -629,38 +636,7 @@ mod Lab4 {
 }
 
 mod Lab5 {
-
-    use crate::{abi::*, elf, page, process, scheduler};
-
-    fn map_elf_error(err: elf::Error) -> i32 {
-        match err {
-            elf::Error::InvalidElf => -(ENOEXEC as i32),
-            elf::Error::OutOfMemory => -(ENOMEM as i32),
-            elf::Error::StackWrite => -(EFAULT as i32),
-            elf::Error::InvalidArgs => -(EINVAL as i32),
-        }
-    }
-
-    fn create_task(image: &[u8], args: &[&str]) -> Result<u64, i32> {
-        let parsed = elf::parse_elf(image).map_err(map_elf_error)?;
-        let root = super::create_space_root()?;
-
-        let result = (|| {
-            let loaded = elf::load_elf(root, &parsed, args).map_err(map_elf_error)?;
-            let rc = process::init_brk(root, loaded.heap_start);
-            if rc != 0 {
-                return Err(rc);
-            }
-            scheduler::add_task(root, loaded.entry, loaded.sp, 0, loaded.argc, true)
-        })();
-
-        if result.is_err() {
-            page::flush_tlb();
-            page::destroy_user_root(root);
-            process::remove(root);
-        }
-        result
-    }
+    use crate::{abi::*, scheduler, spawn};
 
     #[unsafe(no_mangle)]
     pub extern "C" fn oslab_task_create(elf_ptr: *const u8, bytes: u64, task: *mut u64) -> i32 {
@@ -672,7 +648,7 @@ mod Lab5 {
             return -(EINVAL as i32);
         }
         let image = unsafe { core::slice::from_raw_parts(elf_ptr, bytes as usize) };
-        let id = match create_task(image, &[]) {
+        let id = match spawn::create_task(image, &[], scheduler::Launch::Joinable) {
             Ok(id) => id,
             Err(code) => return code,
         };
@@ -734,10 +710,11 @@ mod Lab5 {
             args[i] = s;
         }
 
-        let id = match create_task(image, &args[..argc as usize]) {
-            Ok(id) => id,
-            Err(code) => return code,
-        };
+        let id =
+            match spawn::create_task(image, &args[..argc as usize], scheduler::Launch::Joinable) {
+                Ok(id) => id,
+                Err(code) => return code,
+            };
         unsafe { out_task.write(id) };
 
         0
@@ -879,5 +856,17 @@ mod Lab9 {
         bytes: *mut u64,
     ) -> i32 {
         unsafe { crate::fs::lookup(name, name_bytes, file, bytes) }
+    }
+}
+
+mod Lab10 {
+    use crate::{abi, mq, scheduler};
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn oslab_task_bind_completion(owner: u64, queue: u64, child: u64) -> i32 {
+        if owner == child || !scheduler::is_live(owner) || !scheduler::is_ready(child) {
+            return -abi::EINVAL as i32;
+        }
+        mq::reserve_completion(owner, queue, child).map_or_else(|code| code as i32, |()| 0)
     }
 }

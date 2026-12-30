@@ -316,7 +316,11 @@ pub unsafe fn lookup(
     0
 }
 
-fn read_user_name(root: usize, name_va: u64, name_len: u64) -> Result<[u8; NAME_BYTES], i64> {
+pub(crate) fn read_user_name(
+    root: usize,
+    name_va: u64,
+    name_len: u64,
+) -> Result<[u8; NAME_BYTES], i64> {
     if name_len == 0 {
         return Err(-EINVAL);
     }

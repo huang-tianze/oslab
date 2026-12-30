@@ -46,7 +46,7 @@ pub fn contains(root: usize) -> bool {
     PROCESS_TABLE.with(|table| table.entries.iter().any(|entry| entry.root == root))
 }
 
-pub fn acquire_task(root: usize) -> bool {
+pub fn acquire_task_ref(root: usize) -> bool {
     PROCESS_TABLE.with(|table| {
         let Some(entry) = table.entries.iter_mut().find(|entry| entry.root == root) else {
             return false;
@@ -59,7 +59,7 @@ pub fn acquire_task(root: usize) -> bool {
     })
 }
 
-pub fn release_task(root: usize) {
+pub fn release_task_ref(root: usize) {
     PROCESS_TABLE.with(|table| {
         if let Some(entry) = table.entries.iter_mut().find(|entry| entry.root == root) {
             entry.task_refs = entry.task_refs.saturating_sub(1);
@@ -67,7 +67,7 @@ pub fn release_task(root: usize) {
     });
 }
 
-pub fn task_refs(root: usize) -> Option<u32> {
+pub fn task_ref_count(root: usize) -> Option<u32> {
     PROCESS_TABLE.with(|table| {
         table
             .entries

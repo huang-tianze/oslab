@@ -17,6 +17,7 @@ const EMPTY_RECORD: Record = Record {
 struct Slot {
     generation: u32,
     owner: Option<u64>,
+    completion_child: Option<u64>,
     records: [Record; CAPACITY],
     head: usize,
     len: usize,
@@ -27,6 +28,7 @@ static QUEUES: KernelCell<[Slot; SLOTS]> = KernelCell::new(
         Slot {
             generation: 0,
             owner: None,
+            completion_child: None,
             records: [EMPTY_RECORD; CAPACITY],
             head: 0,
             len: 0,
@@ -41,6 +43,7 @@ impl Slot {
 
     fn remove(&mut self, id: u64) {
         self.owner = None;
+        self.completion_child = None;
         self.head = 0;
         self.len = 0;
         scheduler::wake_mq_receivers(id, scheduler::Wake::All);
@@ -99,14 +102,19 @@ pub(crate) fn create(owner: u64) -> Result<u64, i64> {
 }
 
 pub(crate) fn destroy(owner: u64, id: u64) -> Result<(), i64> {
-    QUEUES.with(|slots| {
+    let cancelled = QUEUES.with(|slots| {
         let slot = lookup(slots, id)?;
         if slot.owner != Some(owner) {
             return Err(-abi::EPERM);
         }
+        let child = slot.completion_child;
         slot.remove(id);
-        Ok(())
-    })
+        Ok(child)
+    })?;
+    if let Some(child) = cancelled {
+        scheduler::cancel_foreground(owner, child);
+    }
+    Ok(())
 }
 
 pub(crate) fn destroy_owned_by(owner: u64) {
@@ -117,6 +125,63 @@ pub(crate) fn destroy_owned_by(owner: u64) {
             }
         }
     });
+}
+
+fn completion_slot(
+    slots: &mut [Slot; SLOTS],
+    owner: u64,
+    queue: u64,
+    child: Option<u64>,
+) -> Result<&mut Slot, i64> {
+    let busy = slots.iter().any(|s| {
+        s.completion_child
+            .is_some_and(|id| s.owner == Some(owner) || Some(id) == child)
+    });
+    let slot = lookup(slots, queue)?;
+    if slot.owner != Some(owner) {
+        return Err(-abi::EPERM);
+    }
+    if slot.len != 0 || busy {
+        return Err(-abi::EBUSY);
+    }
+    Ok(slot)
+}
+
+pub(crate) fn check_completion(owner: u64, queue: u64) -> Result<(), i64> {
+    QUEUES.with(|slots| completion_slot(slots, owner, queue, None).map(|_| ()))
+}
+
+pub(crate) fn reserve_completion(owner: u64, queue: u64, child: u64) -> Result<(), i64> {
+    QUEUES.with(|slots| {
+        let slot = completion_slot(slots, owner, queue, Some(child))?;
+        slot.completion_child = Some(child);
+        Ok(())
+    })
+}
+
+pub(crate) fn complete(child: u64, status: i64, reason: u32) {
+    let queue = QUEUES.with(|slots| {
+        let (index, slot) = slots
+            .iter_mut()
+            .enumerate()
+            .find(|(_, s)| s.completion_child == Some(child) && s.len == 0)?;
+        slot.records[slot.head] = Record {
+            kind: abi::MQ_RECORD_KIND_TASK_COMPLETION,
+            source_task_id: child,
+            completion_status: if reason == abi::MQ_COMPLETION_REASON_NORMAL_EXIT {
+                (status & 0xff) as i32
+            } else {
+                abi::SPAWN_TASK_TRAP_COMPLETION_STATUS
+            },
+            completion_reason: reason,
+            ..EMPTY_RECORD
+        };
+        slot.len = 1;
+        Some(slot.id(index))
+    });
+    if let Some(id) = queue {
+        scheduler::wake_mq_receivers(id, scheduler::Wake::One);
+    }
 }
 
 pub(crate) enum Input<'a> {
@@ -147,6 +212,9 @@ fn read_user_message(addr: usize) -> Result<Message, i64> {
 pub(crate) fn send(source: u64, id: u64, input: Input<'_>) -> Result<(), i64> {
     QUEUES.with(|slots| {
         let slot = lookup(slots, id)?;
+        if slot.completion_child.is_some() {
+            return Err(-abi::EBUSY);
+        }
         let message = match input {
             Input::Kernel(message) => *message,
             Input::User(addr) => read_user_message(addr)?,
@@ -177,6 +245,9 @@ pub(crate) fn recv(id: u64, addr: usize) -> Result<(), i64> {
             };
             if rc < 0 {
                 return Err(rc);
+            }
+            if slot.records[slot.head].kind == abi::MQ_RECORD_KIND_TASK_COMPLETION {
+                slot.completion_child = None;
             }
             slot.head = (slot.head + 1) % CAPACITY;
             slot.len -= 1;

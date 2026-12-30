@@ -1,0 +1,1158 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : ---
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x000000008fe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imac
+Boot HART ISA Extensions    : sdtrig
+Boot HART PMP Count         : 0
+Boot HART PMP Granularity   : 0 bits
+Boot HART PMP Address Bits  : 0
+Boot HART MHPM Info         : 0 (0x00000000)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000000222
+Boot HART MEDELEG           : 0x000000000004b109
+[框架启动 01] 到达物理入口，准备临时栈。
+[框架启动 02] 临时栈已按 16 字节对齐，开始清空页表区。
+[框架启动 03] 页表区已清零，开始建立映射。
+[框架启动 04] 映射已建好，准备启用 Sv39。
+[框架启动 05] Sv39 已启用，下一步跳到高半区。
+[框架启动 06] 已在高半区执行，准备换用正式内核栈。
+[框架启动 07] 正式栈、gp 和 tp 已就绪，开始设置早期异常入口。
+[框架启动 08] 早期异常入口已就绪，S 态中断已关闭，开始清空 BSS。
+[框架启动 09] BSS 已清零，设备树地址已保存，开始初始化内核堆。
+[框架启动 10] 内核堆已就绪，准备调用 oslab_main。
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":1,"lab":10,"group":"app-abi","case_id":"app-abi.argv-completion","name":"启动参数有错以后再试一次","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/C] 用正确的参数再试一次
+[实验十/C子任务] 收到程序名、alpha 和 two words，返回 37。
+[实验十/C] 父任务准备退出
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.argc","label":"用户程序入口的 argc","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=4294967296
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.write.badfd","label":"写描述符 3","expected":-9,"actual":-9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.missing","label":"启动不存在的程序","expected":-2,"actual":-2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.argc","label":"传入 argc=0","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.unneeded","label":"仅有程序名，参数表地址却非零","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.reserved","label":"参数描述符的保留字段非零","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.encoding","label":"只给出“中”的前两个 UTF-8 字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.embedded","label":"参数正文中间含有零字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.long","label":"一个参数长 256 字节","expected":-36,"actual":-36}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.table","label":"描述符本身只有前 8 字节可读","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.bytes","label":"描述符可读，所指的五字节参数跨过栈顶","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.spawn.overflow","label":"参数地址加长度时溢出","expected":-75,"actual":-75}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.file.missing","label":"读取不存在的文件","expected":-2,"actual":-2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.wait.log","label":"父任务写完启动提示","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=2
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":37,"actual":37}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"u.done.log","label":"父任务写完接收提示","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"user.count","label":"用户程序记下的结果个数","expected":27,"actual":27}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":1,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":1,"status":"PASS","checks":52,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":2,"lab":10,"group":"app-abi","case_id":"app-abi.argv-completion","name":"启动参数有错以后再试一次","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/Rust] 用正确的参数再试一次
+[实验十/Rust子任务] 收到程序名、alpha 和 two words，返回 41。
+[实验十/Rust] 父任务准备退出
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.argc","label":"用户程序入口的 argc","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=8589934592
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.write.badfd","label":"写描述符 3","expected":-9,"actual":-9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.missing","label":"启动不存在的程序","expected":-2,"actual":-2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.argc","label":"传入 argc=0","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.unneeded","label":"仅有程序名，参数表地址却非零","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.reserved","label":"参数描述符的保留字段非零","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.encoding","label":"只给出“中”的前两个 UTF-8 字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.embedded","label":"参数正文中间含有零字节","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.long","label":"一个参数长 256 字节","expected":-36,"actual":-36}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.table","label":"描述符本身只有前 8 字节可读","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.bytes","label":"描述符可读，所指的五字节参数跨过栈顶","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.spawn.overflow","label":"参数地址加长度时溢出","expected":-75,"actual":-75}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.file.missing","label":"读取不存在的文件","expected":-2,"actual":-2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.wait.log","label":"父任务写完启动提示","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=4
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":41,"actual":41}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"u.done.log","label":"父任务写完接收提示","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"user.count","label":"用户程序记下的结果个数","expected":27,"actual":27}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":2,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":2,"status":"PASS","checks":52,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":3,"lab":10,"group":"app-abi","case_id":"app-abi.foreground-byte","name":"回显一个 X","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"fixture.input","label":"读到的输入字节数","expected":13776,"actual":13776}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 向串口输入 X，等用户程序回显一个 X
+@@OSLAB-JUDGE {"schema_version":2,"event":"input","attempt":3,"device":"uart","hex":"58"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":3,"index":1,"expected_hex":"58"}
+X@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":3,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"u.argc","label":"用户程序入口的 argc","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"u.read.badfd","label":"读描述符 3","expected":-9,"actual":-9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"u.read.count","label":"从标准输入读到的字节数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"u.read.byte","label":"读到的字符 X","expected":88,"actual":88}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"u.write.count","label":"写到标准输出的字节数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"user.count","label":"用户程序记下的结果个数","expected":6,"actual":6}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":3,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":3,"status":"PASS","checks":29,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":4,"lab":10,"group":"app-abi","case_id":"app-abi.foreground-byte","name":"回显一个 X","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"fixture.input","label":"读到的输入字节数","expected":7896,"actual":7896}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 向串口输入 X，等用户程序回显一个 X
+@@OSLAB-JUDGE {"schema_version":2,"event":"input","attempt":4,"device":"uart","hex":"58"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"output_begin","attempt":4,"index":1,"expected_hex":"58"}
+X@@OSLAB-JUDGE {"schema_version":2,"event":"output_end","attempt":4,"index":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"u.argc","label":"用户程序入口的 argc","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"u.read.badfd","label":"读描述符 3","expected":-9,"actual":-9}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"u.read.count","label":"从标准输入读到的字节数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"u.read.byte","label":"读到的字符 X","expected":88,"actual":88}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"u.write.count","label":"写到标准输出的字节数","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"user.count","label":"用户程序记下的结果个数","expected":6,"actual":6}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":4,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":4,"status":"PASS","checks":29,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":5,"lab":10,"group":"spawn","case_id":"spawn.multi-argv","name":"空串、空格和 4096 字节的参数","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/C] 建主队列和备用队列
+[实验十/C 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/C] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=12884901888
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=4294967297
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=8
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.argc","label":"33 项共 4096 字节","expected":-7,"actual":-7}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.total","label":"32 项共 4097 字节","expected":-7,"actual":-7}
+[OSLAB JUDGE FACT] u.limit.id=9
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.id","label":"32 项共 4096 字节，应取得正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.recv","label":"32 项参数，领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.kind","label":"32 项参数，通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.source","label":"32 项参数，通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.status","label":"32 项参数，通知中的子任务退出状态","expected":32,"actual":32}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.reason","label":"32 项参数，通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.length","label":"32 项参数，通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.reserved","label":"32 项参数，通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.limit.completion.payload","label":"32 项参数，通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"user.count","label":"用户程序记下的结果个数","expected":30,"actual":30}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":5,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":5,"status":"PASS","checks":55,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":6,"lab":10,"group":"spawn","case_id":"spawn.multi-argv","name":"空串、空格和 4096 字节的参数","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/Rust] 建主队列和备用队列
+[实验十/Rust 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/Rust] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=17179869184
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=8589934593
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=11
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.argc","label":"33 项共 4096 字节","expected":-7,"actual":-7}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.total","label":"32 项共 4097 字节","expected":-7,"actual":-7}
+[OSLAB JUDGE FACT] u.limit.id=12
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.id","label":"32 项共 4096 字节，应取得正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.recv","label":"32 项参数，领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.kind","label":"32 项参数，通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.source","label":"32 项参数，通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.status","label":"32 项参数，通知中的子任务退出状态","expected":32,"actual":32}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.reason","label":"32 项参数，通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.length","label":"32 项参数，通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.reserved","label":"32 项参数，通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.limit.completion.payload","label":"32 项参数，通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"user.count","label":"用户程序记下的结果个数","expected":30,"actual":30}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":6,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":6,"status":"PASS","checks":55,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":7,"lab":10,"group":"spawn","case_id":"spawn.queue-owner","name":"借别人的队列启动程序","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/C] 建主队列和备用队列
+[实验十/C] 把备用队列号传给子任务
+[实验十/C子任务] 用父任务的队列启动，返回 -1
+[实验十/C] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=21474836480
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=12884901889
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=14
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.spare.send","label":"在备用队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.spare.recv","label":"从备用队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.spare.value","label":"备用队列中只有刚才发的 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"user.count","label":"用户程序记下的结果个数","expected":22,"actual":22}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":7,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":7,"status":"PASS","checks":47,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":8,"lab":10,"group":"spawn","case_id":"spawn.queue-owner","name":"借别人的队列启动程序","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/Rust] 建主队列和备用队列
+[实验十/Rust] 把备用队列号传给子任务
+[实验十/Rust子任务] 用父任务的队列启动，返回 -1
+[实验十/Rust] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=25769803776
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=17179869185
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=16
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.spare.send","label":"在备用队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.spare.recv","label":"从备用队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.spare.value","label":"备用队列中只有刚才发的 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"user.count","label":"用户程序记下的结果个数","expected":22,"actual":22}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":8,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":8,"status":"PASS","checks":47,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":9,"lab":10,"group":"spawn","case_id":"spawn.queue-empty","name":"完成队列里已有一条消息","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/C] 建主队列和备用队列
+[实验十/C] 先在主队列里放一个 n，再试着启动
+[实验十/C 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/C] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=30064771072
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=21474836481
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.full.send","label":"在启动前放入一条普通消息","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.full.reject","label":"队列非空时调用 spawn","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.full.recv","label":"启动失败后从原队列接收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.full.preserved","label":"队首仍是启动前发的 n","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=18
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"user.count","label":"用户程序记下的结果个数","expected":23,"actual":23}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":9,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":9,"status":"PASS","checks":48,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":10,"lab":10,"group":"spawn","case_id":"spawn.queue-empty","name":"完成队列里已有一条消息","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/Rust] 建主队列和备用队列
+[实验十/Rust] 先在主队列里放一个 n，再试着启动
+[实验十/Rust 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/Rust] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=34359738368
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=25769803777
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.full.send","label":"在启动前放入一条普通消息","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.full.reject","label":"队列非空时调用 spawn","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.full.recv","label":"启动失败后从原队列接收","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.full.preserved","label":"队首仍是启动前发的 n","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=20
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"user.count","label":"用户程序记下的结果个数","expected":23,"actual":23}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":10,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":10,"status":"PASS","checks":48,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":11,"lab":10,"group":"spawn","case_id":"spawn.queue-unbound","name":"有子任务时换队列再试","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/C] 建主队列和备用队列
+[实验十/C 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/C] 再试主队列和备用队列
+[实验十/C] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=38654705664
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=30064771073
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=22
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.bound.queue","label":"用已经预约的队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.bound.parent","label":"同一父任务改用空的备用队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"user.count","label":"用户程序记下的结果个数","expected":21,"actual":21}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":11,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":11,"status":"PASS","checks":46,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":12,"lab":10,"group":"spawn","case_id":"spawn.queue-unbound","name":"有子任务时换队列再试","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/Rust] 建主队列和备用队列
+[实验十/Rust 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/Rust] 再试主队列和备用队列
+[实验十/Rust] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=42949672960
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=34359738369
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=24
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.bound.queue","label":"用已经预约的队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.bound.parent","label":"同一父任务改用空的备用队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"user.count","label":"用户程序记下的结果个数","expected":21,"actual":21}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":12,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":12,"status":"PASS","checks":46,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":13,"lab":10,"group":"spawn","case_id":"spawn.reserved-send","name":"等子任务退出时发送普通消息","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/C] 建主队列和备用队列
+[实验十/C 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/C] 通知还没取走，试发一条普通消息
+[实验十/C] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=47244640256
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=38654705665
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=26
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.reserved.send","label":"通知还未领走时发送普通消息","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"user.count","label":"用户程序记下的结果个数","expected":20,"actual":20}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":13,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":13,"status":"PASS","checks":45,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":14,"lab":10,"group":"spawn","case_id":"spawn.reserved-send","name":"等子任务退出时发送普通消息","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/Rust] 建主队列和备用队列
+[实验十/Rust 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/Rust] 通知还没取走，试发一条普通消息
+[实验十/Rust] 等子任务的退出通知
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=51539607552
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=42949672961
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=28
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.reserved.send","label":"通知还未领走时发送普通消息","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"user.count","label":"用户程序记下的结果个数","expected":20,"actual":20}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":14,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":14,"status":"PASS","checks":45,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":15,"lab":10,"group":"spawn","case_id":"spawn.repeated-foreground","name":"前台连续交接两次","variant":"c","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/C] 建主队列和备用队列
+[实验十/C 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/C] 再试主队列和备用队列
+[实验十/C] 通知还没取走，试发一条普通消息
+[实验十/C] 等子任务的退出通知
+[实验十/C] 在原队列上再启动一次
+[实验十/C 子任务] 收到 alpha、two words 和空串，返回 23
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=55834574848
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=47244640257
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=30
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.bound.queue","label":"用已经预约的队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.bound.parent","label":"同一父任务改用空的备用队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.reserved.send","label":"通知还未领走时发送普通消息","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.next.id=31
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.id","label":"再次启动，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.distinct","label":"两次启动的任务号不同","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.recv","label":"第二次启动后，领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.kind","label":"第二次启动后，通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.source","label":"第二次启动后，通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.status","label":"第二次启动后，通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.reason","label":"第二次启动后，通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.length","label":"第二次启动后，通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.reserved","label":"第二次启动后，通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.completion.payload","label":"第二次启动后，通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.sentinel.send","label":"第二次启动后，在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.sentinel.recv","label":"第二次启动后，从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.next.sentinel.value","label":"第二次启动后，下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"user.count","label":"用户程序记下的结果个数","expected":35,"actual":35}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":15,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":15,"status":"PASS","checks":60,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":16,"lab":10,"group":"spawn","case_id":"spawn.repeated-foreground","name":"前台连续交接两次","variant":"rust","phase":"main"}
+[实验十] 准备用户程序和启动参数
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"warm.create","label":"建立空地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"warm.destroy","label":"释放空地址空间","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"capacity.positive","label":"开始前能取得普通页","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"fixture.buffer","label":"分配输入缓冲区","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"fixture.input","label":"读到的输入字节数","expected":823296,"actual":823296}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"fs.mount","label":"挂载 MiniFS 镜像","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"fs.lookup","label":"在镜像中找到父程序","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"task.create","label":"用 create_args 创建用户任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"task.id","label":"创建成功时得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"task.space","label":"借用新任务的地址空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"result.alloc","label":"分配结果页","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"result.map","label":"把结果页映射到用户空间","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"result.zero","label":"为结果区清零的字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"stdin.owner","label":"把标准输入交给这个任务","expected":0,"actual":0}
+[实验十] 运行用户程序
+[实验十/Rust] 建主队列和备用队列
+[实验十/Rust 子任务] 收到 alpha、two words 和空串，返回 23
+[实验十/Rust] 再试主队列和备用队列
+[实验十/Rust] 通知还没取走，试发一条普通消息
+[实验十/Rust] 等子任务的退出通知
+[实验十/Rust] 在原队列上再启动一次
+[实验十/Rust 子任务] 收到 alpha、two words 和空串，返回 23
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"task.run","label":"运行到全部任务结束","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"result.copy","label":"回收前读回的结果区字节数","expected":536,"actual":536}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"user.entered","label":"用户程序已进入 main","expected":1279345208,"actual":1279345208}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.argc","label":"用户程序入口的 argc","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.argv","label":"参数指针与末尾空指针齐全","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.queue=60129542144
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.queue","label":"建立主队列，得到正的队列号","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.spare=51539607553
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.spare","label":"建立备用队列，得到正的队列号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.queues.distinct","label":"两条队列的号码不同","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.child.id=33
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.child.id","label":"启动子任务，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.bound.queue","label":"用已经预约的队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.bound.parent","label":"同一父任务改用空的备用队列再次启动","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.reserved.send","label":"通知还未领走时发送普通消息","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.recv","label":"领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.kind","label":"通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.source","label":"通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.status","label":"通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.reason","label":"通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.length","label":"通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.reserved","label":"通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.completion.payload","label":"通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.sentinel.send","label":"在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.sentinel.recv","label":"从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.sentinel.value","label":"下一条记录正是普通消息 n","expected":1,"actual":1}
+[OSLAB JUDGE FACT] u.next.id=34
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.id","label":"再次启动，得到正任务号","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.distinct","label":"两次启动的任务号不同","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.recv","label":"第二次启动后，领取退出通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.kind","label":"第二次启动后，通知的种类","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.source","label":"第二次启动后，通知来源与刚才启动的任务号相符","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.status","label":"第二次启动后，通知中的子任务退出状态","expected":23,"actual":23}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.reason","label":"第二次启动后，通知中的子任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.length","label":"第二次启动后，通知的载荷长度","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.reserved","label":"第二次启动后，通知的保留字段","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.completion.payload","label":"第二次启动后，通知末尾的 64 字节全为零","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.sentinel.send","label":"第二次启动后，在主队列上发送 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.sentinel.recv","label":"第二次启动后，从主队列读回 n","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.next.sentinel.value","label":"第二次启动后，下一条记录正是普通消息 n","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.spare.destroy","label":"删除备用队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"u.queue.destroy","label":"删除主队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"user.completed","label":"用户程序执行完最后一步","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"user.count","label":"用户程序记下的结果个数","expected":35,"actual":35}
+[实验十] 回收任务
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"task.join","label":"回收最初创建的任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"task.status","label":"最初创建的任务退出状态","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"task.reason","label":"最初创建的任务退出原因","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"stdin.release","label":"解除标准输入归属","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"fs.unmount","label":"卸载镜像","expected":0,"actual":0}
+[实验十] 清点可用的普通页，数完就归还。
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":16,"check_id":"capacity.restored","label":"结束后可以分配的普通页数","expected":40925,"actual":40925}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":16,"status":"PASS","checks":60,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":17,"lab":10,"group":"completion","case_id":"mq.completion-reservation","name":"回收子任务后再领取通知","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"bind","label":"绑定父任务、空队列和子任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"other","label":"父任务另外创建一个普通队列","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"forge","label":"向普通队列发送伪造的完成通知","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"close","label":"删除临时普通队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"reserved.send","label":"子任务运行时向已预约队列发送","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"reserved.null","label":"发送时先判断预约，再检查坏指针","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"reserved.recv","label":"子任务运行时用空指针接收","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"reserved.again","label":"失败接收后再次发送","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"ready.recv","label":"子任务回收后用空指针接收","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"ready.send","label":"通知尚未领走时发送","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"receive","label":"用完整缓冲区领取通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"completion","label":"子任务完成记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"ordinary.send","label":"领走通知后向原队列发送 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"ordinary.recv","label":"作为普通队列接收 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"ordinary","label":"普通记录 A 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"stale.destroy","label":"父任务退出后再删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"tasks.status","label":"子任务返回 23、父任务返回 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":17,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":17,"status":"PASS","checks":21,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":18,"lab":10,"group":"completion","case_id":"mq.completion-reservation","name":"回收子任务后再领取通知","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"bind","label":"绑定父任务、空队列和子任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"other","label":"父任务另外创建一个普通队列","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"forge","label":"向普通队列发送伪造的完成通知","expected":-22,"actual":-22}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"close","label":"删除临时普通队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"reserved.send","label":"子任务运行时向已预约队列发送","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"reserved.null","label":"发送时先判断预约，再检查坏指针","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"reserved.recv","label":"子任务运行时用空指针接收","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"reserved.again","label":"失败接收后再次发送","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"ready.recv","label":"子任务回收后用空指针接收","expected":-14,"actual":-14}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"ready.send","label":"通知尚未领走时发送","expected":-16,"actual":-16}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"receive","label":"用完整缓冲区领取通知","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"completion","label":"子任务完成记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"ordinary.send","label":"领走通知后向原队列发送 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"ordinary.recv","label":"作为普通队列接收 A","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"ordinary","label":"普通记录 A 中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"stale.destroy","label":"父任务退出后再删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"tasks.status","label":"子任务返回 23、父任务返回 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":18,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":18,"status":"PASS","checks":21,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":19,"lab":10,"group":"completion","case_id":"mq.completion-cancel","name":"父任务删除队列，子任务继续执行","variant":"C","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"bind","label":"绑定父任务、空队列和子任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"destroy","label":"子任务仍存活时删除完成队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"reuse","label":"复用同一个槽并把代次加一","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"stale.recv","label":"在子任务回收后用旧 ID 接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"intact","label":"旧 ID 接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"send","label":"新队列中 16 次普通发送的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"full","label":"第 17 条普通消息的发送返回值","expected":-11,"actual":-11}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"receive","label":"新队列中 16 次普通接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"records","label":"按 0 到 15 读出的记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"close","label":"删除新队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"stale.destroy","label":"再次删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"tasks.status","label":"子任务返回 23、父任务返回 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":19,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":19,"status":"PASS","checks":16,"detail":""}
+
+@@OSLAB-JUDGE {"schema_version":2,"event":"begin","attempt":20,"lab":10,"group":"completion","case_id":"mq.completion-cancel","name":"父任务删除队列，子任务继续执行","variant":"Rust","phase":"main"}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"bind","label":"绑定父任务、空队列和子任务","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"destroy","label":"子任务仍存活时删除完成队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"reuse","label":"复用同一个槽并把代次加一","expected":1,"actual":1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"stale.recv","label":"在子任务回收后用旧 ID 接收","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"intact","label":"旧 ID 接收区首个被改写字节的偏移（-1 表示未改动）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"send","label":"新队列中 16 次普通发送的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"full","label":"第 17 条普通消息的发送返回值","expected":-11,"actual":-11}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"receive","label":"新队列中 16 次普通接收的返回值","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"records","label":"按 0 到 15 读出的记录中首个错误字节的偏移（-1 表示相同）","expected":-1,"actual":-1}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"close","label":"删除新队列","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"stale.destroy","label":"再次删除原队列","expected":-43,"actual":-43}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"tasks.created","label":"创建成功的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"tasks.joined","label":"成功回收的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"tasks.normal","label":"正常退出的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"tasks.status","label":"子任务返回 23、父任务返回 0 的任务数","expected":2,"actual":2}
+@@OSLAB-JUDGE {"schema_version":2,"event":"check","attempt":20,"check_id":"cleanup.queues","label":"最后由内核删除的队列数","expected":0,"actual":0}
+@@OSLAB-JUDGE {"schema_version":2,"event":"end","attempt":20,"status":"PASS","checks":16,"detail":""}

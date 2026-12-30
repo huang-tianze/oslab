@@ -23,8 +23,10 @@ pub mod oslab_wrapper;
 pub mod page;
 pub mod process;
 pub mod scheduler;
+mod spawn;
 pub mod switch;
 pub mod task;
+mod teaching;
 pub mod timer;
 
 pub use isa::*;
@@ -49,6 +51,37 @@ macro_rules! static_assert {
     }
 }
 
+fn run_shell() -> Result<(), i32> {
+    let shell = spawn::from_file(&["shell"], scheduler::Launch::Joinable)?;
+    let owner_rc = scheduler::set_stdin_owner(shell);
+    let (mut status, mut reason) = (0, 0);
+    let rc = unsafe { lab_api::oslab_task_join(shell, &mut status, &mut reason) };
+    if rc != 0 {
+        return Err(rc);
+    }
+    let _ = console::oslab_println!("shell reason={} status={}", reason, status);
+    if owner_rc != 0 {
+        return Err(owner_rc);
+    }
+    Ok(())
+}
+
+fn shell_session() -> Result<(), i32> {
+    unsafe extern "C" {
+        static mut __ramdisk_start: u8;
+        static __ramdisk_used_end: u8;
+    }
+    let start = &raw mut __ramdisk_start;
+    let end = &raw const __ramdisk_used_end;
+    let rc = fs::mount(start, (end as usize - start as usize) as u64);
+    if rc != 0 {
+        return Err(rc);
+    }
+    let session = unsafe { teaching::run("files") }.and_then(|()| run_shell());
+    let end = fs::unmount();
+    session.and(if end == 0 { Ok(()) } else { Err(end) })
+}
+
 /// 汇编启动时已启用 Sv39，准备好内核栈和内核堆。
 /// 函数签名中的 `!` 表示它不会返回给启动代码。
 #[unsafe(no_mangle)]
@@ -57,9 +90,13 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init();
     irq::init_timer();
 
-    unsafe {
-        lab_api::oslab_judge_lab_8_testcase();
-        lab_api::oslab_judge_lab_9_testcase();
+    // interactive shell, make build OSLAB_SHELL=1 && make run
+    if option_env!("OSLAB_SHELL") == Some("1") {
+        if let Err(rc) = shell_session() {
+            let _ = console::oslab_println!("session error={}", rc);
+        }
+    } else {
+        unsafe { lab_api::oslab_judge_lab_10_testcase() };
     }
 
     console::flush();

@@ -1,0 +1,884 @@
+{"offset": 3602, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 10, "group": "app-abi", "case_id": "app-abi.argv-completion", "name": "启动参数有错以后再试一次", "variant": "c", "phase": "main"}
+{"offset": 3849, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 3993, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 4196, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 4352, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 4499, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 4658, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 4798, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 4946, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 5103, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 5255, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 5407, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 5546, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 5701, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 5858, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 6202, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 6349, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 6512, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 6680, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 1, "actual": 1}
+{"offset": 6824, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 7016, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 7174, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.write.badfd", "label": "写描述符 3", "expected": -9, "actual": -9}
+{"offset": 7315, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.missing", "label": "启动不存在的程序", "expected": -2, "actual": -2}
+{"offset": 7468, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.argc", "label": "传入 argc=0", "expected": -22, "actual": -22}
+{"offset": 7609, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.unneeded", "label": "仅有程序名，参数表地址却非零", "expected": -22, "actual": -22}
+{"offset": 7783, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.reserved", "label": "参数描述符的保留字段非零", "expected": -22, "actual": -22}
+{"offset": 7951, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.encoding", "label": "只给出“中”的前两个 UTF-8 字节", "expected": -22, "actual": -22}
+{"offset": 8126, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.embedded", "label": "参数正文中间含有零字节", "expected": -22, "actual": -22}
+{"offset": 8291, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.long", "label": "一个参数长 256 字节", "expected": -36, "actual": -36}
+{"offset": 8445, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.table", "label": "描述符本身只有前 8 字节可读", "expected": -14, "actual": -14}
+{"offset": 8613, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.bytes", "label": "描述符可读，所指的五字节参数跨过栈顶", "expected": -14, "actual": -14}
+{"offset": 8796, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.spawn.overflow", "label": "参数地址加长度时溢出", "expected": -75, "actual": -75}
+{"offset": 8958, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.file.missing", "label": "读取不存在的文件", "expected": -2, "actual": -2}
+{"offset": 9110, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.wait.log", "label": "父任务写完启动提示", "expected": 1, "actual": 1}
+{"offset": 9291, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 9449, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 9596, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 9740, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 9916, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 37, "actual": 37}
+{"offset": 10082, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 10246, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 10398, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 10552, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 10718, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 10860, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "u.done.log", "label": "父任务写完接收提示", "expected": 1, "actual": 1}
+{"offset": 11009, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 11168, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 27, "actual": 27}
+{"offset": 11350, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 11498, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 11654, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 11810, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 11959, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 12151, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 12324, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 52, "detail": ""}
+{"offset": 12426, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 10, "group": "app-abi", "case_id": "app-abi.argv-completion", "name": "启动参数有错以后再试一次", "variant": "rust", "phase": "main"}
+{"offset": 12676, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 12820, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 13023, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 13179, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 13326, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 13485, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 13625, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 13773, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 13930, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 14082, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 14234, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 14373, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 14528, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 14685, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 15038, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 15185, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 15348, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 15516, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 1, "actual": 1}
+{"offset": 15660, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 15852, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 16010, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.write.badfd", "label": "写描述符 3", "expected": -9, "actual": -9}
+{"offset": 16151, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.missing", "label": "启动不存在的程序", "expected": -2, "actual": -2}
+{"offset": 16304, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.argc", "label": "传入 argc=0", "expected": -22, "actual": -22}
+{"offset": 16445, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.unneeded", "label": "仅有程序名，参数表地址却非零", "expected": -22, "actual": -22}
+{"offset": 16619, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.reserved", "label": "参数描述符的保留字段非零", "expected": -22, "actual": -22}
+{"offset": 16787, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.encoding", "label": "只给出“中”的前两个 UTF-8 字节", "expected": -22, "actual": -22}
+{"offset": 16962, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.embedded", "label": "参数正文中间含有零字节", "expected": -22, "actual": -22}
+{"offset": 17127, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.long", "label": "一个参数长 256 字节", "expected": -36, "actual": -36}
+{"offset": 17281, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.table", "label": "描述符本身只有前 8 字节可读", "expected": -14, "actual": -14}
+{"offset": 17449, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.bytes", "label": "描述符可读，所指的五字节参数跨过栈顶", "expected": -14, "actual": -14}
+{"offset": 17632, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.spawn.overflow", "label": "参数地址加长度时溢出", "expected": -75, "actual": -75}
+{"offset": 17794, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.file.missing", "label": "读取不存在的文件", "expected": -2, "actual": -2}
+{"offset": 17946, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.wait.log", "label": "父任务写完启动提示", "expected": 1, "actual": 1}
+{"offset": 18127, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 18285, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 18432, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 18576, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 18752, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 41, "actual": 41}
+{"offset": 18918, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 19082, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 19234, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 19388, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 19554, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 19696, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "u.done.log", "label": "父任务写完接收提示", "expected": 1, "actual": 1}
+{"offset": 19845, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 20004, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 27, "actual": 27}
+{"offset": 20186, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 20334, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 20490, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 20646, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 20795, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 20987, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 21160, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 52, "detail": ""}
+{"offset": 21262, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 10, "group": "app-abi", "case_id": "app-abi.foreground-byte", "name": "回显一个 X", "variant": "c", "phase": "main"}
+{"offset": 21487, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 21631, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 21834, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 21990, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 22137, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 13776, "actual": 13776}
+{"offset": 22294, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 22451, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 22603, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 22755, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 22894, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 23049, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 23206, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 23424, "schema_version": 2, "event": "input", "attempt": 3, "device": "uart", "hex": "58"}
+{"offset": 23514, "schema_version": 2, "event": "output_begin", "attempt": 3, "index": 1, "expected_hex": "58"}
+{"offset": 23614, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "output.bytes.1", "label": "串口输出", "expected": "58", "actual": "58", "source": "output-window-oracle"}
+{"offset": 23614, "schema_version": 2, "event": "output_end", "attempt": 3, "index": 1}
+{"offset": 23693, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 23840, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 24003, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 24171, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 1, "actual": 1}
+{"offset": 24315, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 24469, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "u.read.badfd", "label": "读描述符 3", "expected": -9, "actual": -9}
+{"offset": 24609, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "u.read.count", "label": "从标准输入读到的字节数", "expected": 1, "actual": 1}
+{"offset": 24766, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "u.read.byte", "label": "读到的字符 X", "expected": 88, "actual": 88}
+{"offset": 24908, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "u.write.count", "label": "写到标准输出的字节数", "expected": 1, "actual": 1}
+{"offset": 25063, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 25222, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 6, "actual": 6}
+{"offset": 25402, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 25550, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 25706, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 25862, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 26069, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 26242, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 29, "detail": ""}
+{"offset": 26344, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 10, "group": "app-abi", "case_id": "app-abi.foreground-byte", "name": "回显一个 X", "variant": "rust", "phase": "main"}
+{"offset": 26572, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 26716, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 26919, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 27075, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 27222, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 7896, "actual": 7896}
+{"offset": 27377, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 27534, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 27686, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 27838, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 27977, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 28132, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 28289, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 28507, "schema_version": 2, "event": "input", "attempt": 4, "device": "uart", "hex": "58"}
+{"offset": 28597, "schema_version": 2, "event": "output_begin", "attempt": 4, "index": 1, "expected_hex": "58"}
+{"offset": 28697, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "output.bytes.1", "label": "串口输出", "expected": "58", "actual": "58", "source": "output-window-oracle"}
+{"offset": 28697, "schema_version": 2, "event": "output_end", "attempt": 4, "index": 1}
+{"offset": 28776, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 28923, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 29086, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 29254, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 1, "actual": 1}
+{"offset": 29398, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 29552, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "u.read.badfd", "label": "读描述符 3", "expected": -9, "actual": -9}
+{"offset": 29692, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "u.read.count", "label": "从标准输入读到的字节数", "expected": 1, "actual": 1}
+{"offset": 29849, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "u.read.byte", "label": "读到的字符 X", "expected": 88, "actual": 88}
+{"offset": 29991, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "u.write.count", "label": "写到标准输出的字节数", "expected": 1, "actual": 1}
+{"offset": 30146, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 30305, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 6, "actual": 6}
+{"offset": 30485, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 30633, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 30789, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 30945, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 31152, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 31325, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 29, "detail": ""}
+{"offset": 31427, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 10, "group": "spawn", "case_id": "spawn.multi-argv", "name": "空串、空格和 4096 字节的参数", "variant": "c", "phase": "main"}
+{"offset": 31668, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 31812, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 32015, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 32171, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 32318, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 32477, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 32617, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 32765, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 32922, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 33074, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 33226, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 33365, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 33520, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 33677, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 34019, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 34166, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 34329, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 34497, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 34641, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 34834, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 35030, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 35191, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 35379, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 35537, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 35684, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 35828, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 36004, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 36170, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 36334, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 36486, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 36640, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 36806, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 36956, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 37103, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 37266, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.argc", "label": "33 项共 4096 字节", "expected": -7, "actual": -7}
+{"offset": 37413, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.total", "label": "32 项共 4097 字节", "expected": -7, "actual": -7}
+{"offset": 37593, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.id", "label": "32 项共 4096 字节，应取得正任务号", "expected": 1, "actual": 1}
+{"offset": 37760, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.recv", "label": "32 项参数，领取退出通知", "expected": 0, "actual": 0}
+{"offset": 37928, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.kind", "label": "32 项参数，通知的种类", "expected": 2, "actual": 2}
+{"offset": 38093, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.source", "label": "32 项参数，通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 38290, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.status", "label": "32 项参数，通知中的子任务退出状态", "expected": 32, "actual": 32}
+{"offset": 38477, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.reason", "label": "32 项参数，通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 38662, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.length", "label": "32 项参数，通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 38835, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.reserved", "label": "32 项参数，通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 39010, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.limit.completion.payload", "label": "32 项参数，通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 39197, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 39342, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 39484, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 39643, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 30, "actual": 30}
+{"offset": 39825, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 39973, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 40129, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 40285, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 40434, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 40626, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 40799, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 55, "detail": ""}
+{"offset": 40901, "schema_version": 2, "event": "begin", "attempt": 6, "lab": 10, "group": "spawn", "case_id": "spawn.multi-argv", "name": "空串、空格和 4096 字节的参数", "variant": "rust", "phase": "main"}
+{"offset": 41145, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 41289, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 41492, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 41648, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 41795, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 41954, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 42094, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 42242, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 42399, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 42551, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 42703, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 42842, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 42997, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 43154, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 43505, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 43652, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 43815, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 43983, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 44127, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 44320, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 44516, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 44677, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 44866, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 45024, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 45171, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 45315, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 45491, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 45657, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 45821, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 45973, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 46127, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 46293, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 46443, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 46590, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 46753, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.argc", "label": "33 项共 4096 字节", "expected": -7, "actual": -7}
+{"offset": 46900, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.total", "label": "32 项共 4097 字节", "expected": -7, "actual": -7}
+{"offset": 47081, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.id", "label": "32 项共 4096 字节，应取得正任务号", "expected": 1, "actual": 1}
+{"offset": 47248, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.recv", "label": "32 项参数，领取退出通知", "expected": 0, "actual": 0}
+{"offset": 47416, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.kind", "label": "32 项参数，通知的种类", "expected": 2, "actual": 2}
+{"offset": 47581, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.source", "label": "32 项参数，通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 47778, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.status", "label": "32 项参数，通知中的子任务退出状态", "expected": 32, "actual": 32}
+{"offset": 47965, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.reason", "label": "32 项参数，通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 48150, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.length", "label": "32 项参数，通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 48323, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.reserved", "label": "32 项参数，通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 48498, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.limit.completion.payload", "label": "32 项参数，通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 48685, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 48830, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 48972, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 49131, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 30, "actual": 30}
+{"offset": 49313, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 49461, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 49617, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 49773, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 49922, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 50114, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 50287, "schema_version": 2, "event": "end", "attempt": 6, "status": "PASS", "checks": 55, "detail": ""}
+{"offset": 50389, "schema_version": 2, "event": "begin", "attempt": 7, "lab": 10, "group": "spawn", "case_id": "spawn.queue-owner", "name": "借别人的队列启动程序", "variant": "c", "phase": "main"}
+{"offset": 50622, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 50766, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 50969, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 51125, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 51272, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 51431, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 51571, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 51719, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 51876, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 52028, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 52180, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 52319, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 52474, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 52631, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 53013, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 53160, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 53323, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 53491, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 53635, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 53828, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 54025, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 54186, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 54375, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 54533, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 54680, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 54824, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 55000, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 0, "actual": 0}
+{"offset": 55164, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 55328, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 55480, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 55634, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 55800, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 55950, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 56097, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 56260, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.spare.send", "label": "在备用队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 56410, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.spare.recv", "label": "从备用队列读回 n", "expected": 0, "actual": 0}
+{"offset": 56557, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.spare.value", "label": "备用队列中只有刚才发的 n", "expected": 1, "actual": 1}
+{"offset": 56717, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 56862, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 57004, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 57163, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 22, "actual": 22}
+{"offset": 57345, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 57493, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 57649, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 57805, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 57954, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 58146, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 58319, "schema_version": 2, "event": "end", "attempt": 7, "status": "PASS", "checks": 47, "detail": ""}
+{"offset": 58421, "schema_version": 2, "event": "begin", "attempt": 8, "lab": 10, "group": "spawn", "case_id": "spawn.queue-owner", "name": "借别人的队列启动程序", "variant": "rust", "phase": "main"}
+{"offset": 58657, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 58801, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 59004, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 59160, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 59307, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 59466, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 59606, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 59754, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 59911, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 60063, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 60215, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 60354, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 60509, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 60666, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 61060, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 61207, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 61370, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 61538, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 61682, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 61875, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 62072, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 62233, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 62422, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 62580, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 62727, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 62871, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 63047, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 0, "actual": 0}
+{"offset": 63211, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 63375, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 63527, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 63681, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 63847, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 63997, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 64144, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 64307, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.spare.send", "label": "在备用队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 64457, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.spare.recv", "label": "从备用队列读回 n", "expected": 0, "actual": 0}
+{"offset": 64604, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.spare.value", "label": "备用队列中只有刚才发的 n", "expected": 1, "actual": 1}
+{"offset": 64764, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 64909, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 65051, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 65210, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 22, "actual": 22}
+{"offset": 65392, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 65540, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 65696, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 65852, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 66001, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 66193, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 66366, "schema_version": 2, "event": "end", "attempt": 8, "status": "PASS", "checks": 47, "detail": ""}
+{"offset": 66468, "schema_version": 2, "event": "begin", "attempt": 9, "lab": 10, "group": "spawn", "case_id": "spawn.queue-empty", "name": "完成队列里已有一条消息", "variant": "c", "phase": "main"}
+{"offset": 66704, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 66848, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 67051, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 67207, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 67354, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 67513, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 67653, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 67801, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 67958, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 68110, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 68262, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 68401, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 68556, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 68713, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 69117, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 69264, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 69427, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 69595, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 69739, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 69932, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 70129, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 70290, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 70446, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.full.send", "label": "在启动前放入一条普通消息", "expected": 0, "actual": 0}
+{"offset": 70605, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.full.reject", "label": "队列非空时调用 spawn", "expected": -16, "actual": -16}
+{"offset": 70761, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.full.recv", "label": "启动失败后从原队列接收", "expected": 0, "actual": 0}
+{"offset": 70917, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.full.preserved", "label": "队首仍是启动前发的 n", "expected": 1, "actual": 1}
+{"offset": 71107, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 71265, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 71412, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 71556, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 71732, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 71898, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 72062, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 72214, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 72368, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 72534, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 72684, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 72831, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 72994, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 73139, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 73281, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 73440, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 23, "actual": 23}
+{"offset": 73622, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 73770, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 73926, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 74082, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 74231, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 74423, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 74596, "schema_version": 2, "event": "end", "attempt": 9, "status": "PASS", "checks": 48, "detail": ""}
+{"offset": 74698, "schema_version": 2, "event": "begin", "attempt": 10, "lab": 10, "group": "spawn", "case_id": "spawn.queue-empty", "name": "完成队列里已有一条消息", "variant": "rust", "phase": "main"}
+{"offset": 74938, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 75083, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 75287, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 75444, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 75592, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 75752, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 75893, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 76042, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 76200, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 76353, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 76506, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 76646, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 76802, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 76960, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 77377, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 77525, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 77689, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 77858, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 78003, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 78197, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 78395, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 78557, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 78714, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.full.send", "label": "在启动前放入一条普通消息", "expected": 0, "actual": 0}
+{"offset": 78874, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.full.reject", "label": "队列非空时调用 spawn", "expected": -16, "actual": -16}
+{"offset": 79031, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.full.recv", "label": "启动失败后从原队列接收", "expected": 0, "actual": 0}
+{"offset": 79188, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.full.preserved", "label": "队首仍是启动前发的 n", "expected": 1, "actual": 1}
+{"offset": 79379, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 79538, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 79686, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 79831, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 80008, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 80175, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 80340, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 80493, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 80648, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 80815, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 80966, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 81114, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 81278, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 81424, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 81567, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 81727, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 23, "actual": 23}
+{"offset": 81910, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 82059, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 82216, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 82373, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 82523, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 82716, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 82890, "schema_version": 2, "event": "end", "attempt": 10, "status": "PASS", "checks": 48, "detail": ""}
+{"offset": 82993, "schema_version": 2, "event": "begin", "attempt": 11, "lab": 10, "group": "spawn", "case_id": "spawn.queue-unbound", "name": "有子任务时换队列再试", "variant": "c", "phase": "main"}
+{"offset": 83229, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 83374, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 83578, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 83735, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 83883, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 84043, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 84184, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 84333, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 84491, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 84644, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 84797, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 84937, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 85093, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 85251, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 85639, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 85787, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 85951, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 86120, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 86265, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 86459, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 86657, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 86819, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 87009, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 87168, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.bound.queue", "label": "用已经预约的队列再次启动", "expected": -16, "actual": -16}
+{"offset": 87334, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.bound.parent", "label": "同一父任务改用空的备用队列再次启动", "expected": -16, "actual": -16}
+{"offset": 87516, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 87664, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 87809, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 87986, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 88153, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 88318, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 88471, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 88626, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 88793, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 88944, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 89092, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 89256, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 89402, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 89545, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 89705, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 21, "actual": 21}
+{"offset": 89888, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 90037, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 90194, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 90351, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 90501, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 90694, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 90868, "schema_version": 2, "event": "end", "attempt": 11, "status": "PASS", "checks": 46, "detail": ""}
+{"offset": 90971, "schema_version": 2, "event": "begin", "attempt": 12, "lab": 10, "group": "spawn", "case_id": "spawn.queue-unbound", "name": "有子任务时换队列再试", "variant": "rust", "phase": "main"}
+{"offset": 91210, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 91355, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 91559, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 91716, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 91864, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 92024, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 92165, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 92314, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 92472, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 92625, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 92778, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 92918, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 93074, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 93232, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 93632, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 93780, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 93944, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 94113, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 94258, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 94452, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 94650, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 94812, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 95002, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 95161, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.bound.queue", "label": "用已经预约的队列再次启动", "expected": -16, "actual": -16}
+{"offset": 95327, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.bound.parent", "label": "同一父任务改用空的备用队列再次启动", "expected": -16, "actual": -16}
+{"offset": 95509, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 95657, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 95802, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 95979, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 96146, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 96311, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 96464, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 96619, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 96786, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 96937, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 97085, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 97249, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 97395, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 97538, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 97698, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 21, "actual": 21}
+{"offset": 97881, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 98030, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 98187, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 98344, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 98494, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 98687, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 98861, "schema_version": 2, "event": "end", "attempt": 12, "status": "PASS", "checks": 46, "detail": ""}
+{"offset": 98964, "schema_version": 2, "event": "begin", "attempt": 13, "lab": 10, "group": "spawn", "case_id": "spawn.reserved-send", "name": "等子任务退出时发送普通消息", "variant": "c", "phase": "main"}
+{"offset": 99209, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 99354, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 99558, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 99715, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 99863, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 100023, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 100164, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 100313, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 100471, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 100624, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 100777, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 100917, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 101073, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 101231, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 101634, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 101782, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 101946, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 102115, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 102260, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 102454, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 102652, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 102814, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 103004, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 103163, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.reserved.send", "label": "通知还未领走时发送普通消息", "expected": -16, "actual": -16}
+{"offset": 103334, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 103482, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 103627, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 103804, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 103971, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 104136, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 104289, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 104444, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 104611, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 104762, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 104910, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 105074, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 105220, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 105363, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 105523, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 20, "actual": 20}
+{"offset": 105706, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 105855, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 106012, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 106169, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 106319, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 106512, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 106686, "schema_version": 2, "event": "end", "attempt": 13, "status": "PASS", "checks": 45, "detail": ""}
+{"offset": 106789, "schema_version": 2, "event": "begin", "attempt": 14, "lab": 10, "group": "spawn", "case_id": "spawn.reserved-send", "name": "等子任务退出时发送普通消息", "variant": "rust", "phase": "main"}
+{"offset": 107037, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 107182, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 107386, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 107543, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 107691, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 107851, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 107992, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 108141, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 108299, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 108452, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 108605, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 108745, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 108901, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 109059, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 109474, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 109622, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 109786, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 109955, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 110100, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 110294, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 110492, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 110654, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 110844, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 111003, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.reserved.send", "label": "通知还未领走时发送普通消息", "expected": -16, "actual": -16}
+{"offset": 111174, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 111322, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 111467, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 111644, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 111811, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 111976, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 112129, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 112284, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 112451, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 112602, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 112750, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 112914, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 113060, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 113203, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 113363, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 20, "actual": 20}
+{"offset": 113546, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 113695, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 113852, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 114009, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 114159, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 114352, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 114526, "schema_version": 2, "event": "end", "attempt": 14, "status": "PASS", "checks": 45, "detail": ""}
+{"offset": 114629, "schema_version": 2, "event": "begin", "attempt": 15, "lab": 10, "group": "spawn", "case_id": "spawn.repeated-foreground", "name": "前台连续交接两次", "variant": "c", "phase": "main"}
+{"offset": 114865, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 115010, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 115214, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 115371, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 115519, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 115679, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 115820, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 115969, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 116127, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 116280, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 116433, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 116573, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 116729, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 116887, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 117451, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 117599, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 117763, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 117932, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 118077, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 118271, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 118469, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 118631, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 118821, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 118980, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.bound.queue", "label": "用已经预约的队列再次启动", "expected": -16, "actual": -16}
+{"offset": 119146, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.bound.parent", "label": "同一父任务改用空的备用队列再次启动", "expected": -16, "actual": -16}
+{"offset": 119328, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.reserved.send", "label": "通知还未领走时发送普通消息", "expected": -16, "actual": -16}
+{"offset": 119499, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 119647, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 119792, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 119969, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 120136, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 120301, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 120454, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 120609, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 120776, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 120927, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 121075, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 121271, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.id", "label": "再次启动，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 121426, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.distinct", "label": "两次启动的任务号不同", "expected": 1, "actual": 1}
+{"offset": 121584, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.recv", "label": "第二次启动后，领取退出通知", "expected": 0, "actual": 0}
+{"offset": 121758, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.kind", "label": "第二次启动后，通知的种类", "expected": 2, "actual": 2}
+{"offset": 121929, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.source", "label": "第二次启动后，通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 122132, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.status", "label": "第二次启动后，通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 122325, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.reason", "label": "第二次启动后，通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 122516, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.length", "label": "第二次启动后，通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 122695, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.reserved", "label": "第二次启动后，通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 122876, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.completion.payload", "label": "第二次启动后，通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 123069, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.sentinel.send", "label": "第二次启动后，在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 123246, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.sentinel.recv", "label": "第二次启动后，从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 123420, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.next.sentinel.value", "label": "第二次启动后，下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 123610, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 123756, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 123899, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 124059, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 35, "actual": 35}
+{"offset": 124242, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 124391, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 124548, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 124705, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 124855, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 125048, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 125222, "schema_version": 2, "event": "end", "attempt": 15, "status": "PASS", "checks": 60, "detail": ""}
+{"offset": 125325, "schema_version": 2, "event": "begin", "attempt": 16, "lab": 10, "group": "spawn", "case_id": "spawn.repeated-foreground", "name": "前台连续交接两次", "variant": "rust", "phase": "main"}
+{"offset": 125564, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "warm.create", "label": "建立空地址空间", "expected": 0, "actual": 0}
+{"offset": 125709, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "warm.destroy", "label": "释放空地址空间", "expected": 0, "actual": 0}
+{"offset": 125913, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "capacity.positive", "label": "开始前能取得普通页", "expected": 1, "actual": 1}
+{"offset": 126070, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fixture.buffer", "label": "分配输入缓冲区", "expected": 1, "actual": 1}
+{"offset": 126218, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fixture.input", "label": "读到的输入字节数", "expected": 823296, "actual": 823296}
+{"offset": 126378, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fs.mount", "label": "挂载 MiniFS 镜像", "expected": 0, "actual": 0}
+{"offset": 126519, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fs.lookup", "label": "在镜像中找到父程序", "expected": 0, "actual": 0}
+{"offset": 126668, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.create", "label": "用 create_args 创建用户任务", "expected": 0, "actual": 0}
+{"offset": 126826, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.id", "label": "创建成功时得到正任务号", "expected": 1, "actual": 1}
+{"offset": 126979, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.space", "label": "借用新任务的地址空间", "expected": 0, "actual": 0}
+{"offset": 127132, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "result.alloc", "label": "分配结果页", "expected": 0, "actual": 0}
+{"offset": 127272, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "result.map", "label": "把结果页映射到用户空间", "expected": 0, "actual": 0}
+{"offset": 127428, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "result.zero", "label": "为结果区清零的字节数", "expected": 536, "actual": 536}
+{"offset": 127586, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "stdin.owner", "label": "把标准输入交给这个任务", "expected": 0, "actual": 0}
+{"offset": 128171, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.run", "label": "运行到全部任务结束", "expected": 0, "actual": 0}
+{"offset": 128319, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "result.copy", "label": "回收前读回的结果区字节数", "expected": 536, "actual": 536}
+{"offset": 128483, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "user.entered", "label": "用户程序已进入 main", "expected": 1279345208, "actual": 1279345208}
+{"offset": 128652, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.argc", "label": "用户程序入口的 argc", "expected": 2, "actual": 2}
+{"offset": 128797, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.argv", "label": "参数指针与末尾空指针齐全", "expected": 1, "actual": 1}
+{"offset": 128991, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.queue", "label": "建立主队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 129189, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.spare", "label": "建立备用队列，得到正的队列号", "expected": 1, "actual": 1}
+{"offset": 129351, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.queues.distinct", "label": "两条队列的号码不同", "expected": 1, "actual": 1}
+{"offset": 129541, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.child.id", "label": "启动子任务，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 129700, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.bound.queue", "label": "用已经预约的队列再次启动", "expected": -16, "actual": -16}
+{"offset": 129866, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.bound.parent", "label": "同一父任务改用空的备用队列再次启动", "expected": -16, "actual": -16}
+{"offset": 130048, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.reserved.send", "label": "通知还未领走时发送普通消息", "expected": -16, "actual": -16}
+{"offset": 130219, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.recv", "label": "领取退出通知", "expected": 0, "actual": 0}
+{"offset": 130367, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.kind", "label": "通知的种类", "expected": 2, "actual": 2}
+{"offset": 130512, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.source", "label": "通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 130689, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.status", "label": "通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 130856, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.reason", "label": "通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 131021, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.length", "label": "通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 131174, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.reserved", "label": "通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 131329, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.completion.payload", "label": "通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 131496, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.sentinel.send", "label": "在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 131647, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.sentinel.recv", "label": "从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 131795, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.sentinel.value", "label": "下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 131991, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.id", "label": "再次启动，得到正任务号", "expected": 1, "actual": 1}
+{"offset": 132146, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.distinct", "label": "两次启动的任务号不同", "expected": 1, "actual": 1}
+{"offset": 132304, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.recv", "label": "第二次启动后，领取退出通知", "expected": 0, "actual": 0}
+{"offset": 132478, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.kind", "label": "第二次启动后，通知的种类", "expected": 2, "actual": 2}
+{"offset": 132649, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.source", "label": "第二次启动后，通知来源与刚才启动的任务号相符", "expected": 1, "actual": 1}
+{"offset": 132852, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.status", "label": "第二次启动后，通知中的子任务退出状态", "expected": 23, "actual": 23}
+{"offset": 133045, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.reason", "label": "第二次启动后，通知中的子任务退出原因", "expected": 1, "actual": 1}
+{"offset": 133236, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.length", "label": "第二次启动后，通知的载荷长度", "expected": 0, "actual": 0}
+{"offset": 133415, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.reserved", "label": "第二次启动后，通知的保留字段", "expected": 0, "actual": 0}
+{"offset": 133596, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.completion.payload", "label": "第二次启动后，通知末尾的 64 字节全为零", "expected": 1, "actual": 1}
+{"offset": 133789, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.sentinel.send", "label": "第二次启动后，在主队列上发送 n", "expected": 0, "actual": 0}
+{"offset": 133966, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.sentinel.recv", "label": "第二次启动后，从主队列读回 n", "expected": 0, "actual": 0}
+{"offset": 134140, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.next.sentinel.value", "label": "第二次启动后，下一条记录正是普通消息 n", "expected": 1, "actual": 1}
+{"offset": 134330, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.spare.destroy", "label": "删除备用队列", "expected": 0, "actual": 0}
+{"offset": 134476, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "u.queue.destroy", "label": "删除主队列", "expected": 0, "actual": 0}
+{"offset": 134619, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "user.completed", "label": "用户程序执行完最后一步", "expected": 1, "actual": 1}
+{"offset": 134779, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "user.count", "label": "用户程序记下的结果个数", "expected": 35, "actual": 35}
+{"offset": 134962, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.join", "label": "回收最初创建的任务", "expected": 0, "actual": 0}
+{"offset": 135111, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.status", "label": "最初创建的任务退出状态", "expected": 0, "actual": 0}
+{"offset": 135268, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.reason", "label": "最初创建的任务退出原因", "expected": 1, "actual": 1}
+{"offset": 135425, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "stdin.release", "label": "解除标准输入归属", "expected": 0, "actual": 0}
+{"offset": 135575, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "fs.unmount", "label": "卸载镜像", "expected": 0, "actual": 0}
+{"offset": 135768, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "capacity.restored", "label": "结束后可以分配的普通页数", "expected": 40925, "actual": 40925}
+{"offset": 135942, "schema_version": 2, "event": "end", "attempt": 16, "status": "PASS", "checks": 60, "detail": ""}
+{"offset": 136045, "schema_version": 2, "event": "begin", "attempt": 17, "lab": 10, "group": "completion", "case_id": "mq.completion-reservation", "name": "回收子任务后再领取通知", "variant": "C", "phase": "main"}
+{"offset": 136249, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "bind", "label": "绑定父任务、空队列和子任务", "expected": 0, "actual": 0}
+{"offset": 136405, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "other", "label": "父任务另外创建一个普通队列", "expected": 1, "actual": 1}
+{"offset": 136562, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "forge", "label": "向普通队列发送伪造的完成通知", "expected": -22, "actual": -22}
+{"offset": 136726, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "close", "label": "删除临时普通队列", "expected": 0, "actual": 0}
+{"offset": 136868, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "reserved.send", "label": "子任务运行时向已预约队列发送", "expected": -16, "actual": -16}
+{"offset": 137040, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "reserved.null", "label": "发送时先判断预约，再检查坏指针", "expected": -16, "actual": -16}
+{"offset": 137215, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "reserved.recv", "label": "子任务运行时用空指针接收", "expected": -14, "actual": -14}
+{"offset": 137381, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "reserved.again", "label": "失败接收后再次发送", "expected": -16, "actual": -16}
+{"offset": 137539, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "ready.recv", "label": "子任务回收后用空指针接收", "expected": -14, "actual": -14}
+{"offset": 137702, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "ready.send", "label": "通知尚未领走时发送", "expected": -16, "actual": -16}
+{"offset": 137856, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "receive", "label": "用完整缓冲区领取通知", "expected": 0, "actual": 0}
+{"offset": 138006, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "completion", "label": "子任务完成记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 138203, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "ordinary.send", "label": "领走通知后向原队列发送 A", "expected": 0, "actual": 0}
+{"offset": 138364, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "ordinary.recv", "label": "作为普通队列接收 A", "expected": 0, "actual": 0}
+{"offset": 138516, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "ordinary", "label": "普通记录 A 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 138705, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "stale.destroy", "label": "父任务退出后再删除原队列", "expected": -43, "actual": -43}
+{"offset": 138871, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 139021, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 139170, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 139319, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "tasks.status", "label": "子任务返回 23、父任务返回 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 139495, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 0, "actual": 0}
+{"offset": 139655, "schema_version": 2, "event": "end", "attempt": 17, "status": "PASS", "checks": 21, "detail": ""}
+{"offset": 139758, "schema_version": 2, "event": "begin", "attempt": 18, "lab": 10, "group": "completion", "case_id": "mq.completion-reservation", "name": "回收子任务后再领取通知", "variant": "Rust", "phase": "main"}
+{"offset": 139965, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "bind", "label": "绑定父任务、空队列和子任务", "expected": 0, "actual": 0}
+{"offset": 140121, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "other", "label": "父任务另外创建一个普通队列", "expected": 1, "actual": 1}
+{"offset": 140278, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "forge", "label": "向普通队列发送伪造的完成通知", "expected": -22, "actual": -22}
+{"offset": 140442, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "close", "label": "删除临时普通队列", "expected": 0, "actual": 0}
+{"offset": 140584, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "reserved.send", "label": "子任务运行时向已预约队列发送", "expected": -16, "actual": -16}
+{"offset": 140756, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "reserved.null", "label": "发送时先判断预约，再检查坏指针", "expected": -16, "actual": -16}
+{"offset": 140931, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "reserved.recv", "label": "子任务运行时用空指针接收", "expected": -14, "actual": -14}
+{"offset": 141097, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "reserved.again", "label": "失败接收后再次发送", "expected": -16, "actual": -16}
+{"offset": 141255, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "ready.recv", "label": "子任务回收后用空指针接收", "expected": -14, "actual": -14}
+{"offset": 141418, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "ready.send", "label": "通知尚未领走时发送", "expected": -16, "actual": -16}
+{"offset": 141572, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "receive", "label": "用完整缓冲区领取通知", "expected": 0, "actual": 0}
+{"offset": 141722, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "completion", "label": "子任务完成记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 141919, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "ordinary.send", "label": "领走通知后向原队列发送 A", "expected": 0, "actual": 0}
+{"offset": 142080, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "ordinary.recv", "label": "作为普通队列接收 A", "expected": 0, "actual": 0}
+{"offset": 142232, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "ordinary", "label": "普通记录 A 中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 142421, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "stale.destroy", "label": "父任务退出后再删除原队列", "expected": -43, "actual": -43}
+{"offset": 142587, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 142737, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 142886, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 143035, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "tasks.status", "label": "子任务返回 23、父任务返回 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 143211, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 0, "actual": 0}
+{"offset": 143371, "schema_version": 2, "event": "end", "attempt": 18, "status": "PASS", "checks": 21, "detail": ""}
+{"offset": 143474, "schema_version": 2, "event": "begin", "attempt": 19, "lab": 10, "group": "completion", "case_id": "mq.completion-cancel", "name": "父任务删除队列，子任务继续执行", "variant": "C", "phase": "main"}
+{"offset": 143685, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "bind", "label": "绑定父任务、空队列和子任务", "expected": 0, "actual": 0}
+{"offset": 143841, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "destroy", "label": "子任务仍存活时删除完成队列", "expected": 0, "actual": 0}
+{"offset": 144000, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "reuse", "label": "复用同一个槽并把代次加一", "expected": 1, "actual": 1}
+{"offset": 144154, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "stale.recv", "label": "在子任务回收后用旧 ID 接收", "expected": -43, "actual": -43}
+{"offset": 144318, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "intact", "label": "旧 ID 接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 144509, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "send", "label": "新队列中 16 次普通发送的返回值", "expected": 0, "actual": 0}
+{"offset": 144669, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "full", "label": "第 17 条普通消息的发送返回值", "expected": -11, "actual": -11}
+{"offset": 144830, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "receive", "label": "新队列中 16 次普通接收的返回值", "expected": 0, "actual": 0}
+{"offset": 144993, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "records", "label": "按 0 到 15 读出的记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 145194, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "close", "label": "删除新队列", "expected": 0, "actual": 0}
+{"offset": 145327, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "stale.destroy", "label": "再次删除原队列", "expected": -43, "actual": -43}
+{"offset": 145478, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 145628, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 145777, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 145926, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "tasks.status", "label": "子任务返回 23、父任务返回 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 146102, "schema_version": 2, "event": "check", "attempt": 19, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 0, "actual": 0}
+{"offset": 146262, "schema_version": 2, "event": "end", "attempt": 19, "status": "PASS", "checks": 16, "detail": ""}
+{"offset": 146365, "schema_version": 2, "event": "begin", "attempt": 20, "lab": 10, "group": "completion", "case_id": "mq.completion-cancel", "name": "父任务删除队列，子任务继续执行", "variant": "Rust", "phase": "main"}
+{"offset": 146579, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "bind", "label": "绑定父任务、空队列和子任务", "expected": 0, "actual": 0}
+{"offset": 146735, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "destroy", "label": "子任务仍存活时删除完成队列", "expected": 0, "actual": 0}
+{"offset": 146894, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "reuse", "label": "复用同一个槽并把代次加一", "expected": 1, "actual": 1}
+{"offset": 147048, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "stale.recv", "label": "在子任务回收后用旧 ID 接收", "expected": -43, "actual": -43}
+{"offset": 147212, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "intact", "label": "旧 ID 接收区首个被改写字节的偏移（-1 表示未改动）", "expected": -1, "actual": -1}
+{"offset": 147403, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "send", "label": "新队列中 16 次普通发送的返回值", "expected": 0, "actual": 0}
+{"offset": 147563, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "full", "label": "第 17 条普通消息的发送返回值", "expected": -11, "actual": -11}
+{"offset": 147724, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "receive", "label": "新队列中 16 次普通接收的返回值", "expected": 0, "actual": 0}
+{"offset": 147887, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "records", "label": "按 0 到 15 读出的记录中首个错误字节的偏移（-1 表示相同）", "expected": -1, "actual": -1}
+{"offset": 148088, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "close", "label": "删除新队列", "expected": 0, "actual": 0}
+{"offset": 148221, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "stale.destroy", "label": "再次删除原队列", "expected": -43, "actual": -43}
+{"offset": 148372, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "tasks.created", "label": "创建成功的任务数", "expected": 2, "actual": 2}
+{"offset": 148522, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "tasks.joined", "label": "成功回收的任务数", "expected": 2, "actual": 2}
+{"offset": 148671, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "tasks.normal", "label": "正常退出的任务数", "expected": 2, "actual": 2}
+{"offset": 148820, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "tasks.status", "label": "子任务返回 23、父任务返回 0 的任务数", "expected": 2, "actual": 2}
+{"offset": 148996, "schema_version": 2, "event": "check", "attempt": 20, "check_id": "cleanup.queues", "label": "最后由内核删除的队列数", "expected": 0, "actual": 0}
+{"offset": 149156, "schema_version": 2, "event": "end", "attempt": 20, "status": "PASS", "checks": 16, "detail": ""}

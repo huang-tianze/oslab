@@ -1,4 +1,14 @@
 [build]
 target = "riscv64imac-unknown-none-elf"
 [target.riscv64imac-unknown-none-elf]
-rustflags = ["-C", "target-feature=+zicsr", "-C", "relocation-model=static", "-C", "code-model=medium"]
+rustflags = [
+    "-C",
+    "target-feature=+zicsr",
+    "-C",
+    "relocation-model=static",
+    "-C",
+    "code-model=medium",
+]
+
+[env]
+OSLAB_TEACHING_DIR = { value = "../../labs/support/teaching", relative = true }

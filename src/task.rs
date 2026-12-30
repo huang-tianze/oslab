@@ -6,11 +6,10 @@ pub const TASK_SLOTS: usize = 32;
 pub const KERNEL_STACK_SIZE: usize = 16 * 1024;
 
 #[repr(C, align(16))]
-#[derive(Clone, Copy)]
 struct KernelStack([u8; KERNEL_STACK_SIZE]);
 
-static KERNEL_STACKS: KernelCell<[KernelStack; TASK_SLOTS]> =
-    KernelCell::new([KernelStack([0; KERNEL_STACK_SIZE]); TASK_SLOTS]);
+static KERNEL_STACKS: [KernelCell<KernelStack>; TASK_SLOTS] =
+    [const { KernelCell::new(KernelStack([0; KERNEL_STACK_SIZE])) }; TASK_SLOTS];
 
 static_assert! {
     KERNEL_STACK_SIZE.is_multiple_of(16),
@@ -19,8 +18,8 @@ static_assert! {
 
 pub fn kernel_stack_top(slot: usize) -> usize {
     assert!(slot < TASK_SLOTS, "task slot out of range");
-    KERNEL_STACKS.with(|stacks| {
-        let base = stacks[slot].0.as_ptr() as usize;
+    KERNEL_STACKS[slot].with(|stack| {
+        let base = stack.0.as_ptr() as usize;
         (base + KERNEL_STACK_SIZE) & !15usize
     })
 }
@@ -49,4 +48,6 @@ pub struct Task {
     pub exit_status: i64,
     pub exit_reason: u32,
     pub owns_process: bool,
+    pub auto_reap: bool,
+    pub stdin_parent: Option<u64>,
 }
