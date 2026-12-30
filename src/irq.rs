@@ -112,6 +112,14 @@ pub extern "C" fn dispatch(frame: &mut Frame) {
                 frame.x[14] as u64,
             )
             .map_or_else(|err| err, |id| id as i64),
+            abi::SYS_DISPLAY_SUBMIT => status(crate::display::sys_display_submit(
+                a0,
+                a1,
+                a2,
+                frame.x[13],
+                frame.x[14],
+            )),
+            abi::SYS_INPUT_READ => crate::input::sys_input_read(a0, a1, a2),
             abi::SYS_FILE_CREATE => {
                 crate::fs::sys_create(crate::page::current_root(), a0 as u64, a1 as u64)
             }

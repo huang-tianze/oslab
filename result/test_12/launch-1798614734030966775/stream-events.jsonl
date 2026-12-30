@@ -1,0 +1,362 @@
+{"offset": 3684, "schema_version": 2, "event": "begin", "attempt": 1, "lab": 12, "group": "dma", "case_id": "graphics.dma.alignment-translation-oom", "name": "跨页查询和租约失效", "variant": "default", "phase": "main"}
+{"offset": 3975, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "hal.available", "label": "DMA 回调齐全", "expected": 1, "actual": 1}
+{"offset": 4796, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "invalid.rejected", "label": "四个错误请求中被拒绝的个数", "expected": 4, "actual": 4}
+{"offset": 4963, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "invalid.restored", "label": "拒绝错误请求后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 5135, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.success", "label": "按 8192 对齐，申请 4097 字节", "expected": 1, "actual": 1}
+{"offset": 5301, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.bytes", "label": "设备可用的字节数", "expected": 4097, "actual": 4097}
+{"offset": 5459, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.aligned", "label": "物理起点除以 8192 的余数", "expected": 0, "actual": 0}
+{"offset": 5622, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.pages", "label": "分配两页后还剩多少普通页", "expected": 40918, "actual": 40918}
+{"offset": 5794, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.zero", "label": "新分配的 4097 字节全为零", "expected": 1, "actual": 1}
+{"offset": 5954, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "cross.left", "label": "偏移 4095 的字节（0xa5）", "expected": 165, "actual": 165}
+{"offset": 6111, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "cross.right", "label": "偏移 4096 的字节（0x5a）", "expected": 90, "actual": 90}
+{"offset": 6267, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "gpa.boundaries", "label": "五次地址查询中结果正确的次数", "expected": 5, "actual": 5}
+{"offset": 6435, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "gpa.failure.output", "label": "三次错误查询中输出保留原值的次数", "expected": 3, "actual": 3}
+{"offset": 6613, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "oom.held", "label": "用尽页池时取走的普通页数", "expected": 40918, "actual": 40918}
+{"offset": 6777, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "oom.reject", "label": "没有普通页时申请 DMA 区（0 表示失败）", "expected": 0, "actual": 0}
+{"offset": 6951, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "oom.unchanged", "label": "申请失败后再取一张普通页", "expected": -12, "actual": -12}
+{"offset": 7116, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "allocation.release", "label": "归还第一次拿到的 DMA 区", "expected": 1, "actual": 1}
+{"offset": 7366, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "reuse.allocate", "label": "归还后按相同条件再次申请", "expected": 1, "actual": 1}
+{"offset": 7528, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "reuse.old", "label": "用旧租约查地址（0 表示失败）", "expected": 0, "actual": 0}
+{"offset": 7690, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "reuse.output", "label": "旧租约查询失败，输出仍为原值", "expected": 1, "actual": 1}
+{"offset": 7856, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "reuse.new", "label": "新租约查到的地址与物理起点相符", "expected": 1, "actual": 1}
+{"offset": 8022, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "reuse.release", "label": "归还第二次借用的页", "expected": 1, "actual": 1}
+{"offset": 8174, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "pages.restored", "label": "归还全部内存后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 8344, "schema_version": 2, "event": "check", "attempt": 1, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 8517, "schema_version": 2, "event": "end", "attempt": 1, "status": "PASS", "checks": 23, "detail": ""}
+{"offset": 8619, "schema_version": 2, "event": "begin", "attempt": 2, "lab": 12, "group": "dma", "case_id": "graphics.dma.device-completion-reuse", "name": "设备仍在用页时尝试释放", "variant": "default", "phase": "main"}
+{"offset": 8934, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "hal.available", "label": "取得设备内存回调", "expected": 1, "actual": 1}
+{"offset": 9083, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "gpu.open", "label": "打开已映射的 GPU", "expected": 0, "actual": 0}
+{"offset": 9225, "schema_version": 2, "event": "graphics_capture", "attempt": 2, "index": 1, "pattern": "solid-blue", "width": 64, "height": 64}
+{"offset": 9225, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "graphics.pixels.1", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/2-1.ppm"}
+{"offset": 9355, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.init", "label": "C 驱动初始化成功的次数", "expected": 2, "actual": 2}
+{"offset": 9510, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.present", "label": "蓝帧提交成功的次数", "expected": 2, "actual": 2}
+{"offset": 9663, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.stop", "label": "设备停止并复位的次数", "expected": 2, "actual": 2}
+{"offset": 9816, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.pending", "label": "设备未完成时驱动至少等过一次", "expected": 1, "actual": 1}
+{"offset": 9984, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.pins", "label": "驱动至少固定过一块内存", "expected": 1, "actual": 1}
+{"offset": 10140, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.unpins", "label": "解除固定的次数（应与固定次数相同）", "expected": 24, "actual": 24}
+{"offset": 10318, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.releases", "label": "驱动至少释放了八块内存", "expected": 1, "actual": 1}
+{"offset": 10478, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.borrow.reject", "label": "设备仍在使用页时的错误释放次数", "expected": 0, "actual": 0}
+{"offset": 10655, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.nonoverlap", "label": "同时借用的两块设备内存发生重叠的次数", "expected": 0, "actual": 0}
+{"offset": 10838, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "gpu.close", "label": "复位后关闭 GPU", "expected": 0, "actual": 0}
+{"offset": 10978, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "native.restored", "label": "两轮使用 GPU 后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 11252, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 11395, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.create", "label": "创建会重试提交的用户任务", "expected": 0, "actual": 0}
+{"offset": 11554, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.oom.return", "label": "页池耗尽时 C 提交函数的返回值", "expected": -1, "actual": -1}
+{"offset": 11725, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.oom.errno", "label": "页池耗尽时图形库给出的错误号", "expected": 12, "actual": 12}
+{"offset": 11895, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.oom.unchanged", "label": "首次提交失败后再取一页", "expected": -12, "actual": -12}
+{"offset": 12062, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "input.finish", "label": "通知用户程序再次提交图像", "expected": 0, "actual": 0}
+{"offset": 12222, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.run", "label": "让用户程序完成第二次提交", "expected": 0, "actual": 0}
+{"offset": 12378, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "result.copy", "label": "读回提交结果和用户数组的颜色", "expected": 0, "actual": 0}
+{"offset": 12543, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.submit", "label": "归还普通页后第二次提交的返回值", "expected": 0, "actual": 0}
+{"offset": 12711, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "user.source.red", "label": "提交成功后用户数组已改为红色", "expected": 1, "actual": 1}
+{"offset": 12880, "schema_version": 2, "event": "graphics_capture", "attempt": 2, "index": 2, "pattern": "solid-blue", "width": 64, "height": 64}
+{"offset": 12880, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "graphics.pixels.2", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/2-2.ppm"}
+{"offset": 13010, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 13149, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 13293, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 13440, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "display.stop", "label": "停止显示服务", "expected": 0, "actual": 0}
+{"offset": 13582, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "pages.restored", "label": "任务回收、GPU 停止后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 13759, "schema_version": 2, "event": "check", "attempt": 2, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 13932, "schema_version": 2, "event": "end", "attempt": 2, "status": "PASS", "checks": 31, "detail": ""}
+{"offset": 14034, "schema_version": 2, "event": "begin", "attempt": 3, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.invalid-format", "name": "像素格式改为 2", "variant": "default", "phase": "main"}
+{"offset": 14316, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 14459, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 14606, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 14756, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 14912, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 15075, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 22, "actual": 22}
+{"offset": 15237, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 15392, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 15531, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 15675, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 15822, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 15973, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 16131, "schema_version": 2, "event": "check", "attempt": 3, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 16304, "schema_version": 2, "event": "end", "attempt": 3, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 16406, "schema_version": 2, "event": "begin", "attempt": 4, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.short-length", "name": "图像少一个字节", "variant": "default", "phase": "main"}
+{"offset": 16687, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 16830, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 16977, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 17127, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 17283, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 17446, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 22, "actual": 22}
+{"offset": 17608, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 17763, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 17902, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 18046, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 18193, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 18344, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 18502, "schema_version": 2, "event": "check", "attempt": 4, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 18675, "schema_version": 2, "event": "end", "attempt": 4, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 18777, "schema_version": 2, "event": "begin", "attempt": 5, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.long-length", "name": "图像多一个字节", "variant": "default", "phase": "main"}
+{"offset": 19057, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 19200, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 19347, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 19497, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 19653, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 19816, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 22, "actual": 22}
+{"offset": 19978, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 20133, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 20272, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 20416, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 20563, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 20714, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 20872, "schema_version": 2, "event": "check", "attempt": 5, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 21045, "schema_version": 2, "event": "end", "attempt": 5, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 21147, "schema_version": 2, "event": "begin", "attempt": 6, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.zero-width", "name": "宽度为零", "variant": "default", "phase": "main"}
+{"offset": 21417, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 21560, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 21707, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 21857, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 22013, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 22176, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 22, "actual": 22}
+{"offset": 22338, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 22493, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 22632, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 22776, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 22923, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 23074, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 23232, "schema_version": 2, "event": "check", "attempt": 6, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 23405, "schema_version": 2, "event": "end", "attempt": 6, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 23507, "schema_version": 2, "event": "begin", "attempt": 7, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.zero-height", "name": "高度为零", "variant": "default", "phase": "main"}
+{"offset": 23778, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 23921, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 24068, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 24218, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 24374, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 24537, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 22, "actual": 22}
+{"offset": 24699, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 24854, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 24993, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 25137, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 25284, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 25435, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 25593, "schema_version": 2, "event": "check", "attempt": 7, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 25766, "schema_version": 2, "event": "end", "attempt": 7, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 25868, "schema_version": 2, "event": "begin", "attempt": 8, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.width-over-max", "name": "1281 列的图像", "variant": "default", "phase": "main"}
+{"offset": 26147, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 26290, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 26437, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 26587, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 26743, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 26906, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 22, "actual": 22}
+{"offset": 27068, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 27223, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 27362, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 27506, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 27653, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 27804, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 27962, "schema_version": 2, "event": "check", "attempt": 8, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 28135, "schema_version": 2, "event": "end", "attempt": 8, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 28237, "schema_version": 2, "event": "begin", "attempt": 9, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.height-over-max", "name": "721 行的图像", "variant": "default", "phase": "main"}
+{"offset": 28516, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 28659, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 28806, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 28956, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 29112, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 29275, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 22, "actual": 22}
+{"offset": 29437, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 29592, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 29731, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 29875, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 30022, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 30173, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 30331, "schema_version": 2, "event": "check", "attempt": 9, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 30504, "schema_version": 2, "event": "end", "attempt": 9, "status": "PASS", "checks": 13, "detail": ""}
+{"offset": 30606, "schema_version": 2, "event": "begin", "attempt": 10, "lab": 12, "group": "frame-boundaries", "case_id": "graphics.frame.unmapped-range", "name": "跨入保护区时保留原画面", "variant": "default", "phase": "main"}
+{"offset": 30902, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 31046, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 31194, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 31345, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 31502, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": -1, "actual": -1}
+{"offset": 31666, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 14, "actual": 14}
+{"offset": 31829, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 31985, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "original.return", "label": "第一帧为 64 × 64 的蓝色画面，提交应成功", "expected": 0, "actual": 0}
+{"offset": 32168, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "cross.return", "label": "后一个像素落在保护区，整帧应拒绝", "expected": -14, "actual": -14}
+{"offset": 32345, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "wrapped.return", "label": "像素地址加长度发生回绕", "expected": -75, "actual": -75}
+{"offset": 32582, "schema_version": 2, "event": "graphics_capture", "attempt": 10, "index": 1, "pattern": "solid-blue", "width": 64, "height": 64}
+{"offset": 32582, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "graphics.pixels.1", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/10-1.ppm"}
+{"offset": 32713, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 32853, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 32998, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 33146, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 33298, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 33457, "schema_version": 2, "event": "check", "attempt": 10, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 33631, "schema_version": 2, "event": "end", "attempt": 10, "status": "PASS", "checks": 17, "detail": ""}
+{"offset": 33734, "schema_version": 2, "event": "begin", "attempt": 11, "lab": 12, "group": "graphics-workloads", "case_id": "graphics.frame.solid-copy", "name": "提交蓝帧后改写用户数组", "variant": "default", "phase": "main"}
+{"offset": 34028, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 34172, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 34320, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 34471, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 34628, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": 0, "actual": 0}
+{"offset": 34790, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 0, "actual": 0}
+{"offset": 34951, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 35107, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "source.red", "label": "返回后用户把原图改成全红", "expected": 1, "actual": 1}
+{"offset": 35318, "schema_version": 2, "event": "graphics_capture", "attempt": 11, "index": 1, "pattern": "solid-blue", "width": 64, "height": 64}
+{"offset": 35318, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "graphics.pixels.1", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/11-1.ppm"}
+{"offset": 35449, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 35589, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 35734, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 35882, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 36034, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 36193, "schema_version": 2, "event": "check", "attempt": 11, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 36367, "schema_version": 2, "event": "end", "attempt": 11, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 36470, "schema_version": 2, "event": "begin", "attempt": 12, "lab": 12, "group": "graphics-workloads", "case_id": "graphics.frame.checkerboard", "name": "黑白棋盘的四条边和交界", "variant": "default", "phase": "main"}
+{"offset": 36766, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 36910, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 37058, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 37209, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 37366, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": 0, "actual": 0}
+{"offset": 37528, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 0, "actual": 0}
+{"offset": 37689, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 37897, "schema_version": 2, "event": "graphics_capture", "attempt": 12, "index": 1, "pattern": "checkerboard-8", "width": 64, "height": 64}
+{"offset": 37897, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "graphics.pixels.1", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/12-1.ppm"}
+{"offset": 38032, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 38172, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 38317, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 38465, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 38617, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 38776, "schema_version": 2, "event": "check", "attempt": 12, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 38950, "schema_version": 2, "event": "end", "attempt": 12, "status": "PASS", "checks": 14, "detail": ""}
+{"offset": 39053, "schema_version": 2, "event": "begin", "attempt": 13, "lab": 12, "group": "graphics-workloads", "case_id": "graphics.frame.minimum", "name": "从一个像素换到窄图、扁图", "variant": "default", "phase": "main"}
+{"offset": 39347, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 39491, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 39639, "schema_version": 2, "event": "graphics_capture", "attempt": 13, "index": 1, "pattern": "purple", "width": 16, "height": 16}
+{"offset": 39639, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "graphics.pixels.1", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/13-1.ppm"}
+{"offset": 39766, "schema_version": 2, "event": "graphics_capture", "attempt": 13, "index": 2, "pattern": "columns", "width": 16, "height": 20}
+{"offset": 39766, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "graphics.pixels.2", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/13-2.ppm"}
+{"offset": 39894, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "resize.progress", "label": "每次截屏后允许下一次提交", "expected": 0, "actual": 0}
+{"offset": 40058, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 40209, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 40366, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": 0, "actual": 0}
+{"offset": 40528, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 0, "actual": 0}
+{"offset": 40689, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 3, "actual": 3}
+{"offset": 40845, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "narrow.return", "label": "提交宽 3 高 20 的窄图", "expected": 0, "actual": 0}
+{"offset": 40999, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "short.return", "label": "提交宽 20 高 3 的扁图", "expected": 0, "actual": 0}
+{"offset": 41152, "schema_version": 2, "event": "graphics_capture", "attempt": 13, "index": 3, "pattern": "rows", "width": 20, "height": 16}
+{"offset": 41152, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "graphics.pixels.3", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/13-3.ppm"}
+{"offset": 41277, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 41417, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 41562, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 41710, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 41862, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 42021, "schema_version": 2, "event": "check", "attempt": 13, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 42195, "schema_version": 2, "event": "end", "attempt": 13, "status": "PASS", "checks": 19, "detail": ""}
+{"offset": 42298, "schema_version": 2, "event": "begin", "attempt": 14, "lab": 12, "group": "graphics-workloads", "case_id": "graphics.frame.maximum-border", "name": "1280 列、720 行的四条彩边", "variant": "default", "phase": "main"}
+{"offset": 42596, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 42740, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.create", "label": "装入图形测试程序", "expected": 0, "actual": 0}
+{"offset": 42888, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.run", "label": "运行用户任务直到退出", "expected": 0, "actual": 0}
+{"offset": 43039, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "result.copy", "label": "从用户结果区读取返回值", "expected": 0, "actual": 0}
+{"offset": 43196, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "submit.return", "label": "提交图像时 C 函数的返回值", "expected": 0, "actual": 0}
+{"offset": 43358, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "submit.errno", "label": "提交图像后图形库的错误号", "expected": 0, "actual": 0}
+{"offset": 43519, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "user.complete", "label": "用户程序已完成的步骤", "expected": 2, "actual": 2}
+{"offset": 43727, "schema_version": 2, "event": "graphics_capture", "attempt": 14, "index": 1, "pattern": "edge-border", "width": 1280, "height": 720}
+{"offset": 43727, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "graphics.pixels.1", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/14-1.ppm"}
+{"offset": 43862, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 44002, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 44147, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 44295, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "display.stop", "label": "复位并回收显卡资源", "expected": 0, "actual": 0}
+{"offset": 44447, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "pages.restored", "label": "清理后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 44606, "schema_version": 2, "event": "check", "attempt": 14, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 44780, "schema_version": 2, "event": "end", "attempt": 14, "status": "PASS", "checks": 14, "detail": ""}
+{"offset": 44883, "schema_version": 2, "event": "begin", "attempt": 15, "lab": 12, "group": "graphics-workloads", "case_id": "graphics.input.empty", "name": "空队列、错误参数和同伴的进度", "variant": "default", "phase": "main"}
+{"offset": 45175, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.create", "label": "创建读键盘的用户任务", "expected": 0, "actual": 0}
+{"offset": 45329, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "peer.create", "label": "创建反复睡眠的同伴任务", "expected": 0, "actual": 0}
+{"offset": 45551, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "peer.run", "label": "让同伴完成 32 轮睡眠", "expected": 0, "actual": 0}
+{"offset": 45700, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "result.copy", "label": "取回空读任务的记录", "expected": 0, "actual": 0}
+{"offset": 45851, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "empty.bad_address", "label": "队列为空，输出不可写也应直接返回 0", "expected": 0, "actual": 0}
+{"offset": 46031, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "capacity.zero", "label": "容量 0 不合法", "expected": -22, "actual": -22}
+{"offset": 46179, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "capacity.large", "label": "容量 17 超过一次可取的上限", "expected": -22, "actual": -22}
+{"offset": 46347, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "capacity.overflow", "label": "把容量换算成字节时乘法溢出", "expected": -75, "actual": -75}
+{"offset": 46520, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "flags.invalid", "label": "读取标志必须为 0", "expected": -22, "actual": -22}
+{"offset": 46673, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "empty.waiting", "label": "同伴完成时读键盘的任务还在等待", "expected": 1, "actual": 1}
+{"offset": 46844, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "empty.polled", "label": "等待期间至少调用过一次 input_read", "expected": 1, "actual": 1}
+{"offset": 47013, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "empty.return", "label": "队列空时的返回值", "expected": 0, "actual": 0}
+{"offset": 47162, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "empty.untouched", "label": "每次空读后输出区仍全是 0xa5", "expected": 1, "actual": 1}
+{"offset": 47328, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "peer.progress", "label": "同伴睡满并返回的次数", "expected": 32, "actual": 32}
+{"offset": 47486, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "input.finish", "label": "通知用户程序结束轮询", "expected": 0, "actual": 0}
+{"offset": 47641, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.run", "label": "运行到两个任务都退出", "expected": 0, "actual": 0}
+{"offset": 47792, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "peer.join", "label": "回收同伴任务", "expected": 0, "actual": 0}
+{"offset": 47932, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "peer.status", "label": "同伴任务的退出值", "expected": 0, "actual": 0}
+{"offset": 48080, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "peer.reason", "label": "同伴任务的结束原因", "expected": 1, "actual": 1}
+{"offset": 48231, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 48371, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 48516, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 48664, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "pages.restored", "label": "回收输入任务后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 48835, "schema_version": 2, "event": "check", "attempt": 15, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 49009, "schema_version": 2, "event": "end", "attempt": 15, "status": "PASS", "checks": 24, "detail": ""}
+{"offset": 49112, "schema_version": 2, "event": "begin", "attempt": 16, "lab": 12, "group": "graphics-workloads", "case_id": "graphics.input.keyboard-a-press-release", "name": "换个地址读回同一次按键", "variant": "default", "phase": "main"}
+{"offset": 49414, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.create", "label": "创建读键盘的用户任务", "expected": 0, "actual": 0}
+{"offset": 49655, "schema_version": 2, "event": "input", "attempt": 16, "device": "keyboard", "code": 30, "down": 1, "pairs": 1}
+{"offset": 49768, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.run", "label": "运行到两组按键记录都已读回", "expected": 0, "actual": 0}
+{"offset": 49928, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "result.copy", "label": "取回用户程序读到的事件", "expected": 0, "actual": 0}
+{"offset": 50085, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "key.range", "label": "能写 8 条却声明可写 16 条，应先拒绝", "expected": -14, "actual": -14}
+{"offset": 50260, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "key.untouched", "label": "复制失败，前 128 字节应保持原值", "expected": 1, "actual": 1}
+{"offset": 50430, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "key.wrapped", "label": "输出地址加长度溢出，不能消耗事件", "expected": -75, "actual": -75}
+{"offset": 50606, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "key.one", "label": "容量为 1 时不能拆开按键与 SYN", "expected": 0, "actual": 0}
+{"offset": 50766, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "key.three", "label": "容量为 3 时先交付按下与 SYN", "expected": 2, "actual": 2}
+{"offset": 50925, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "key.records", "label": "按下、SYN、释放、SYN 共四条记录", "expected": 4, "actual": 4}
+{"offset": 51092, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "key.fields", "label": "事件各字段和连续递增的序号都正确", "expected": 1, "actual": 1}
+{"offset": 51263, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 51403, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 51548, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 51696, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "pages.restored", "label": "回收输入任务后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 51867, "schema_version": 2, "event": "check", "attempt": 16, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 52041, "schema_version": 2, "event": "end", "attempt": 16, "status": "PASS", "checks": 15, "detail": ""}
+{"offset": 52144, "schema_version": 2, "event": "begin", "attempt": 17, "lab": 12, "group": "graphics-workloads", "case_id": "graphics.input.overflow-recover", "name": "第 17 次按下 A 时队列已满", "variant": "default", "phase": "main"}
+{"offset": 52439, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "task.create", "label": "创建读键盘的用户任务", "expected": 0, "actual": 0}
+{"offset": 52654, "schema_version": 2, "event": "input", "attempt": 17, "device": "keyboard", "code": 30, "down": 1, "pairs": 4}
+{"offset": 52767, "schema_version": 2, "event": "input", "attempt": 17, "device": "keyboard", "code": 30, "down": 1, "pairs": 4}
+{"offset": 52880, "schema_version": 2, "event": "input", "attempt": 17, "device": "keyboard", "code": 30, "down": 1, "pairs": 4}
+{"offset": 52993, "schema_version": 2, "event": "input", "attempt": 17, "device": "keyboard", "code": 30, "down": 1, "pairs": 4}
+{"offset": 53106, "schema_version": 2, "event": "input", "attempt": 17, "device": "keyboard", "code": 30, "down": 1, "pairs": 0}
+{"offset": 53219, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "overflow.run", "label": "运行到第 17 次按下，读回用户结果", "expected": 0, "actual": 0}
+{"offset": 53390, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "overflow.early", "label": "前 64 条都应留在队列里，容量 1 读不到普通更新", "expected": 0, "actual": 0}
+{"offset": 53581, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "overflow.marker", "label": "第 17 次按下时应单独读出溢出标记", "expected": 1, "actual": 1}
+{"offset": 53755, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "overflow.dropped", "label": "被清空的 64 条，加上引发溢出的按下和 SYN", "expected": 66, "actual": 66}
+{"offset": 53942, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "overflow.fields", "label": "标记的类型、代码、来源和标志", "expected": 1, "actual": 1}
+{"offset": 54193, "schema_version": 2, "event": "input", "attempt": 17, "device": "keyboard", "code": 30, "down": 0, "pairs": 0}
+{"offset": 54306, "schema_version": 2, "event": "input", "attempt": 17, "device": "keyboard", "code": 30, "down": 1, "pairs": 1}
+{"offset": 54419, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "input.finish", "label": "送入新按键后让用户继续读", "expected": 0, "actual": 0}
+{"offset": 54580, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "task.run", "label": "运行到用户程序接收完后续按键", "expected": 0, "actual": 0}
+{"offset": 54743, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "result.copy", "label": "取回应对溢出的读取记录", "expected": 0, "actual": 0}
+{"offset": 54900, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "recovery.records", "label": "松开 A，再按一次并松开，共三组", "expected": 6, "actual": 6}
+{"offset": 55073, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "recovery.fields", "label": "松开、按下、松开，各跟一条 SYN", "expected": 1, "actual": 1}
+{"offset": 55244, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "recovery.after", "label": "从溢出标记的下一个序号开始，六条记录连续编号", "expected": 1, "actual": 1}
+{"offset": 55437, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 55577, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 55722, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 55870, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "pages.restored", "label": "回收输入任务后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 56041, "schema_version": 2, "event": "check", "attempt": 17, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 56215, "schema_version": 2, "event": "end", "attempt": 17, "status": "PASS", "checks": 17, "detail": ""}
+{"offset": 56318, "schema_version": 2, "event": "begin", "attempt": 18, "lab": 12, "group": "mgba", "case_id": "graphics.mgba.rom-load-display-input", "name": "按下再松开 A，观察三帧颜色", "variant": "default", "phase": "main"}
+{"offset": 56626, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "display.start", "label": "启动显示服务", "expected": 0, "actual": 0}
+{"offset": 56770, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rom.input.bytes", "label": "含测试 ROM 的镜像字节数", "expected": 823296, "actual": 823296}
+{"offset": 56940, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rom.fs.mount", "label": "挂载含测试 ROM 的镜像", "expected": 0, "actual": 0}
+{"offset": 57094, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "task.create", "label": "带四个启动参数装入 mGBA", "expected": 0, "actual": 0}
+{"offset": 57250, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "task.space", "label": "借用任务空间读取用户程序的记录", "expected": 0, "actual": 0}
+{"offset": 57705, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rom.frames.blue", "label": "截屏时已提交的帧数", "expected": 16, "actual": 16}
+{"offset": 57862, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "submit.blue", "label": "本次提交图像的返回值", "expected": 0, "actual": 0}
+{"offset": 58016, "schema_version": 2, "event": "graphics_capture", "attempt": 18, "index": 1, "pattern": "solid-blue", "width": 240, "height": 160}
+{"offset": 58016, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "graphics.pixels.1", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/18-1.ppm"}
+{"offset": 58149, "schema_version": 2, "event": "input", "attempt": 18, "device": "keyboard", "code": 30, "down": 1, "pairs": 0}
+{"offset": 58262, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rom.frames.red", "label": "截屏时已提交的帧数", "expected": 32, "actual": 32}
+{"offset": 58418, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "submit.red", "label": "本次提交图像的返回值", "expected": 0, "actual": 0}
+{"offset": 58571, "schema_version": 2, "event": "graphics_capture", "attempt": 18, "index": 2, "pattern": "solid-red", "width": 240, "height": 160}
+{"offset": 58571, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "graphics.pixels.2", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/18-2.ppm"}
+{"offset": 58703, "schema_version": 2, "event": "input", "attempt": 18, "device": "keyboard", "code": 30, "down": 0, "pairs": 0}
+{"offset": 58816, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rom.frames.released", "label": "截屏时已提交的帧数", "expected": 48, "actual": 48}
+{"offset": 58977, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "submit.released", "label": "本次提交图像的返回值", "expected": 0, "actual": 0}
+{"offset": 59135, "schema_version": 2, "event": "graphics_capture", "attempt": 18, "index": 3, "pattern": "solid-blue", "width": 240, "height": 160}
+{"offset": 59135, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "graphics.pixels.3", "label": "真实QMP截图完整像素", "expected": "完整像素匹配", "actual": "完整像素匹配", "source": "qmp-capture-oracle", "path": "/home/erina/sdu_course/2026Fall-osLab/oslab-dev/kernel/rust-kernel/build/launch-1798614734030966775/captures/18-3.ppm"}
+{"offset": 59268, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "task.run", "label": "运行到 --frames 指定的帧数并退出", "expected": 0, "actual": 0}
+{"offset": 59432, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "result.copy", "label": "任务退出后读取帧计数", "expected": 0, "actual": 0}
+{"offset": 59586, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rom.frames.total", "label": "程序结束时的帧数", "expected": 50, "actual": 50}
+{"offset": 59741, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "task.join", "label": "回收用户任务", "expected": 0, "actual": 0}
+{"offset": 59881, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "task.status", "label": "用户任务退出值", "expected": 0, "actual": 0}
+{"offset": 60026, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "task.reason", "label": "用户任务结束原因", "expected": 1, "actual": 1}
+{"offset": 60174, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "display.stop", "label": "复位设备，回收显示资源", "expected": 0, "actual": 0}
+{"offset": 60332, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "rom.fs.unmount", "label": "卸载含测试 ROM 的镜像", "expected": 0, "actual": 0}
+{"offset": 60488, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "pages.restored", "label": "mGBA 退出、显示停止后的空闲页数", "expected": 40920, "actual": 40920}
+{"offset": 60667, "schema_version": 2, "event": "check", "attempt": 18, "check_id": "transport.acks", "label": "截屏或按键确认出错（0 表示无误）", "expected": 0, "actual": 0}
+{"offset": 60841, "schema_version": 2, "event": "end", "attempt": 18, "status": "PASS", "checks": 24, "detail": ""}

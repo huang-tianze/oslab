@@ -13,8 +13,16 @@ pub mod lab_api;
 #[path = "../config/platform.rs"]
 pub mod platform;
 
+#[path = "../lib/virtio/kernel_hal.rs"]
+mod kernel_hal;
+oslab_virtio_gpu::kernel_session!(gpu_session, crate::kernel_hal::KernelHal);
+
+mod devices;
+mod display;
+mod dma;
 pub mod elf;
 pub mod fs;
+mod input;
 pub mod io;
 pub mod irq;
 pub mod isa;
@@ -31,7 +39,6 @@ pub mod timer;
 
 pub use isa::*;
 
-// 目前还没有串口驱动。实验一之后，可以在等待前打印 _info 帮助排错。
 #[panic_handler]
 fn panic(info: &core::panic::PanicInfo<'_>) -> ! {
     let _ = oslab_console::oslab_println!("{}", info);
@@ -83,6 +90,22 @@ fn shell_session(setup: Option<&str>) -> Result<(), i32> {
     session.and(if end == 0 { Ok(()) } else { Err(end) })
 }
 
+fn interactive(mode: &str) -> Result<(), i32> {
+    let start = gpu_session::oslab_display_start();
+    if start != 0 {
+        return Err(start);
+    }
+    let session = match mode {
+        "draw" | "frame" | "graphics" => display::demo(mode),
+        "play" => shell_session(Some("install-play")),
+        "files" => shell_session(Some("files")),
+        _ => shell_session(None),
+    };
+    let stop = gpu_session::oslab_display_stop();
+    let _ = console::oslab_println!("session={} stop={}", session.err().unwrap_or(0), stop);
+    session.and(if stop == 0 { Ok(()) } else { Err(stop) })
+}
+
 /// 汇编启动时已启用 Sv39，准备好内核栈和内核堆。
 /// 函数签名中的 `!` 表示它不会返回给启动代码。
 #[unsafe(no_mangle)]
@@ -91,18 +114,19 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init();
     irq::init_timer();
 
-    // make build app=rust 等自选应用直接进入 Shell。默认构建只跑正式评测。
     let mode = option_env!("OSLAB_SHELL");
+    devices::probe(matches!(mode, Some("draw" | "frame" | "graphics")));
+    if let Err(rc) = input::init() {
+        let _ = console::oslab_println!("keyboard error={}", rc);
+    }
     let session = match mode {
-        None if option_env!("OSLAB_APP").is_some_and(|app| !app.is_empty()) => shell_session(None),
-        Some("1") => shell_session(None),
-        Some("files") => shell_session(Some("files")),
-        Some("play") => shell_session(Some("install-play")),
+        None if option_env!("OSLAB_APP").is_some_and(|app| !app.is_empty()) => interactive("1"),
+        Some(name @ ("1" | "files" | "play" | "draw" | "frame" | "graphics")) => interactive(name),
         _ => {
-            unsafe { lab_api::oslab_judge_lab_11_testcase() };
+            unsafe { lab_api::oslab_judge_lab_12_testcase() };
             if mode == Some("after") {
-                let _ = console::oslab_println!("[lab11] 开始交互，请在下一个提示符后输入命令。");
-                shell_session(None)
+                let _ = console::oslab_println!("[lab12] 开始交互，请在下一个提示符后输入命令。");
+                interactive("play")
             } else {
                 Ok(())
             }

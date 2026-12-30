@@ -1,0 +1,153 @@
+{
+  "events": [
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 1
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 0,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 1
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 0,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    }
+  ],
+  "errors": []
+}

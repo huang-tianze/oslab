@@ -31,6 +31,10 @@ pub const POOL_START: usize = 0x8602_3000;
 pub const POOL_END: usize = 0x9000_0000;
 pub const PAGE_COUNT: usize = (POOL_END - POOL_START) / PAGE_SIZE;
 
+pub(crate) const VIRTIO_BASE: usize = 0xffff_ffc0_8000_0000;
+pub(crate) const VIRTIO_SLOTS: usize = 8;
+const VIRTIO_PHYS_BASE: usize = 0x1000_1000;
+
 pub const SATP_MODE_SV39: usize = 8;
 
 static_assert!(
@@ -162,6 +166,7 @@ pub enum PageState {
     Caller = 1,
     AddressSpace = 2,
     PageTable = 3,
+    Dma = 4,
 }
 
 struct PageAllocator {
@@ -250,6 +255,47 @@ pub fn alloc_page(kind: PageState) -> Option<usize> {
 
 pub fn free_page(pa: usize, expect: PageState) -> Result<(), Error> {
     ALLOCATOR.with(|alloc| alloc.release(pa, expect))
+}
+
+pub(crate) fn alloc_dma(bytes: usize, alignment: usize) -> Option<usize> {
+    if bytes == 0 || alignment < PAGE_SIZE || !alignment.is_power_of_two() {
+        return None;
+    }
+    let size = bytes.checked_next_multiple_of(PAGE_SIZE)?;
+    let mut pa = POOL_START.checked_next_multiple_of(alignment)?;
+    ALLOCATOR.with(|alloc| {
+        while pa.checked_add(size)? <= POOL_END {
+            let start = (pa - POOL_START) / PAGE_SIZE;
+            let pages = &mut alloc.state[start..start + size / PAGE_SIZE];
+            if let Some(busy) = pages.iter().position(|&s| s != PageState::Free) {
+                pa = (pa + (busy + 1) * PAGE_SIZE).checked_next_multiple_of(alignment)?;
+                continue;
+            }
+            pages.fill(PageState::Dma);
+            unsafe { core::ptr::write_bytes(phys_to_virt(pa) as *mut u8, 0, size) };
+            return Some(pa);
+        }
+        None
+    })
+}
+
+pub(crate) fn free_dma(pa: usize, bytes: usize) -> bool {
+    let Some(start) = PageAllocator::index_of(pa) else {
+        return false;
+    };
+    ALLOCATOR.with(|alloc| {
+        let Some(pages) = alloc
+            .state
+            .get_mut(start..start + bytes.div_ceil(PAGE_SIZE))
+        else {
+            return false;
+        };
+        if pages.is_empty() || pages.iter().any(|&s| s != PageState::Dma) {
+            return false;
+        }
+        pages.fill(PageState::Free);
+        true
+    })
 }
 
 struct WalkPath {
@@ -448,6 +494,7 @@ pub fn init() {
     let root = current_root();
     BOOT_ROOT.store(root, Ordering::Relaxed);
     install_pool_direct_map(root).expect("page: failed to install pool direct map");
+    install_virtio_map(root).expect("page: failed to map virtio windows");
     flush_tlb();
 }
 
@@ -510,6 +557,28 @@ static_assert!(
     core::mem::size_of::<PageTablePage>() == PAGE_SIZE,
     core::mem::align_of::<PageTablePage>() == PAGE_SIZE
 );
+
+static VIRTIO_TABLES: KernelCell<[PageTablePage; 2]> = KernelCell::new([EMPTY_PAGE_TABLE; 2]);
+
+fn install_virtio_map(root: usize) -> Result<(), Error> {
+    static_assert!(
+        vpn(VIRTIO_BASE, 1) == 0,
+        vpn(VIRTIO_BASE, 0) == 0,
+        VIRTIO_SLOTS <= PAGE_ENTRIES
+    );
+    let index = vpn(VIRTIO_BASE, 2);
+    if unsafe { read_entry(root, index) }.valid() {
+        return Err(Error::AlreadyMapped);
+    }
+    VIRTIO_TABLES.with(|[l1, l0]| {
+        for i in 0..VIRTIO_SLOTS {
+            l0.entries[i] = Pte::leaf(VIRTIO_PHYS_BASE + i * PAGE_SIZE, PTE_KERNEL_RW);
+        }
+        l1.entries[0] = Pte::table(virt_to_phys(l0 as *mut _ as usize));
+        unsafe { write_entry(root, index, Pte::table(virt_to_phys(l1 as *mut _ as usize))) };
+    });
+    Ok(())
+}
 
 struct DirectMapTables {
     tables: [PageTablePage; POOL_L1_TABLES],
@@ -598,6 +667,14 @@ fn install_pool_direct_map(root: usize) -> Result<(), Error> {
 }
 
 pub fn check_user_writable(root: usize, addr: usize, len: usize) -> Result<(), i64> {
+    check_user_access(root, addr, len, PTE_W)
+}
+
+pub(crate) fn check_user_readable(root: usize, addr: usize, len: usize) -> Result<(), i64> {
+    check_user_access(root, addr, len, PTE_R)
+}
+
+fn check_user_access(root: usize, addr: usize, len: usize, permission: usize) -> Result<(), i64> {
     use crate::abi;
 
     const USER_START: usize = 0x1_0000;
@@ -618,7 +695,7 @@ pub fn check_user_writable(root: usize, addr: usize, len: usize) -> Result<(), i
     while cursor < end {
         let found = lookup_page(root, cursor).map_err(|_| -abi::EFAULT)?;
 
-        if found.flags & PTE_U == 0 || found.flags & PTE_W == 0 {
+        if found.flags & PTE_U == 0 || found.flags & permission == 0 {
             return Err(-abi::EFAULT);
         }
 
