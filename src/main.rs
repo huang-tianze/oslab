@@ -66,7 +66,7 @@ fn run_shell() -> Result<(), i32> {
     Ok(())
 }
 
-fn shell_session() -> Result<(), i32> {
+fn shell_session(setup: Option<&str>) -> Result<(), i32> {
     unsafe extern "C" {
         static mut __ramdisk_start: u8;
         static __ramdisk_used_end: u8;
@@ -77,7 +77,8 @@ fn shell_session() -> Result<(), i32> {
     if rc != 0 {
         return Err(rc);
     }
-    let session = unsafe { teaching::run("files") }.and_then(|()| run_shell());
+    let init = setup.map_or(Ok(()), |mode| unsafe { teaching::run(mode) });
+    let session = init.and_then(|()| run_shell());
     let end = fs::unmount();
     session.and(if end == 0 { Ok(()) } else { Err(end) })
 }
@@ -90,13 +91,25 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init();
     irq::init_timer();
 
-    // interactive shell, make build OSLAB_SHELL=1 && make run
-    if option_env!("OSLAB_SHELL") == Some("1") {
-        if let Err(rc) = shell_session() {
-            let _ = console::oslab_println!("session error={}", rc);
+    // make build app=rust 等自选应用直接进入 Shell。默认构建只跑正式评测。
+    let mode = option_env!("OSLAB_SHELL");
+    let session = match mode {
+        None if option_env!("OSLAB_APP").is_some_and(|app| !app.is_empty()) => shell_session(None),
+        Some("1") => shell_session(None),
+        Some("files") => shell_session(Some("files")),
+        Some("play") => shell_session(Some("install-play")),
+        _ => {
+            unsafe { lab_api::oslab_judge_lab_11_testcase() };
+            if mode == Some("after") {
+                let _ = console::oslab_println!("[lab11] 开始交互，请在下一个提示符后输入命令。");
+                shell_session(None)
+            } else {
+                Ok(())
+            }
         }
-    } else {
-        unsafe { lab_api::oslab_judge_lab_10_testcase() };
+    };
+    if let Err(rc) = session {
+        let _ = console::oslab_println!("session error={}", rc);
     }
 
     console::flush();

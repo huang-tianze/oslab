@@ -23,6 +23,9 @@ endif
 include tools/clean.mk
 
 help:
+	@echo 'make build OSLAB_SHELL=1      直接进入 Shell，保留课程镜像的初始内容'
+	@echo 'make build OSLAB_SHELL=after  实验十一评测返回后再启动 Shell'
+	@echo 'make build OSLAB_SHELL=files 或 play   进入 Shell 前运行 files 或安装 play'
 	@echo 'make build app=c 或 app=rust   把自己写的 myapp 放入本次内核的镜像'
 	@echo 'make build app=lamps  装入串口小游戏，在 shell 里运行 lamps'
 	@echo 'make build    构建当前工程，成功后更新 /tmp/oslab/kernel.elf'
