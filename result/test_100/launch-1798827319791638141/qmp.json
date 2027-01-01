@@ -1,0 +1,240 @@
+[
+  {
+    "QMP": {
+      "version": {
+        "qemu": {
+          "micro": 1,
+          "minor": 2,
+          "major": 10
+        },
+        "package": "Debian 1:10.2.1+ds-1ubuntu3.4"
+      },
+      "capabilities": [
+        "oob"
+      ]
+    }
+  },
+  {
+    "return": {},
+    "id": "caps"
+  },
+  {
+    "return": {},
+    "id": "course-1"
+  },
+  {
+    "return": {},
+    "id": "course-2"
+  },
+  {
+    "return": {},
+    "id": "course-3"
+  },
+  {
+    "return": {},
+    "id": "course-4"
+  },
+  {
+    "return": {},
+    "id": "course-5"
+  },
+  {
+    "return": {},
+    "id": "course-6"
+  },
+  {
+    "return": {},
+    "id": "course-7"
+  },
+  {
+    "return": {},
+    "id": "course-8"
+  },
+  {
+    "return": {},
+    "id": "course-9"
+  },
+  {
+    "return": {},
+    "id": "course-10"
+  },
+  {
+    "return": {},
+    "id": "course-11"
+  },
+  {
+    "return": {},
+    "id": "course-12"
+  },
+  {
+    "return": {},
+    "id": "course-13"
+  },
+  {
+    "return": {},
+    "id": "course-14"
+  },
+  {
+    "return": {},
+    "id": "course-15"
+  },
+  {
+    "return": {},
+    "id": "course-16"
+  },
+  {
+    "return": {},
+    "id": "course-17"
+  },
+  {
+    "return": {},
+    "id": "course-18"
+  },
+  {
+    "return": {},
+    "id": "course-19"
+  },
+  {
+    "return": {},
+    "id": "course-20"
+  },
+  {
+    "return": {},
+    "id": "course-21"
+  },
+  {
+    "return": {},
+    "id": "course-22"
+  },
+  {
+    "return": {},
+    "id": "course-23"
+  },
+  {
+    "return": {},
+    "id": "course-24"
+  },
+  {
+    "return": {},
+    "id": "course-25"
+  },
+  {
+    "return": {},
+    "id": "course-26"
+  },
+  {
+    "return": {},
+    "id": "course-27"
+  },
+  {
+    "return": {},
+    "id": "course-28"
+  },
+  {
+    "return": {},
+    "id": "course-29"
+  },
+  {
+    "return": {},
+    "id": "course-30"
+  },
+  {
+    "return": {},
+    "id": "course-31"
+  },
+  {
+    "return": {},
+    "id": "course-32"
+  },
+  {
+    "return": {},
+    "id": "course-33"
+  },
+  {
+    "return": {},
+    "id": "course-34"
+  },
+  {
+    "return": {},
+    "id": "course-35"
+  },
+  {
+    "return": {},
+    "id": "course-36"
+  },
+  {
+    "return": {},
+    "id": "course-37"
+  },
+  {
+    "return": {},
+    "id": "course-38"
+  },
+  {
+    "return": {},
+    "id": "course-39"
+  },
+  {
+    "return": {},
+    "id": "course-40"
+  },
+  {
+    "return": {},
+    "id": "course-41"
+  },
+  {
+    "return": {},
+    "id": "course-42"
+  },
+  {
+    "return": {},
+    "id": "course-43"
+  },
+  {
+    "return": {},
+    "id": "course-44"
+  },
+  {
+    "return": {},
+    "id": "course-45"
+  },
+  {
+    "return": {},
+    "id": "course-46"
+  },
+  {
+    "return": {},
+    "id": "course-47"
+  },
+  {
+    "return": {},
+    "id": "course-48"
+  },
+  {
+    "return": {},
+    "id": "course-49"
+  },
+  {
+    "return": {},
+    "id": "course-50"
+  },
+  {
+    "return": {},
+    "id": "course-51"
+  },
+  {
+    "return": {},
+    "id": "course-52"
+  },
+  {
+    "timestamp": {
+      "seconds": 1798827352,
+      "microseconds": 647037
+    },
+    "event": "SHUTDOWN",
+    "data": {
+      "guest": true,
+      "reason": "guest-shutdown"
+    }
+  }
+]

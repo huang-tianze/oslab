@@ -115,12 +115,29 @@ pub extern "C" fn oslab_main() -> ! {
     irq::init_timer();
 
     let mode = option_env!("OSLAB_SHELL");
+    let has_app = option_env!("OSLAB_APP").is_some_and(|app| !app.is_empty());
     devices::probe(matches!(mode, Some("draw" | "frame" | "graphics")));
+    if mode.is_none() && !has_app {
+        unsafe {
+            lab_api::oslab_judge_lab_1_testcase();
+            lab_api::oslab_judge_lab_2_testcase();
+            lab_api::oslab_judge_lab_3_testcase();
+            lab_api::oslab_judge_lab_4_testcase();
+            lab_api::oslab_judge_lab_5_testcase();
+            lab_api::oslab_judge_lab_6_testcase();
+            lab_api::oslab_judge_lab_7_testcase();
+            lab_api::oslab_judge_lab_8_testcase();
+            lab_api::oslab_judge_lab_9_testcase();
+            lab_api::oslab_judge_lab_9_group_extensions_testcase();
+            lab_api::oslab_judge_lab_10_testcase();
+            lab_api::oslab_judge_lab_11_testcase();
+        }
+    }
     if let Err(rc) = input::init() {
         let _ = console::oslab_println!("keyboard error={}", rc);
     }
     let session = match mode {
-        None if option_env!("OSLAB_APP").is_some_and(|app| !app.is_empty()) => interactive("1"),
+        None if has_app => interactive("1"),
         Some(name @ ("1" | "files" | "play" | "draw" | "frame" | "graphics")) => interactive(name),
         _ => {
             unsafe { lab_api::oslab_judge_lab_12_testcase() };

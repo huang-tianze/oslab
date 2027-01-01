@@ -1,0 +1,599 @@
+{
+  "events": [
+    {
+      "source": "course-uart",
+      "hex": "52"
+    },
+    {
+      "source": "course-uart",
+      "hex": "55"
+    },
+    {
+      "source": "course-uart",
+      "hex": "41"
+    },
+    {
+      "source": "course-uart",
+      "hex": "52"
+    },
+    {
+      "source": "course-uart",
+      "hex": "54"
+    },
+    {
+      "source": "course-uart",
+      "hex": "5051"
+    },
+    {
+      "source": "course-uart",
+      "hex": "5051"
+    },
+    {
+      "source": "course-uart",
+      "hex": "71"
+    },
+    {
+      "source": "course-uart",
+      "hex": "71"
+    },
+    {
+      "source": "course-uart",
+      "hex": "58"
+    },
+    {
+      "source": "course-uart",
+      "hex": "58"
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "636f6e63757272656e742d72756e0a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 585869,
+      "host_observed_guest_offset": 585876
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 586110,
+      "host_observed_guest_offset": 586117
+    },
+    {
+      "source": "course-uart",
+      "hex": "78"
+    },
+    {
+      "source": "course-uart",
+      "hex": "78"
+    },
+    {
+      "source": "course-uart",
+      "hex": "6b"
+    },
+    {
+      "source": "course-uart",
+      "hex": "6b"
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "656469746f722066696c656e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 742947,
+      "host_observed_guest_offset": 742954
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "695b5b46494c452d424547494e5d5d0a76616c75653d310d0a5b5b46494c452d454e445d5d581b3a77710d",
+      "after_hex": "656469746f723a20637265617465640a",
+      "matched_guest_offset": 742970,
+      "host_observed_guest_offset": 742986
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6361742066696c656e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 791521,
+      "host_observed_guest_offset": 791528
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "656469746f722066696c656e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 791577,
+      "host_observed_guest_offset": 791584
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6a6a247861591b3a77710d",
+      "after_hex": "656469746f723a206f70656e65640a",
+      "matched_guest_offset": 791600,
+      "host_observed_guest_offset": 791615
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6361742066696c656e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 804079,
+      "host_observed_guest_offset": 804086
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "726d2066696c656e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 804135,
+      "host_observed_guest_offset": 804142
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6361742066696c656e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 804154,
+      "host_observed_guest_offset": 804161
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 804194,
+      "host_observed_guest_offset": 804201
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "656469746f72207363726f6c6c6e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 810049,
+      "host_observed_guest_offset": 810056
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "1b5b431b5b421b4f411b4f4424306941091b5b431b4f441b5b421b4f41421b3a710d",
+      "after_hex": "656469746f723a206f70656e65640a",
+      "matched_guest_offset": 810074,
+      "host_observed_guest_offset": 810089
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "3064646f6e6577096c696e651b6a30697f1b2461211b3a770d",
+      "after_hex": "1b5b33303b3148656469746f723a20756e73617665643b20757365203a772f3a71212020201b5b313b35481b5b3f323568",
+      "matched_guest_offset": 849500,
+      "host_observed_guest_offset": 849549
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a6a2461646973636172641b3a71210d",
+      "after_hex": "1b5b33303b3148656469746f723a20736176656420202020202020202020202020202020201b5b323b3134481b5b3f323568",
+      "matched_guest_offset": 877681,
+      "host_observed_guest_offset": 877731
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "636174207363726f6c6c6e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 926284,
+      "host_observed_guest_offset": 926291
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "656469746f7220656d7074790a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 926506,
+      "host_observed_guest_offset": 926513
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "3a710d",
+      "after_hex": "1b5b33303b31482020202020202020202020202020202020202020202020202020202020201b5b313b31481b5b3f323568",
+      "matched_guest_offset": 927631,
+      "host_observed_guest_offset": 927680
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "63617420656d7074790a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 929969,
+      "host_observed_guest_offset": 929976
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "656469746f7220656d7074790a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 929986,
+      "host_observed_guest_offset": 929993
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "69511b3a77710d",
+      "after_hex": "656469746f723a206f70656e65640a",
+      "matched_guest_offset": 930006,
+      "host_observed_guest_offset": 930021
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "63617420656d7074790a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 937972,
+      "host_observed_guest_offset": 937979
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "656469746f7220656d7074790a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 937990,
+      "host_observed_guest_offset": 937997
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "64643a77710d",
+      "after_hex": "656469746f723a206f70656e65640a",
+      "matched_guest_offset": 938010,
+      "host_observed_guest_offset": 938025
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "63617420656d7074790a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 944849,
+      "host_observed_guest_offset": 944856
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 944866,
+      "host_observed_guest_offset": 944873
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "656469746f722066756c6c6e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 949031,
+      "host_observed_guest_offset": 949038
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6942431b3a77710d",
+      "after_hex": "656469746f723a206f70656e65640a",
+      "matched_guest_offset": 949054,
+      "host_observed_guest_offset": 949069
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6361742066756c6c6e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 958147,
+      "host_observed_guest_offset": 958154
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "726d2066756c6c6e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1060567,
+      "host_observed_guest_offset": 1060574
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6361742066756c6c6e6f74650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1060586,
+      "host_observed_guest_offset": 1060593
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1060626,
+      "host_observed_guest_offset": 1060633
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "6d697373696e670a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1064705,
+      "host_observed_guest_offset": 1064712
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "636174207265636f766572792d6d697373696e670a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1064781,
+      "host_observed_guest_offset": 1064788
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1064894,
+      "host_observed_guest_offset": 1064901
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "626164656c660a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1070456,
+      "host_observed_guest_offset": 1070463
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "636174207265636f766572792d6d697373696e670a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1070525,
+      "host_observed_guest_offset": 1070532
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1070638,
+      "host_observed_guest_offset": 1070645
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "726d207265636f766572792d6d697373696e670a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1076647,
+      "host_observed_guest_offset": 1076654
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "636174207265636f766572792d6d697373696e670a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1076742,
+      "host_observed_guest_offset": 1076749
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1076855,
+      "host_observed_guest_offset": 1076862
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "7472617070726f62652070726f62650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1082596,
+      "host_observed_guest_offset": 1082603
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "636174207265636f766572792d6d697373696e670a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1082717,
+      "host_observed_guest_offset": 1082724
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1082830,
+      "host_observed_guest_offset": 1082837
+    },
+    {
+      "source": "course-uart",
+      "hex": "726d20736f616b2d6d697373696e670a"
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d6320300a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1087751,
+      "host_observed_guest_offset": 1087758
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d6320310a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1103122,
+      "host_observed_guest_offset": 1103129
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d6320320a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1118493,
+      "host_observed_guest_offset": 1118500
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d6320330a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1133864,
+      "host_observed_guest_offset": 1133871
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d7220300a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1149235,
+      "host_observed_guest_offset": 1149242
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d7220310a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1164621,
+      "host_observed_guest_offset": 1164628
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d7220320a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1180007,
+      "host_observed_guest_offset": 1180014
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "736f616b2d7220330a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1195393,
+      "host_observed_guest_offset": 1195400
+    },
+    {
+      "source": "course-uart",
+      "hex": "736f616b2d616273656e740a"
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "63617420736f616b2d616273656e742d66696c650a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1211630,
+      "host_observed_guest_offset": 1211637
+    },
+    {
+      "source": "course-uart-after",
+      "hex": "657869740a",
+      "after_hex": "6f736c61623e20",
+      "matched_guest_offset": 1211743,
+      "host_observed_guest_offset": 1211750
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 1
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 4
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 0,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 1
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 1,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    },
+    {
+      "source": "course-keyboard",
+      "code": 30,
+      "down": 0,
+      "pairs": 0
+    },
+    {
+      "source": "course-keyboard-ack",
+      "hex": "4b"
+    },
+    {
+      "source": "course-capture-ack",
+      "hex": "43"
+    }
+  ],
+  "errors": []
+}
